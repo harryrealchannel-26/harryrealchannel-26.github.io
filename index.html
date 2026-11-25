@@ -1,1075 +1,1387 @@
 <!DOCTYPE html>
-<html lang="vi">
+<html lang="vi" data-theme="dark">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Harry — Bio</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Doto:wght@700&family=Space+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nguyễn Minh Anh — Material 3 × liquidGL</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,500,0..1,0" rel="stylesheet" />
+
+  <!-- Thư viện liquid-gl chính thức (CDN không cần npm) -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/gh/naughtyduk/liquidGL/scripts/liquidGL.js"></script>
+
+  <!-- Google reCAPTCHA v2 (Tiếng Việt) -->
+  <script src="https://www.google.com/recaptcha/api.js?onload=onRecaptchaLoad&render=explicit&hl=vi" async defer></script>
+
   <style>
     :root {
-      --bg: #F2F2F2;
-      --card: #FFFFFF;
-      --ink: #111111;
-      --muted: #6B6B6B;
-      --line: #E3E3E3;
-      --accent: #D71921;
-      --chip: #F5F5F5;
-      --radius: 24px;
-      color-scheme: light;
+      --font-display: 'Bricolage Grotesque', 'Plus Jakarta Sans', sans-serif;
+      --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+
+      --r-sm: 14px;
+      --r-md: 20px;
+      --r-lg: 28px;
+      --r-xl: 34px;
+      --r-full: 9999px;
+
+      --spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+      --ease-m3: cubic-bezier(0.2, 0, 0, 1);
+
+      --primary: #D0BCFF;
+      --on-primary: #381E72;
+      --primary-container: #4F378B;
+      --on-primary-container: #EADDFF;
+      --secondary-container: #4A4458;
+      --on-secondary-container: #E8DEF8;
+      --tertiary: #EFB8C8;
+      --tertiary-container: #633B48;
+      --on-tertiary-container: #FFD8E4;
+      --surface: #0E0C15;
+      --surface-low: #171422;
+      --surface-card: #1E1A2B;
+      --surface-high: #2A243B;
+      --on-surface: #F4F0FC;
+      --on-surface-variant: #CBC3DA;
+      --outline-variant: rgba(255, 255, 255, 0.14);
+      --inverse-surface: #EAE4F2;
+      --inverse-on-surface: #1B1822;
+      --error: #F2B8B5;
     }
 
-    * , *::before, *::after { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
-    [hidden] { display: none !important; }
-    body {
-      margin: 0;
-      background: var(--bg);
-      color: var(--ink);
-      font: 400 16px/1.5 "Space Grotesk", system-ui, sans-serif;
-      -webkit-font-smoothing: antialiased;
-      transition: background .3s, color .3s;
-    }
-    .dot {
-      font-family: "Doto", "Space Mono", monospace;
-      font-weight: 700;
-      letter-spacing: .02em;
-      line-height: 1;
-    }
-
-    .wrap {
-      max-width: 620px;
-      margin: 0 auto;
-      padding: 20px 18px 80px;
-      display: grid;
-      gap: 14px;
-    }
-
-    /* Top bar */
-    .top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 6px 4px 2px;
-    }
-    .top .dot {
-      font-size: 18px;
-      letter-spacing: .08em;
-      text-transform: uppercase;
-    }
-    .top-right {
-      position: relative;
-      display: flex;
-      gap: 8px;
-      align-items: center;
-    }
-    .icon-btn,
-    .lang,
-    .swatch-btn {
-      height: 44px;
-      border: 1px solid var(--line);
-      background: var(--card);
-      color: var(--ink);
-      cursor: pointer;
-      display: grid;
-      place-items: center;
-    }
-    .icon-btn {
-      width: 44px;
-      border-radius: 50%;
-      font: 600 18px "Space Grotesk", system-ui, sans-serif;
-    }
-    .lang {
-      padding: 0 16px;
-      border-radius: 999px;
-      font: 500 14px "Space Grotesk", system-ui, sans-serif;
-      letter-spacing: .08em;
-    }
-    .swatch-btn {
-      width: 44px;
-      border-radius: 50%;
-    }
-    .swatch-btn span {
-      width: 18px;
-      height: 18px;
-      border-radius: 50%;
-      background: var(--accent);
-      border: 2px solid var(--bg);
-      box-shadow: 0 0 0 1px var(--line);
-    }
-
-    /* Theme picker */
-    .tpanel {
-      position: absolute;
-      right: 0;
-      top: 52px;
-      width: 260px;
-      background: var(--card);
-      border: 1px solid var(--line);
-      border-radius: 18px;
-      padding: 14px;
-      z-index: 20;
-      box-shadow: 0 14px 34px rgba(0, 0, 0, .18);
-    }
-    .tpanel .label { margin-bottom: 10px; }
-    .tlist {
-      display: grid;
-      gap: 4px;
-      max-height: 60vh;
-      overflow-y: auto;
-    }
-    .tbtn {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      width: 100%;
-      padding: 9px 10px;
-      border: 0;
-      border-radius: 12px;
-      background: none;
-      color: var(--ink);
-      font: 500 14px "Space Grotesk", system-ui, sans-serif;
-      cursor: pointer;
-      text-align: left;
-    }
-    .tbtn:hover { background: var(--chip); }
-    .tbtn.on { background: var(--chip); box-shadow: inset 0 0 0 1px var(--accent); }
-    .tbtn .name { flex: 1; }
-    .dots { display: flex; gap: 4px; }
-    .dots i {
-      width: 12px;
-      height: 12px;
-      border-radius: 50%;
-      border: 1px solid rgba(128, 128, 128, .35);
-    }
-
-    /* Help modal */
-    .modal {
-      position: fixed;
-      inset: 0;
-      z-index: 50;
-      background: rgba(0, 0, 0, .45);
-      display: grid;
-      place-items: center;
-      padding: 18px;
-    }
-    .modal-box {
-      width: 100%;
-      max-width: 480px;
-      max-height: 88vh;
-      overflow-y: auto;
-      background: var(--card);
-      color: var(--ink);
-      border: 1px solid var(--line);
-      border-radius: 24px;
-      padding: 22px;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, .3);
-    }
-    .modal-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 16px;
-    }
-    .modal-head h2 {
-      font: 700 22px "Doto", "Space Mono", monospace;
-      letter-spacing: .04em;
-      text-transform: uppercase;
-      margin: 0;
-    }
-    .close {
-      width: 38px;
-      height: 38px;
-      border-radius: 50%;
-      border: 1px solid var(--line);
-      background: var(--chip);
-      color: var(--ink);
-      font-size: 18px;
-      cursor: pointer;
-      display: grid;
-      place-items: center;
-    }
-    .guide {
-      list-style: none;
+    *, *::before, *::after {
+      box-sizing: border-box;
       margin: 0;
       padding: 0;
-      display: grid;
-      gap: 14px;
-      counter-reset: g;
-    }
-    .guide li {
-      counter-increment: g;
-      display: grid;
-      grid-template-columns: auto 1fr;
-      gap: 14px;
-      align-items: start;
-      padding-top: 14px;
-      border-top: 1px solid var(--line);
-    }
-    .guide li:first-child { border-top: 0; padding-top: 0; }
-    .guide li::before {
-      content: counter(g);
-      font-family: "Doto", "Space Mono", monospace;
-      font-weight: 700;
-      font-size: 26px;
-      line-height: 1;
-      color: var(--accent);
-      min-width: 26px;
-    }
-    .guide h3 {
-      margin: 0 0 4px;
-      font-size: 16px;
-      font-weight: 500;
-    }
-    .guide p {
-      margin: 0;
-      color: var(--muted);
-      font-size: 14px;
-    }
-    .guide kbd {
-      font: 500 12px "Space Grotesk", system-ui, sans-serif;
-      border: 1px solid var(--line);
-      border-radius: 6px;
-      padding: 1px 6px;
-      background: var(--chip);
-      color: var(--ink);
+      -webkit-tap-highlight-color: transparent;
     }
 
-    /* Cards */
-    .card {
-      background: var(--card);
-      border: 1px solid var(--line);
-      border-radius: var(--radius);
-      padding: 24px;
-    }
-    .label {
-      font-size: 12px;
-      letter-spacing: .12em;
-      text-transform: uppercase;
-      color: var(--muted);
-      margin: 0 0 14px;
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: var(--font-sans);
+      background-color: var(--surface);
+      color: var(--on-surface);
+      min-height: 100vh;
+      line-height: 1.55;
+      overflow-x: hidden;
+      transition: background-color 400ms ease, color 400ms ease;
     }
 
-    /* Hero */
-    .hero {
-      display: grid;
-      gap: 22px;
-      justify-items: center;
-      text-align: center;
-      padding: 36px 24px 30px;
-    }
-    .avatar {
-      width: 150px;
-      height: 150px;
-      border-radius: 50%;
-      object-fit: cover;
-      border: 1px solid var(--line);
-      background: var(--chip);
-    }
-    .hero h1 {
-      font-size: clamp(40px, 11vw, 60px);
-      margin: 0;
-      text-transform: uppercase;
-    }
-    .hero .role {
-      margin: 0;
-      color: var(--muted);
-      font-size: 15px;
-      max-width: 42ch;
-    }
-    .status {
+    .material-symbols-rounded {
+      font-variation-settings: 'FILL' 0, 'wght' 500, 'GRAD' 0, 'opsz' 24;
       display: inline-flex;
       align-items: center;
-      gap: 8px;
-      font-size: 13px;
-      color: var(--muted);
-      border: 1px solid var(--line);
-      border-radius: 999px;
-      padding: 6px 14px;
-    }
-    .status::before {
-      content: "";
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: var(--accent);
-    }
-
-    /* Buttons */
-    .btns {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
       justify-content: center;
+      user-select: none;
     }
-    .btns.left { justify-content: flex-start; }
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 13px 22px;
-      border-radius: 999px;
-      border: 1px solid var(--ink);
-      background: var(--ink);
-      color: var(--bg);
-      text-decoration: none;
-      font-weight: 500;
-      font-size: 15px;
-      cursor: pointer;
-      transition: opacity .15s;
-    }
-    .btn:hover { opacity: .85; }
-    .btn.ghost {
-      background: transparent;
-      color: var(--ink);
-    }
-    .btn.red {
-      background: var(--accent);
-      border-color: var(--accent);
-      color: #fff;
-    }
+    .filled { font-variation-settings: 'FILL' 1, 'wght' 500, 'GRAD' 0, 'opsz' 24; }
 
-    /* Link rows */
-    .rows { display: grid; }
-    .row {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-      padding: 14px 4px;
-      border-top: 1px solid var(--line);
-      color: var(--ink);
-      text-decoration: none;
-    }
-    .row:first-child { border-top: 0; }
-    .row:hover .go { color: var(--accent); }
-    .row .ico {
-      width: 40px;
-      height: 40px;
-      border-radius: 12px;
-      background: var(--chip);
-      display: grid;
-      place-items: center;
-      font-size: 13px;
-      flex: none;
-    }
-    .row .txt { flex: 1; min-width: 0; }
-    .row .name { font-weight: 500; }
-    .row .sub {
-      font-size: 13px;
-      color: var(--muted);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-    .row .go {
-      color: var(--muted);
-      font-size: 18px;
-    }
-
-    /* Project */
-    .proj-img {
-      height: 150px;
-      border-radius: 18px;
-      background: var(--chip);
-      border: 1px solid var(--line);
-      display: grid;
-      place-items: center;
-      position: relative;
-      overflow: hidden;
-    }
-    .proj-img .dot {
-      font-size: 42px;
-      color: var(--ink);
-      opacity: .9;
-    }
-    .proj-img::after {
-      content: "";
-      position: absolute;
-      width: 10px;
-      height: 10px;
-      border-radius: 50%;
-      background: var(--accent);
-      right: 18px;
-      top: 18px;
-    }
-    .proj h3 {
-      margin: 16px 0 6px;
-      font-size: 20px;
-      font-weight: 500;
-    }
-    .proj p {
-      margin: 0 0 16px;
-      color: var(--muted);
-      font-size: 15px;
-    }
-
-    /* Music player */
-    .player {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-    }
-    .play {
-      width: 56px;
-      height: 56px;
-      border-radius: 50%;
-      border: 1px solid var(--ink);
-      background: var(--ink);
-      color: var(--bg);
-      font-size: 20px;
-      cursor: pointer;
-      flex: none;
-    }
-    .ptxt { flex: 1; min-width: 0; }
-    .ptitle {
-      font-weight: 500;
-      margin-bottom: 6px;
-    }
-    .ptxt input {
-      width: 100%;
-      accent-color: var(--accent);
-      margin: 0;
-    }
-    .ptime {
-      display: flex;
-      justify-content: space-between;
-      font-size: 12px;
-      color: var(--muted);
-    }
-
-    /* Skills */
-    .chips {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-    .chip {
-      border: 1px solid var(--line);
-      border-radius: 999px;
-      padding: 7px 14px;
-      font-size: 14px;
-      color: var(--ink);
-      background: var(--card);
-    }
-    .chip.on {
-      background: var(--ink);
-      color: var(--bg);
-      border-color: var(--ink);
-    }
-
-    .muted {
-      margin: 0 0 16px;
-      color: var(--muted);
-    }
-
-    footer {
-      text-align: center;
-      color: var(--muted);
-      font-size: 12px;
-      letter-spacing: .1em;
-      text-transform: uppercase;
-      padding-top: 10px;
-    }
-
-    /* Hiệu ứng nền */
-    #fx {
+    /* Nền Aurora & Dot Grid */
+    .ambient-stage {
       position: fixed;
       inset: 0;
-      width: 100%;
-      height: 100%;
+      z-index: -1;
+      overflow: hidden;
+      pointer-events: none;
+    }
+    .dot-grid {
+      position: absolute;
+      inset: 0;
+      background-image: radial-gradient(var(--outline-variant) 1.3px, transparent 1.3px);
+      background-size: 26px 26px;
+      opacity: 0.7;
+    }
+    .aurora {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(85px);
+      opacity: 0.55;
+      transition: background-color 600ms ease;
+    }
+    [data-theme="light"] .aurora { opacity: 0.65; }
+    .aurora-a { width: 380px; height: 380px; top: -100px; right: -80px; background: var(--primary); }
+    .aurora-b { width: 340px; height: 340px; top: 42%; left: -90px; background: var(--tertiary); }
+    .aurora-c { width: 320px; height: 320px; bottom: -90px; right: 10%; background: var(--primary-container); }
+
+    /* Thanh Top Bar & Bottom Dock dùng liquidGL */
+    .top-bar-shell {
+      position: sticky;
+      top: 10px;
+      z-index: 60;
+      margin-bottom: 16px;
+      border-radius: var(--r-full);
+    }
+    .liquid-top-lens, .liquid-dock-lens {
+      position: absolute;
+      inset: 0;
+      border-radius: var(--r-full);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      background: rgba(255, 255, 255, 0.06);
+      backdrop-filter: blur(18px) saturate(165%);
+      -webkit-backdrop-filter: blur(18px) saturate(165%);
+      z-index: 0;
+      pointer-events: none;
+    }
+    .top-bar-inner {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 7px 10px 7px 14px;
+    }
+
+    .dock-shell {
+      position: fixed;
+      bottom: 14px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 70;
+      border-radius: var(--r-full);
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.38);
+    }
+    .dock-inner {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      padding: 6px;
+    }
+    .dock-btn {
+      height: 42px;
+      padding: 0 14px;
+      border-radius: var(--r-full);
+      border: none;
+      background: transparent;
+      color: var(--on-surface);
+      font-family: var(--font-sans);
+      font-size: 0.82rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .dock-btn.active { background-color: var(--primary-container); color: var(--on-primary-container); }
+    .dock-fab {
+      height: 42px;
+      padding: 0 16px;
+      border-radius: var(--r-full);
+      border: none;
+      background: var(--primary);
+      color: var(--on-primary);
+      font-family: var(--font-sans);
+      font-size: 0.82rem;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    @media (max-width: 440px) {
+      .dock-txt { display: none; }
+      .dock-btn { padding: 0 12px; }
+    }
+
+    /* Viên thấu kính lỏng liquidGL kéo thả bằng tay */
+    #liquidOrb {
+      position: fixed;
+      bottom: 76px;
+      right: 16px;
+      width: 74px;
+      height: 74px;
+      border-radius: 9999px;
+      z-index: 80;
+      border: 1.5px solid rgba(255, 255, 255, 0.48);
+      background: radial-gradient(circle at 30% 25%, rgba(255,255,255,0.32), rgba(255,255,255,0.06));
+      backdrop-filter: blur(4px) saturate(200%);
+      -webkit-backdrop-filter: blur(4px) saturate(200%);
+      box-shadow: inset 3px 4px 10px rgba(255,255,255,0.35), 0 12px 28px rgba(0, 0, 0, 0.35);
+      cursor: grab;
+      touch-action: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    #liquidOrb:active { cursor: grabbing; transform: scale(1.08); }
+    .orb-hint {
+      position: relative;
+      z-index: 3;
+      pointer-events: none;
+      font-size: 0.64rem;
+      font-weight: 800;
+      color: #fff;
+      text-shadow: 0 1px 6px rgba(0,0,0,0.65);
+      text-align: center;
+      line-height: 1.15;
+    }
+
+    /* Ripple & Layout */
+    .m3-tap {
+      position: relative;
+      overflow: hidden;
+      cursor: pointer;
+      user-select: none;
+      transition: transform 220ms var(--spring), border-radius 220ms var(--spring), background-color 200ms ease;
+    }
+    .m3-tap:active { transform: scale(0.965); }
+    .m3-ripple {
+      position: absolute;
+      border-radius: 50%;
+      background: currentColor;
+      opacity: 0.18;
+      transform: scale(0);
+      animation: ripple-out 540ms var(--ease-m3) forwards;
       pointer-events: none;
       z-index: 4;
     }
+    @keyframes ripple-out { to { transform: scale(4); opacity: 0; } }
 
-    @media (prefers-reduced-motion: reduce) {
-      * { transition: none !important; }
+    .shell { max-width: 880px; margin: 0 auto; padding: 12px 14px 104px; }
+    .brand-status { display: flex; align-items: center; gap: 8px; font-family: var(--font-mono); font-size: 0.8rem; font-weight: 600; }
+    .live-dot { width: 8px; height: 8px; border-radius: 50%; background: #22C55E; box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.28); }
+
+    .top-controls { display: flex; align-items: center; gap: 5px; }
+    .palette-bar { display: flex; align-items: center; gap: 5px; padding: 4px 7px; border-radius: var(--r-full); background-color: var(--surface-high); }
+    .swatch { width: 17px; height: 17px; border-radius: 50%; border: 2px solid transparent; cursor: pointer; }
+    .swatch.active { border-color: var(--on-surface); transform: scale(1.12); }
+    .custom-color-label {
+      width: 19px; height: 19px; border-radius: 50%;
+      background: conic-gradient(#ff595e, #ffca3a, #8ac926, #1982c4, #6a4c93, #ff595e);
+      position: relative; cursor: pointer;
     }
+    .custom-color-input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+    .icon-circle {
+      width: 36px; height: 36px; border-radius: var(--r-full);
+      border: 1px solid var(--outline-variant); background-color: var(--surface-high); color: var(--on-surface);
+      display: inline-flex; align-items: center; justify-content: center;
+    }
+    .wave-chip {
+      height: 36px; padding: 0 11px; border-radius: var(--r-full); border: none;
+      background-color: var(--primary-container); color: var(--on-primary-container);
+      font-family: var(--font-sans); font-size: 0.8rem; font-weight: 700;
+      display: inline-flex; align-items: center; gap: 5px;
+    }
+    @media (max-width: 520px) { .swatch.hide-sm { display: none; } .wave-label { display: none; } }
+
+    /* Bento Cards */
+    .surface-card {
+      background-color: var(--surface-card);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--r-xl);
+      box-shadow: 0 14px 36px -18px rgba(0, 0, 0, 0.42);
+      transition: transform 280ms var(--spring), background-color 350ms ease, border-color 260ms ease;
+    }
+    .bento { display: grid; grid-template-columns: 1fr; gap: 14px; }
+    @media (min-width: 740px) {
+      .bento { grid-template-columns: repeat(12, 1fr); }
+      .col-12 { grid-column: span 12; } .col-7 { grid-column: span 7; }
+      .col-5 { grid-column: span 5; } .col-6 { grid-column: span 6; }
+    }
+
+    .hero-poster { padding: 26px; display: flex; flex-direction: column; gap: 20px; }
+    .hero-main-row { display: flex; flex-direction: column; gap: 20px; }
+    @media (min-width: 680px) { .hero-main-row { flex-direction: row; align-items: center; justify-content: space-between; } }
+    .hero-identity { display: flex; flex-direction: column; gap: 18px; flex: 1; }
+    @media (min-width: 540px) { .hero-identity { flex-direction: row; align-items: center; gap: 24px; } }
+
+    .avatar-rig { position: relative; width: 114px; height: 114px; flex-shrink: 0; }
+    .avatar-frame { position: absolute; inset: -3px; background: linear-gradient(135deg, var(--primary), var(--tertiary)); clip-path: url(#m3-flower-shape); }
+    .avatar-photo { position: relative; width: 100%; height: 100%; object-fit: cover; clip-path: url(#m3-flower-shape); z-index: 1; }
+    .verified-dot {
+      position: absolute; bottom: 2px; right: 2px; z-index: 2;
+      width: 30px; height: 30px; border-radius: 50%;
+      background: var(--primary); color: var(--on-primary);
+      border: 2.5px solid var(--surface-card);
+      display: flex; align-items: center; justify-content: center;
+    }
+
+    .eyebrow-badge {
+      display: inline-flex; align-items: center; gap: 5px;
+      padding: 4px 12px; border-radius: var(--r-full);
+      background-color: var(--tertiary-container); color: var(--on-tertiary-container);
+      font-size: 0.75rem; font-weight: 700; margin-bottom: 8px;
+    }
+    .hero-title { font-family: var(--font-display); font-size: clamp(1.9rem, 6vw, 2.6rem); font-weight: 800; letter-spacing: -0.03em; line-height: 1.1; }
+    .hero-title .accent { background: linear-gradient(120deg, var(--primary), var(--tertiary)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .hero-desc { margin-top: 8px; font-size: 0.95rem; color: var(--on-surface-variant); max-width: 48ch; }
+    .hero-meta-row { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 10px; font-size: 0.82rem; color: var(--on-surface-variant); font-weight: 500; }
+    .meta-tag { display: inline-flex; align-items: center; gap: 4px; }
+    .meta-tag .material-symbols-rounded { font-size: 16px; color: var(--primary); }
+
+    .stats-cluster { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    @media (min-width: 680px) { .stats-cluster { display: flex; flex-direction: column; } }
+    .stat-shape-card { padding: 10px 14px; background-color: var(--surface-high); border: 1px solid var(--outline-variant); text-align: center; }
+    .shape-pill-card { border-radius: var(--r-full); }
+    .shape-squircle-card { border-radius: 16px; }
+    .shape-asymmetric-card { border-radius: 22px 8px 22px 8px; }
+    .stat-val { font-family: var(--font-display); font-size: 1.18rem; font-weight: 800; display: block; line-height: 1.1; }
+    .stat-lbl { font-size: 0.7rem; font-weight: 600; opacity: 0.85; }
+
+    .hero-cta-row { display: flex; flex-wrap: wrap; gap: 8px; }
+    .btn-m3 {
+      height: 46px; padding: 0 20px; border-radius: var(--r-full); border: none;
+      font-family: var(--font-sans); font-size: 0.9rem; font-weight: 700;
+      display: inline-flex; align-items: center; justify-content: center; gap: 7px; text-decoration: none;
+    }
+    .btn-m3:active { border-radius: 14px; }
+    .btn-primary { background: linear-gradient(135deg, var(--primary), color-mix(in srgb, var(--primary) 72%, var(--tertiary))); color: var(--on-primary); }
+    .btn-tonal { background-color: var(--secondary-container); color: var(--on-secondary-container); }
+    .btn-outline { background: transparent; color: var(--primary); border: 1.5px solid var(--outline-variant); }
+    .is-hidden { display: none !important; }
+
+    .featured-card {
+      padding: 22px 24px;
+      background: linear-gradient(125deg, var(--primary-container) 0%, var(--tertiary-container) 100%);
+      color: var(--on-primary-container); border: none;
+      display: flex; align-items: center; justify-content: space-between; gap: 16px; text-decoration: none;
+    }
+    .featured-badge-icon {
+      width: 52px; height: 52px; border-radius: 16px; background-color: var(--primary); color: var(--on-primary);
+      display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+    }
+
+    .section-card { padding: 22px; }
+    .label-cap { font-size: 0.76rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.09em; color: var(--primary); margin-bottom: 12px; display: flex; align-items: center; gap: 6px; }
+    .social-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+    @media (max-width: 420px) { .social-grid { grid-template-columns: 1fr; } }
+    .social-tile {
+      padding: 15px; border-radius: var(--r-lg); background-color: var(--surface-high); color: var(--on-surface);
+      text-decoration: none; display: flex; flex-direction: column; justify-content: space-between; gap: 14px;
+    }
+    .tile-top { display: flex; align-items: center; justify-content: space-between; }
+    .tile-icon { width: 40px; height: 40px; border-radius: 13px; background-color: var(--surface-low); color: var(--primary); display: flex; align-items: center; justify-content: center; }
+
+    .audio-card { padding: 22px; display: flex; flex-direction: column; justify-content: space-between; gap: 14px; }
+    .quote-box { padding: 14px; border-radius: var(--r-md); background-color: var(--surface-high); border-left: 3px solid var(--primary); font-size: 0.88rem; color: var(--on-surface-variant); font-style: italic; }
+    .wave-player { padding: 15px; border-radius: var(--r-lg); background-color: var(--tertiary-container); color: var(--on-tertiary-container); display: flex; flex-direction: column; gap: 8px; }
+    .wave-header { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .play-fab { width: 40px; height: 40px; border-radius: 14px; border: none; background-color: var(--on-tertiary-container); color: var(--tertiary-container); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    #waveCanvas { width: 100%; height: 40px; display: block; }
+
+    .marquee-card { padding: 18px 0; overflow: hidden; }
+    .marquee-track-wrap {
+      display: flex; overflow: hidden;
+      mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
+      -webkit-mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
+    }
+    .marquee-track { display: flex; gap: 10px; width: max-content; animation: scroll-left 26s linear infinite; }
+    @keyframes scroll-left { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+    .tech-pill {
+      height: 36px; padding: 0 14px; border-radius: var(--r-full);
+      background-color: var(--surface-high); border: 1px solid var(--outline-variant);
+      font-size: 0.82rem; font-weight: 600; display: inline-flex; align-items: center; gap: 6px; white-space: nowrap;
+    }
+    .tech-pill .material-symbols-rounded { font-size: 16px; color: var(--primary); }
+
+    .project-tile { padding: 18px; display: flex; flex-direction: column; gap: 14px; cursor: pointer; }
+    .project-visual { height: 156px; border-radius: var(--r-lg); position: relative; overflow: hidden; display: flex; align-items: flex-end; justify-content: space-between; padding: 12px; }
+    .vis-weather { background: linear-gradient(135deg, var(--primary-container), color-mix(in srgb, var(--tertiary-container) 75%, var(--primary))); }
+    .vis-focus { background: linear-gradient(135deg, var(--secondary-container), var(--primary-container)); }
+    .vis-svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+    .glass-tag {
+      position: relative; z-index: 2; padding: 4px 11px; border-radius: var(--r-full);
+      background-color: color-mix(in srgb, var(--surface-low) 84%, transparent);
+      backdrop-filter: blur(10px); font-size: 0.72rem; font-weight: 700; border: 1px solid var(--outline-variant);
+    }
+
+    /* Modals & Form */
+    .modal-backdrop {
+      position: fixed; inset: 0; background: rgba(0, 0, 0, 0.65); backdrop-filter: blur(8px);
+      display: flex; align-items: center; justify-content: center;
+      padding: 14px; z-index: 120; opacity: 0; pointer-events: none; transition: opacity 240ms ease;
+    }
+    .modal-backdrop.open { opacity: 1; pointer-events: auto; }
+    .modal-sheet {
+      width: 100%; max-width: 450px; max-height: 90vh; overflow-y: auto;
+      background-color: var(--surface-high); border: 1px solid var(--outline-variant);
+      border-radius: var(--r-xl); padding: 24px;
+      transform: scale(0.92) translateY(16px); transition: transform 320ms var(--spring);
+    }
+    .modal-backdrop.open .modal-sheet { transform: scale(1) translateY(0); }
+
+    .topic-chips { display: flex; flex-wrap: wrap; gap: 7px; margin: 12px 0 14px; }
+    .topic-chip {
+      padding: 7px 12px; border-radius: var(--r-full);
+      border: 1px solid var(--outline-variant); background-color: var(--surface-card);
+      color: var(--on-surface); font-family: var(--font-sans); font-size: 0.8rem; font-weight: 600;
+    }
+    .topic-chip.selected { background-color: var(--primary-container); color: var(--on-primary-container); border-color: var(--primary); }
+
+    .m3-form { display: flex; flex-direction: column; gap: 10px; }
+    .m3-field-label { font-size: 0.76rem; font-weight: 700; color: var(--on-surface-variant); margin-bottom: 4px; display: block; }
+    .m3-input, .m3-textarea {
+      width: 100%; padding: 11px 14px; border-radius: 14px;
+      border: 1.5px solid var(--outline-variant); background-color: var(--surface-card);
+      color: var(--on-surface); font-family: var(--font-sans); font-size: 0.9rem; outline: none;
+    }
+    .m3-input:focus, .m3-textarea:focus { border-color: var(--primary); }
+    .m3-textarea { resize: vertical; min-height: 76px; }
+
+    .recaptcha-shell {
+      margin: 4px 0; padding: 10px; border-radius: 16px;
+      background-color: var(--surface-card); border: 1px solid var(--outline-variant);
+      display: flex; align-items: center; justify-content: center; min-height: 92px;
+    }
+    .recaptcha-shell.error-shake { border-color: var(--error); animation: shake 400ms ease; }
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); } 25% { transform: translateX(-6px); } 75% { transform: translateX(6px); }
+    }
+    .recaptcha-scale-wrap { display: flex; justify-content: center; transform-origin: center; }
+    @media (max-width: 390px) { .recaptcha-scale-wrap { transform: scale(0.84); } }
+    .file-notice { font-size: 0.78rem; color: var(--on-surface-variant); text-align: center; line-height: 1.45; }
+
+    .qr-card { width: 186px; height: 186px; margin: 16px auto; padding: 14px; border-radius: var(--r-lg); background: #fff; display: flex; align-items: center; justify-content: center; }
+
+    .snackbar {
+      position: fixed; bottom: 72px; left: 50%;
+      transform: translateX(-50%) translateY(110px);
+      background-color: var(--inverse-surface); color: var(--inverse-on-surface);
+      padding: 11px 18px; border-radius: var(--r-full); font-size: 0.85rem; font-weight: 600;
+      display: flex; align-items: center; gap: 8px; z-index: 200;
+      transition: transform 340ms var(--spring); white-space: nowrap;
+    }
+    .snackbar.show { transform: translateX(-50%) translateY(0); }
+
+    #confetti { position: fixed; inset: 0; pointer-events: none; z-index: 150; }
+    .footer { text-align: center; margin-top: 26px; font-size: 0.8rem; color: var(--on-surface-variant); }
   </style>
 </head>
 <body>
-  <main class="wrap">
+  <canvas id="confetti"></canvas>
 
-    <header class="top">
-      <span class="dot">Harry</span>
-      <div class="top-right">
-        <button class="icon-btn" id="helpBtn" type="button" aria-label="Hướng dẫn sử dụng">?</button>
-        <button class="icon-btn" id="fxBtn" type="button" aria-label="Hiệu ứng">—</button>
-        <button class="lang" id="langBtn" type="button" aria-label="Change language">EN</button>
-        <button class="swatch-btn" id="themeBtn" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Theme">
-          <span></span>
-        </button>
-        <div class="tpanel" id="tpanel" hidden>
-          <p class="label" data-i18n="themeTitle">Giao diện</p>
-          <div class="tlist" id="tlist"></div>
+  <svg width="0" height="0" style="position:absolute">
+    <defs>
+      <clipPath id="m3-flower-shape" clipPathUnits="objectBoundingBox">
+        <path d="M0.5,0.02 C0.58,0.02,0.62,0.08,0.69,0.09 C0.76,0.1,0.82,0.06,0.87,0.13 C0.94,0.18,0.9,0.24,0.91,0.31 C0.92,0.38,0.98,0.42,0.98,0.5 C0.98,0.58,0.92,0.62,0.91,0.69 C0.9,0.76,0.94,0.82,0.87,0.87 C0.82,0.94,0.76,0.9,0.69,0.91 C0.62,0.92,0.58,0.98,0.5,0.98 C0.42,0.98,0.38,0.92,0.31,0.91 C0.24,0.9,0.18,0.94,0.13,0.87 C0.06,0.82,0.1,0.76,0.09,0.69 C0.08,0.62,0.02,0.58,0.02,0.5 C0.02,0.42,0.08,0.38,0.09,0.31 C0.1,0.24,0.06,0.18,0.13,0.13 C0.18,0.06,0.24,0.1,0.31,0.09 C0.38,0.08,0.42,0.02,0.5,0.02 Z" />
+      </clipPath>
+    </defs>
+  </svg>
+
+  <!-- Nền Aurora + Grid -->
+  <div class="ambient-stage">
+    <div class="dot-grid"></div>
+    <div class="aurora aurora-a"></div>
+    <div class="aurora aurora-b"></div>
+    <div class="aurora aurora-c"></div>
+  </div>
+
+  <!-- Viên Thấu Kính Lỏng liquidGL kéo thả trên điện thoại -->
+  <div id="liquidOrb" data-liquid-ignore title="Kéo viên kính lỏng bằng ngón tay">
+    <div class="orb-hint">Kéo<br>liquidGL</div>
+  </div>
+
+  <!-- Thanh Floating Bottom Dock dùng liquidGL -->
+  <nav class="dock-shell" data-liquid-ignore aria-label="Điều hướng nhanh">
+    <div class="liquid-dock-lens"></div>
+    <div class="dock-inner">
+      <button class="dock-btn active m3-tap" data-filter="all">
+        <span class="material-symbols-rounded" style="font-size:19px">grid_view</span>
+        <span class="dock-txt">Tất cả</span>
+      </button>
+      <button class="dock-btn m3-tap" data-filter="links">
+        <span class="material-symbols-rounded" style="font-size:19px">hub</span>
+        <span class="dock-txt">Kết nối</span>
+      </button>
+      <button class="dock-btn m3-tap" data-filter="projects">
+        <span class="material-symbols-rounded" style="font-size:19px">deployed_code</span>
+        <span class="dock-txt">Dự án</span>
+      </button>
+      <button class="dock-fab m3-tap" onclick="openModal('contactModal')">
+        <span class="material-symbols-rounded" style="font-size:19px">send</span>
+        <span>Liên hệ</span>
+      </button>
+    </div>
+  </nav>
+
+  <main class="shell">
+    <!-- TOP BAR DÙNG LIQUID-GL -->
+    <header class="top-bar-shell" data-liquid-ignore>
+      <div class="liquid-top-lens"></div>
+      <div class="top-bar-inner">
+        <div class="brand-status">
+          <span class="live-dot"></span>
+          <span>@minhanh.dev</span>
+        </div>
+
+        <div class="top-controls">
+          <div class="palette-bar" role="group" aria-label="Bảng màu Material You">
+            <button class="swatch active" data-hex="#6750A4" style="background:#6750A4" title="Tím Iris"></button>
+            <button class="swatch" data-hex="#0B57D0" style="background:#0B57D0" title="Xanh Cobalt"></button>
+            <button class="swatch" data-hex="#146C2E" style="background:#146C2E" title="Xanh Matcha"></button>
+            <button class="swatch hide-sm" data-hex="#B5411D" style="background:#B5411D" title="Cam Đất"></button>
+            <label class="custom-color-label" title="Tự chọn màu">
+              <input type="color" id="customColorPicker" class="custom-color-input" value="#6750A4" />
+            </label>
+          </div>
+
+          <button id="waveBtn" class="wave-chip m3-tap">
+            <span>👋</span>
+            <span class="wave-label">Hi</span>
+            <span id="waveCount">142</span>
+          </button>
+
+          <button id="themeBtn" class="icon-circle m3-tap" aria-label="Đổi Sáng/Tối">
+            <span class="material-symbols-rounded" id="themeIcon">light_mode</span>
+          </button>
+
+          <button id="qrBtn" class="icon-circle m3-tap" aria-label="Mã QR">
+            <span class="material-symbols-rounded">qr_code_2</span>
+          </button>
         </div>
       </div>
     </header>
 
-    <section class="card hero">
-      <img class="avatar" src="avatar.webp" alt="Harry" width="150" height="150">
-      <span class="status" data-i18n="status">Đang mở cho dự án mới</span>
-      <h1 class="dot">Harry</h1>
-      <p class="role" data-i18n="role">Designer &amp; Developer. Mình thiết kế giao diện rồi tự viết code để sản phẩm chạy thật.</p>
-      <div class="btns">
-        <a class="btn red" href="mailto:giaphuchuynh418@gmail.com" data-i18n="contactBtn">Liên hệ</a>
-        <a class="btn ghost" href="#links" data-i18n="linksBtn">Xem liên kết</a>
-      </div>
-    </section>
+    <!-- BENTO GRID -->
+    <div class="bento">
+      <!-- 1. HERO -->
+      <section class="surface-card hero-poster col-12">
+        <div class="hero-main-row">
+          <div class="hero-identity">
+            <div class="avatar-rig">
+              <div class="avatar-frame"></div>
+              <img
+                class="avatar-photo"
+                src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=420&q=85"
+                alt="Nguyễn Minh Anh"
+              />
+              <div class="verified-dot">
+                <span class="material-symbols-rounded filled" style="font-size:16px">verified</span>
+              </div>
+            </div>
 
-    <section class="card" id="links">
-      <p class="label" data-i18n="linksLabel">Kết nối</p>
-      <nav class="rows" aria-label="Links">
-        <a class="row" href="https://discord.gg/RA4uTrkU" target="_blank" rel="noopener">
-          <span class="ico dot">DC</span>
-          <span class="txt">
-            <span class="name">Discord</span><br>
-            <span class="sub" data-i18n="discordSub">Tham gia server</span>
-          </span>
-          <span class="go">→</span>
-        </a>
-        <a class="row" href="https://www.instagram.com/harry_real_channel" target="_blank" rel="noopener">
-          <span class="ico dot">IG</span>
-          <span class="txt">
-            <span class="name">Instagram</span><br>
-            <span class="sub">@harry_real_channel</span>
-          </span>
-          <span class="go">→</span>
-        </a>
-        <a class="row" href="https://www.tiktok.com/@harry_real_channel" target="_blank" rel="noopener">
-          <span class="ico dot">TT</span>
-          <span class="txt">
-            <span class="name">TikTok</span><br>
-            <span class="sub">@harry_real_channel</span>
-          </span>
-          <span class="go">→</span>
-        </a>
-        <a class="row" href="https://github.com/harryrealchannel-26" target="_blank" rel="noopener">
-          <span class="ico dot">GH</span>
-          <span class="txt">
-            <span class="name">GitHub</span><br>
-            <span class="sub">@harryrealchannel-26</span>
-          </span>
-          <span class="go">→</span>
-        </a>
-        <a class="row" href="https://zalo.me/0788319329" target="_blank" rel="noopener">
-          <span class="ico dot">ZL</span>
-          <span class="txt">
-            <span class="name">Zalo</span><br>
-            <span class="sub">0788 319 329</span>
-          </span>
-          <span class="go">→</span>
-        </a>
-        <a class="row" href="mailto:giaphuchuynh418@gmail.com">
-          <span class="ico dot">@</span>
-          <span class="txt">
-            <span class="name">Email</span><br>
-            <span class="sub">giaphuchuynh418@gmail.com</span>
-          </span>
-          <span class="go">→</span>
-        </a>
-      </nav>
-    </section>
+            <div>
+              <div class="eyebrow-badge">
+                <span class="material-symbols-rounded" style="font-size:14px">auto_awesome</span>
+                Material 3 × liquidGL
+              </div>
+              <h1 class="hero-title">Nguyễn <span class="accent">Minh Anh</span></h1>
+              <p class="hero-desc">
+                Product Designer & Creative Developer. Tạo trải nghiệm web sống động với Material Design 3 và hiệu ứng khúc xạ kính lỏng WebGL.
+              </p>
+              <div class="hero-meta-row">
+                <span class="meta-tag"><span class="material-symbols-rounded">location_on</span>TP. Hồ Chí Minh</span>
+                <span class="meta-tag"><span class="material-symbols-rounded">schedule</span><span id="clock">12:20</span></span>
+                <span class="meta-tag"><span class="material-symbols-rounded">verified_user</span>reCAPTCHA</span>
+              </div>
+            </div>
+          </div>
 
-    <section class="card proj">
-      <p class="label" data-i18n="projLabel">Dự án</p>
-      <div class="proj-img" aria-hidden="true"><span class="dot">FS</span></div>
-      <h3>FocusStudy</h3>
-      <p data-i18n="projDesc">Dự án học tập của mình trên GitHub. Mở mã nguồn để xem cách mình tổ chức code.</p>
-      <div class="btns left">
-        <a class="btn" href="https://tasksub.io/en/oJ1ID" target="_blank" rel="noopener" data-i18n="projBtn">Xem mã nguồn</a>
-      </div>
-    </section>
-
-    <section class="card" id="music">
-      <p class="label" data-i18n="musicLabel">Nghe nhạc</p>
-      <audio id="audio" src="bai-chinh.m4a" preload="metadata"></audio>
-      <div class="player">
-        <button class="play" id="playBtn" type="button" aria-label="Phát">▶</button>
-        <div class="ptxt">
-          <div class="ptitle" data-i18n="trackTitle">SOUNDCLOUD by Harry</div>
-          <input type="range" id="seek" min="0" max="100" value="0" step="0.1" aria-label="Tua bài hát">
-          <div class="ptime"><span id="cur">0:00</span><span id="dur">0:00</span></div>
+          <div class="stats-cluster">
+            <div class="stat-shape-card shape-pill-card">
+              <span class="stat-val">5+</span>
+              <span class="stat-lbl">Năm KN</span>
+            </div>
+            <div class="stat-shape-card shape-asymmetric-card">
+              <span class="stat-val">42</span>
+              <span class="stat-lbl">Dự án</span>
+            </div>
+            <div class="stat-shape-card shape-squircle-card">
+              <span class="stat-val">18k</span>
+              <span class="stat-lbl">Users</span>
+            </div>
+          </div>
         </div>
-      </div>
-    </section>
 
-    <section class="card">
-      <p class="label" data-i18n="skillsLabel">Kỹ năng</p>
-      <div class="chips">
-        <span class="chip on" data-i18n="skill1">Thiết kế giao diện</span>
-        <span class="chip on">HTML</span>
-        <span class="chip on">Kotlin</span>
-        <span class="chip" data-i18n="skill4">Lập trình</span>
-      </div>
-    </section>
+        <div class="hero-cta-row">
+          <button id="openContactBtn" class="btn-m3 btn-primary m3-tap">
+            <span class="material-symbols-rounded">send</span>
+            Liên hệ hợp tác
+          </button>
+          <button id="copyEmailBtn" class="btn-m3 btn-tonal m3-tap">
+            <span class="material-symbols-rounded">content_copy</span>
+            hello@minhanh.dev
+          </button>
+          <button id="shareBtn" class="btn-m3 btn-outline m3-tap">
+            <span class="material-symbols-rounded">share</span>
+            Chia sẻ
+          </button>
+        </div>
+      </section>
 
-    <section class="card">
-      <p class="label" data-i18n="workLabel">Làm việc cùng mình</p>
-      <p class="muted" data-i18n="workDesc">Có ý tưởng sản phẩm hoặc cần giao diện đẹp kèm code chạy được? Nhắn mình ngay.</p>
-      <div class="btns left">
-        <a class="btn red" href="https://zalo.me/0788319329" target="_blank" rel="noopener" data-i18n="zaloBtn">Nhắn Zalo</a>
-        <a class="btn ghost" href="mailto:giaphuchuynh418@gmail.com" data-i18n="emailBtn">Gửi email</a>
-      </div>
-    </section>
+      <!-- 2. FEATURED BANNER -->
+      <a href="#" data-cat="links" class="surface-card featured-card col-12 m3-tap" onclick="openProject('portfolio'); return false;">
+        <div style="display:flex; align-items:center; gap:14px;">
+          <div class="featured-badge-icon">
+            <span class="material-symbols-rounded filled" style="font-size:24px">rocket_launch</span>
+          </div>
+          <div>
+            <div style="font-family:var(--font-display); font-size:1.12rem; font-weight:800;">Portfolio & Design System 2026</div>
+            <div style="font-size:0.84rem; opacity:0.88;">Case studies UI/UX & Component Material 3 Expressive</div>
+          </div>
+        </div>
+        <span class="material-symbols-rounded">arrow_forward</span>
+      </a>
 
-    <footer>© Harry 2026</footer>
+      <!-- 3. SOCIAL GRID -->
+      <section data-cat="links" class="surface-card section-card col-7">
+        <div class="label-cap">
+          <span class="material-symbols-rounded" style="font-size:16px">hub</span>
+          Kênh kết nối
+        </div>
+        <div class="social-grid">
+          <a href="https://github.com" target="_blank" rel="noopener" class="social-tile m3-tap">
+            <div class="tile-top">
+              <div class="tile-icon"><span class="material-symbols-rounded">code</span></div>
+              <span class="material-symbols-rounded" style="font-size:18px; opacity:0.6">north_east</span>
+            </div>
+            <div>
+              <div style="font-weight:700; font-size:0.95rem;">GitHub</div>
+              <div style="font-size:0.78rem; color:var(--on-surface-variant);">@minhanh-dev</div>
+            </div>
+          </a>
 
+          <a href="https://linkedin.com" target="_blank" rel="noopener" class="social-tile m3-tap">
+            <div class="tile-top">
+              <div class="tile-icon"><span class="material-symbols-rounded">work</span></div>
+              <span class="material-symbols-rounded" style="font-size:18px; opacity:0.6">north_east</span>
+            </div>
+            <div>
+              <div style="font-weight:700; font-size:0.95rem;">LinkedIn</div>
+              <div style="font-size:0.78rem; color:var(--on-surface-variant);">Hồ sơ & CV</div>
+            </div>
+          </a>
+
+          <a href="https://instagram.com" target="_blank" rel="noopener" class="social-tile m3-tap">
+            <div class="tile-top">
+              <div class="tile-icon"><span class="material-symbols-rounded">photo_camera</span></div>
+              <span class="material-symbols-rounded" style="font-size:18px; opacity:0.6">north_east</span>
+            </div>
+            <div>
+              <div style="font-weight:700; font-size:0.95rem;">Instagram</div>
+              <div style="font-size:0.78rem; color:var(--on-surface-variant);">Desk & UI Shots</div>
+            </div>
+          </a>
+
+          <a href="https://youtube.com" target="_blank" rel="noopener" class="social-tile m3-tap">
+            <div class="tile-top">
+              <div class="tile-icon"><span class="material-symbols-rounded">play_circle</span></div>
+              <span class="material-symbols-rounded" style="font-size:18px; opacity:0.6">north_east</span>
+            </div>
+            <div>
+              <div style="font-weight:700; font-size:0.95rem;">YouTube</div>
+              <div style="font-size:0.78rem; color:var(--on-surface-variant);">Figma & Motion</div>
+            </div>
+          </a>
+        </div>
+      </section>
+
+      <!-- 4. QUOTE & AUDIO WAVEFORM -->
+      <section data-cat="links" class="surface-card audio-card col-5">
+        <div>
+          <div class="label-cap">
+            <span class="material-symbols-rounded" style="font-size:16px">format_quote</span>
+            Triết lý thiết kế
+          </div>
+          <div class="quote-box">
+            “Một giao diện xuất sắc phải mang lại cảm giác sống động và tự nhiên trong từng cú chạm.”
+          </div>
+        </div>
+
+        <div class="wave-player">
+          <div class="wave-header">
+            <div>
+              <div style="font-weight:800; font-size:0.9rem;">Ambient Coding Synth</div>
+              <div style="font-size:0.75rem; opacity:0.86;" id="audioLabel">Nhấn Play để nghe nhạc nền</div>
+            </div>
+            <button id="audioToggleBtn" class="play-fab m3-tap" aria-label="Phát / Dừng">
+              <span class="material-symbols-rounded filled" id="audioIcon">play_arrow</span>
+            </button>
+          </div>
+          <canvas id="waveCanvas"></canvas>
+        </div>
+      </section>
+
+      <!-- 5. TECH MARQUEE -->
+      <section data-cat="links" class="surface-card marquee-card col-12">
+        <div class="label-cap" style="padding: 0 22px;">
+          <span class="material-symbols-rounded" style="font-size:16px">deployed_code</span>
+          Công nghệ & Công cụ
+        </div>
+        <div class="marquee-track-wrap">
+          <div class="marquee-track">
+            <span class="tech-pill"><span class="material-symbols-rounded">design_services</span>Figma</span>
+            <span class="tech-pill"><span class="material-symbols-rounded">layers</span>Material 3</span>
+            <span class="tech-pill"><span class="material-symbols-rounded">blur_on</span>liquidGL</span>
+            <span class="tech-pill"><span class="material-symbols-rounded">code_blocks</span>React / Next.js</span>
+            <span class="tech-pill"><span class="material-symbols-rounded">bolt</span>TypeScript</span>
+            <span class="tech-pill"><span class="material-symbols-rounded">smartphone</span>Flutter</span>
+            <span class="tech-pill"><span class="material-symbols-rounded">animation</span>Motion UI</span>
+            <span class="tech-pill"><span class="material-symbols-rounded">design_services</span>Figma</span>
+            <span class="tech-pill"><span class="material-symbols-rounded">layers</span>Material 3</span>
+            <span class="tech-pill"><span class="material-symbols-rounded">blur_on</span>liquidGL</span>
+            <span class="tech-pill"><span class="material-symbols-rounded">code_blocks</span>React / Next.js</span>
+            <span class="tech-pill"><span class="material-symbols-rounded">bolt</span>TypeScript</span>
+            <span class="tech-pill"><span class="material-symbols-rounded">smartphone</span>Flutter</span>
+            <span class="tech-pill"><span class="material-symbols-rounded">animation</span>Motion UI</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- 6. PROJECTS -->
+      <article data-cat="projects" class="surface-card project-tile col-6 m3-tap" onclick="openProject('weather')">
+        <div class="project-visual vis-weather">
+          <svg class="vis-svg" viewBox="0 0 400 200" preserveAspectRatio="xMidYMid slice">
+            <circle cx="315" cy="56" r="46" fill="var(--primary)" opacity="0.35"/>
+            <path d="M125 162 Q140 112 185 118 Q215 84 255 106 Q292 108 296 162 Z" fill="#fff" opacity="0.5"/>
+            <rect x="26" y="24" width="124" height="78" rx="20" fill="var(--surface-low)" opacity="0.9"/>
+            <circle cx="52" cy="50" r="10" fill="var(--primary)"/>
+            <rect x="70" y="44" width="58" height="7" rx="3.5" fill="var(--on-surface)" opacity="0.6"/>
+          </svg>
+          <span class="glass-tag">UI Kit • Open Source</span>
+          <span class="glass-tag">Chi tiết ↗</span>
+        </div>
+        <div>
+          <h3 style="font-family:var(--font-display); font-size:1.1rem; font-weight:800;">Material Weather App</h3>
+          <p style="font-size:0.86rem; color:var(--on-surface-variant); margin-top:3px;">
+            Ứng dụng thời tiết với bảng màu biến thiên theo nhiệt độ thực tế.
+          </p>
+        </div>
+      </article>
+
+      <article data-cat="projects" class="surface-card project-tile col-6 m3-tap" onclick="openProject('focus')">
+        <div class="project-visual vis-focus">
+          <svg class="vis-svg" viewBox="0 0 400 200" preserveAspectRatio="xMidYMid slice">
+            <circle cx="295" cy="96" r="64" fill="none" stroke="var(--primary)" stroke-width="11" opacity="0.22"/>
+            <circle cx="295" cy="96" r="64" fill="none" stroke="var(--primary)" stroke-width="11" stroke-dasharray="260 420" stroke-linecap="round" opacity="0.88"/>
+            <text x="295" y="104" text-anchor="middle" font-family="JetBrains Mono, monospace" font-weight="700" font-size="22" fill="var(--on-surface)">25:00</text>
+            <rect x="28" y="36" width="136" height="22" rx="11" fill="var(--surface-low)" opacity="0.88"/>
+            <rect x="28" y="68" width="102" height="22" rx="11" fill="var(--primary)" opacity="0.38"/>
+          </svg>
+          <span class="glass-tag">Web App • 15k+ Users</span>
+          <span class="glass-tag">Chi tiết ↗</span>
+        </div>
+        <div>
+          <h3 style="font-family:var(--font-display); font-size:1.1rem; font-weight:800;">FocusFlow Pomodoro</h3>
+          <p style="font-size:0.86rem; color:var(--on-surface-variant); margin-top:3px;">
+            Không gian làm việc tập trung tối giản tích hợp âm thanh tự nhiên.
+          </p>
+        </div>
+      </article>
+    </div>
+
+    <footer class="footer">
+      Material Design 3 × <strong>liquidGL</strong> • Kéo viên kính lỏng ở góc phải để thử độ khúc xạ
+    </footer>
   </main>
 
-  <canvas id="fx" aria-hidden="true"></canvas>
-
-  <!-- Cửa sổ hướng dẫn -->
-  <div class="modal" id="helpModal" role="dialog" aria-modal="true" aria-labelledby="helpTitle" hidden>
-    <div class="modal-box">
-      <div class="modal-head">
-        <h2 id="helpTitle" data-i18n="guideLabel">Cách sử dụng</h2>
-        <button class="close" id="closeHelp" type="button" aria-label="Đóng">✕</button>
+  <!-- MODAL 1: QR -->
+  <div class="modal-backdrop" id="qrModal" data-liquid-ignore role="dialog" aria-modal="true">
+    <div class="modal-sheet" style="max-width:340px; text-align:center;">
+      <span class="material-symbols-rounded filled" style="font-size:30px; color:var(--primary)">qr_code_scanner</span>
+      <h2 style="font-family:var(--font-display); font-size:1.25rem; font-weight:800; margin-top:6px;">Quét mã mở Bio</h2>
+      <div class="qr-card">
+        <svg viewBox="0 0 100 100" width="146" height="146" fill="#1B1822">
+          <path d="M10,10 h26 v26 h-26 z M16,16 v14 h14 v-14 z M20,20 h6 v6 h-6 z"/>
+          <path d="M64,10 h26 v26 h-26 z M70,16 v14 h14 v-14 z M74,20 h6 v6 h-6 z"/>
+          <path d="M10,64 h26 v26 h-26 z M16,70 v14 h14 v-14 z M20,74 h6 v6 h-6 z"/>
+          <rect x="42" y="10" width="6" height="6" rx="2"/><rect x="52" y="10" width="6" height="6" rx="2"/>
+          <rect x="42" y="22" width="16" height="6" rx="2"/><rect x="42" y="34" width="6" height="12" rx="2"/>
+          <rect x="10" y="44" width="14" height="6" rx="2"/><rect x="30" y="44" width="8" height="12" rx="2"/>
+          <rect x="52" y="42" width="12" height="12" rx="3"/><rect x="70" y="42" width="8" height="6" rx="2"/>
+          <rect x="84" y="44" width="6" height="16" rx="2"/><rect x="44" y="60" width="10" height="6" rx="2"/>
+          <rect x="64" y="64" width="10" height="10" rx="3"/><rect x="80" y="66" width="10" height="6" rx="2"/>
+          <rect x="42" y="74" width="16" height="6" rx="2"/><rect x="64" y="80" width="8" height="10" rx="2"/>
+          <rect x="78" y="80" width="12" height="10" rx="2"/><rect x="46" y="84" width="10" height="6" rx="2"/>
+        </svg>
       </div>
-      <ol class="guide">
-        <li>
-          <div>
-            <h3 data-i18n="g1t">Xem thông tin</h3>
-            <p data-i18n="g1d">Phần đầu trang là giới thiệu ngắn. Bấm "Xem liên kết" để cuộn xuống danh sách mạng xã hội.</p>
-          </div>
-        </li>
-        <li>
-          <div>
-            <h3 data-i18n="g2t">Kết nối với mình</h3>
-            <p data-i18n="g2d">Bấm vào từng dòng để mở Discord, Instagram, TikTok, GitHub, Zalo hoặc email. Các link mở ở tab mới.</p>
-          </div>
-        </li>
-        <li>
-          <div>
-            <h3 data-i18n="g3t">Đổi ngôn ngữ</h3>
-            <p data-i18n="g3d">Bấm nút EN ở góc trên để xem bằng tiếng Anh, bấm VI để quay lại tiếng Việt. Trang nhớ lựa chọn của bạn.</p>
-          </div>
-        </li>
-        <li>
-          <div>
-            <h3 data-i18n="g4t">Đổi giao diện</h3>
-            <p data-i18n="g4d">Bấm ô tròn màu ở góc trên, chọn một theme trong danh sách. Trang nhớ theme bạn đã chọn cho lần sau.</p>
-          </div>
-        </li>
-        <li>
-          <div>
-            <h3 data-i18n="g5t">Xem dự án và liên hệ</h3>
-            <p data-i18n="g5d">Bấm "Xem mã nguồn" để mở FocusStudy trên GitHub. Muốn trao đổi công việc, bấm "Nhắn Zalo" hoặc "Gửi email".</p>
-          </div>
-        </li>
-      </ol>
+      <button class="btn-m3 btn-primary m3-tap" style="width:100%" onclick="closeModal('qrModal')">Đóng</button>
     </div>
   </div>
 
+  <!-- MODAL 2: CONTACT + GOOGLE RECAPTCHA -->
+  <div class="modal-backdrop" id="contactModal" data-liquid-ignore role="dialog" aria-modal="true">
+    <div class="modal-sheet">
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <div>
+          <h2 style="font-family:var(--font-display); font-size:1.3rem; font-weight:800;">Gửi tin nhắn</h2>
+          <p style="font-size:0.8rem; color:var(--on-surface-variant);">Xác thực Google reCAPTCHA trước khi gửi</p>
+        </div>
+        <button class="icon-circle m3-tap" onclick="closeModal('contactModal')" aria-label="Đóng">
+          <span class="material-symbols-rounded">close</span>
+        </button>
+      </div>
+
+      <div class="topic-chips">
+        <button type="button" class="topic-chip selected">Thiết kế UI/UX</button>
+        <button type="button" class="topic-chip">Web App</button>
+        <button type="button" class="topic-chip">Design System</button>
+      </div>
+
+      <form id="contactForm" class="m3-form">
+        <div>
+          <label class="m3-field-label" for="senderName">Tên của bạn</label>
+          <input class="m3-input" id="senderName" type="text" placeholder="Ví dụ: Hoàng Nam" required />
+        </div>
+        <div>
+          <label class="m3-field-label" for="senderEmail">Email liên hệ</label>
+          <input class="m3-input" id="senderEmail" type="email" placeholder="name@example.com" required />
+        </div>
+        <div>
+          <label class="m3-field-label" for="senderMsg">Nội dung tin nhắn</label>
+          <textarea class="m3-textarea" id="senderMsg" placeholder="Mô tả yêu cầu của bạn..." required></textarea>
+        </div>
+
+        <div class="recaptcha-shell" id="recaptchaShell">
+          <div class="recaptcha-scale-wrap" id="recaptchaMount"></div>
+        </div>
+
+        <div style="display:flex; gap:8px; margin-top:4px;">
+          <button type="submit" class="btn-m3 btn-primary m3-tap" style="flex:1">
+            <span class="material-symbols-rounded">send</span>
+            Xác nhận & Gửi
+          </button>
+          <button type="button" class="btn-m3 btn-tonal m3-tap" onclick="copyEmailAndClose()">
+            <span class="material-symbols-rounded">content_copy</span>
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL 3: PROJECT DETAIL -->
+  <div class="modal-backdrop" id="projectModal" data-liquid-ignore role="dialog" aria-modal="true">
+    <div class="modal-sheet">
+      <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:12px;">
+        <div>
+          <span id="projTag" style="font-size:0.74rem; font-weight:700; color:var(--primary); text-transform:uppercase;">Case Study</span>
+          <h2 id="projTitle" style="font-family:var(--font-display); font-size:1.35rem; font-weight:800; margin-top:2px;">Project</h2>
+        </div>
+        <button class="icon-circle m3-tap" onclick="closeModal('projectModal')" aria-label="Đóng">
+          <span class="material-symbols-rounded">close</span>
+        </button>
+      </div>
+      <p id="projDesc" style="font-size:0.9rem; color:var(--on-surface-variant); margin-top:10px;"></p>
+      <div id="projHighlights" style="margin:14px 0; padding:12px; border-radius:var(--r-md); background:var(--surface-card); font-size:0.84rem; display:flex; flex-direction:column; gap:5px;"></div>
+      <button class="btn-m3 btn-primary m3-tap" style="width:100%" onclick="closeModal('projectModal')">Đóng</button>
+    </div>
+  </div>
+
+  <!-- SNACKBAR -->
+  <div id="snackbar" class="snackbar" data-liquid-ignore role="status" aria-live="polite">
+    <span class="material-symbols-rounded filled" style="font-size:18px">check_circle</span>
+    <span id="snackbarText">Đã sao chép!</span>
+  </div>
+
   <script>
-    (function () {
-      var T = {
-        vi: {
-          status: 'Đang mở cho dự án mới',
-          role: 'Designer & Developer. Mình thiết kế giao diện rồi tự viết code để sản phẩm chạy thật.',
-          contactBtn: 'Liên hệ',
-          linksBtn: 'Xem liên kết',
-          guideLabel: 'Cách sử dụng',
-          g1t: 'Xem thông tin',
-          g1d: 'Phần đầu trang là giới thiệu ngắn. Bấm "Xem liên kết" để cuộn xuống danh sách mạng xã hội.',
-          g2t: 'Kết nối với mình',
-          g2d: 'Bấm vào từng dòng để mở Discord, Instagram, TikTok, GitHub, Zalo hoặc email. Các link mở ở tab mới.',
-          g3t: 'Đổi ngôn ngữ',
-          g3d: 'Bấm nút EN ở góc trên để xem bằng tiếng Anh, bấm VI để quay lại tiếng Việt. Trang nhớ lựa chọn của bạn.',
-          g4t: 'Đổi giao diện',
-          g4d: 'Bấm ô tròn màu ở góc trên, chọn một theme trong danh sách. Trang nhớ theme bạn đã chọn cho lần sau.',
-          g5t: 'Xem dự án và liên hệ',
-          g5d: 'Bấm "Xem mã nguồn" để mở FocusStudy trên GitHub. Muốn trao đổi công việc, bấm "Nhắn Zalo" hoặc "Gửi email".',
-          linksLabel: 'Kết nối',
-          discordSub: 'Tham gia server',
-          projLabel: 'Dự án',
-          projDesc: 'Dự án học tập của mình trên GitHub. Mở mã nguồn để xem cách mình tổ chức code.',
-          projBtn: 'Xem mã nguồn',
-          supportBtn: 'Ủng hộ mình',
-          musicLabel: 'Nghe nhạc',
-          trackTitle: 'Bài hát của Harry',
-          skillsLabel: 'Kỹ năng',
-          skill1: 'Thiết kế giao diện',
-          skill4: 'Lập trình',
-          workLabel: 'Làm việc cùng mình',
-          workDesc: 'Có ý tưởng sản phẩm hoặc cần giao diện đẹp kèm code chạy được? Nhắn mình ngay.',
-          zaloBtn: 'Nhắn Zalo',
-          emailBtn: 'Gửi email',
-          themeTitle: 'Giao diện',
-          themeLabel: 'Chọn giao diện',
-          langLabel: 'Đổi sang tiếng Anh',
-          helpLabel: 'Hướng dẫn sử dụng',
-          closeLabel: 'Đóng',
-          ariaLinks: 'Liên kết',
-          ariaAvatar: 'Harry',
-          nextLabel: 'EN'
-        },
-        en: {
-          status: 'Open for new projects',
-          role: 'Designer & Developer. I design interfaces and write the code myself, so products actually run.',
-          contactBtn: 'Contact',
-          linksBtn: 'See links',
-          guideLabel: 'How to use this page',
-          g1t: 'See the info',
-          g1d: 'The top of the page is a short introduction. Tap "See links" to scroll down to the social links.',
-          g2t: 'Connect with me',
-          g2d: 'Tap any row to open Discord, Instagram, TikTok, GitHub, Zalo or email. Links open in a new tab.',
-          g3t: 'Change language',
-          g3d: 'Tap EN at the top to read in English, tap VI to switch back to Vietnamese. The page remembers your choice.',
-          g4t: 'Change theme',
-          g4d: 'Tap the colored circle at the top and pick a theme from the list. The page remembers your choice for next time.',
-          g5t: 'Project and contact',
-          g5d: 'Tap "View source code" to open FocusStudy on GitHub. To work together, tap "Message on Zalo" or "Send email".',
-          linksLabel: 'Connect',
-          discordSub: 'Join the server',
-          projLabel: 'Project',
-          projDesc: 'A study project of mine on GitHub. Open the source code to see how I organize it.',
-          projBtn: 'View source code',
-          supportBtn: 'Support me',
-          musicLabel: 'Listen',
-          trackTitle: "Harry's track",
-          skillsLabel: 'Skills',
-          skill1: 'UI design',
-          skill4: 'Programming',
-          workLabel: 'Work with me',
-          workDesc: 'Have a product idea or need a beautiful interface with working code? Message me.',
-          zaloBtn: 'Message on Zalo',
-          emailBtn: 'Send email',
-          themeTitle: 'Theme',
-          themeLabel: 'Choose theme',
-          langLabel: 'Switch to Vietnamese',
-          helpLabel: 'How to use',
-          closeLabel: 'Close',
-          ariaLinks: 'Links',
-          ariaAvatar: 'Harry',
-          nextLabel: 'VI'
-        }
-      };
-
-      var THEMES = [
-        { id: 'paper',      name: 'Paper',            dark: false, bg: '#F2F2F2', card: '#FFFFFF', ink: '#111111', muted: '#6B6B6B', line: '#E3E3E3', accent: '#D71921', chip: '#F5F5F5' },
-        { id: 'flexoki',    name: 'Flexoki Light',    dark: false, bg: '#FFFCF0', card: '#F2F0E5', ink: '#100F0F', muted: '#6F6E69', line: '#DAD8CE', accent: '#D14D41', chip: '#E6E4D9' },
-        { id: 'latte',      name: 'Catppuccin Latte', dark: false, bg: '#EFF1F5', card: '#FFFFFF', ink: '#4C4F69', muted: '#6C6F85', line: '#CCD0DA', accent: '#D20F39', chip: '#E6E9EF' },
-        { id: 'tokyo',      name: 'Tokyo Night',      dark: true,  bg: '#1A1B26', card: '#24283B', ink: '#C0CAF5', muted: '#7A82A8', line: '#3B4261', accent: '#F7768E', chip: '#292E42' },
-        { id: 'mocha',      name: 'Catppuccin Mocha', dark: true,  bg: '#1E1E2E', card: '#313244', ink: '#CDD6F4', muted: '#A6ADC8', line: '#45475A', accent: '#F38BA8', chip: '#181825' },
-        { id: 'gruvbox',    name: 'Gruvbox',          dark: true,  bg: '#282828', card: '#3C3836', ink: '#EBDBB2', muted: '#A89984', line: '#504945', accent: '#FB4934', chip: '#32302F' },
-        { id: 'nord',       name: 'Nord',             dark: true,  bg: '#2E3440', card: '#3B4252', ink: '#ECEFF4', muted: '#9AA5B8', line: '#4C566A', accent: '#88C0D0', chip: '#434C5E' },
-        { id: 'rosepine',   name: 'Rose Pine',        dark: true,  bg: '#191724', card: '#1F1D2E', ink: '#E0DEF4', muted: '#908CAA', line: '#26233A', accent: '#EB6F92', chip: '#26233A' },
-        { id: 'everforest', name: 'Everforest',       dark: true,  bg: '#2D353B', card: '#343F44', ink: '#D3C6AA', muted: '#859289', line: '#475258', accent: '#A7C080', chip: '#3D484D' },
-        { id: 'kanagawa',   name: 'Kanagawa',         dark: true,  bg: '#1F1F28', card: '#2A2A37', ink: '#DCD7BA', muted: '#727169', line: '#363646', accent: '#E46876', chip: '#252535' }
-      ];
-
-      var root = document.documentElement;
-      var langBtn = document.getElementById('langBtn');
-      var themeBtn = document.getElementById('themeBtn');
-      var tpanel = document.getElementById('tpanel');
-      var tlist = document.getElementById('tlist');
-      var helpBtn = document.getElementById('helpBtn');
-      var helpModal = document.getElementById('helpModal');
-      var closeHelp = document.getElementById('closeHelp');
-      var avatar = document.querySelector('.avatar');
-      var navLinks = document.getElementById('links');
-
-      var lang = 'vi';
-      try { lang = localStorage.getItem('bio-lang') || 'vi'; } catch (e) {}
-      if (lang !== 'vi' && lang !== 'en') lang = 'vi';
-
-      var themeId = null;
-      try { themeId = localStorage.getItem('bio-theme-id'); } catch (e) {}
-      if (!themeId) {
-        themeId = matchMedia('(prefers-color-scheme: dark)').matches ? 'tokyo' : 'paper';
-      }
-
-      function findTheme(id) {
-        for (var k = 0; k < THEMES.length; k++) {
-          if (THEMES[k].id === id) return THEMES[k];
-        }
-        return THEMES[0];
-      }
-
-      function setTheme(id) {
-        var t = findTheme(id);
-        themeId = t.id;
-        root.style.setProperty('--bg', t.bg);
-        root.style.setProperty('--card', t.card);
-        root.style.setProperty('--ink', t.ink);
-        root.style.setProperty('--muted', t.muted);
-        root.style.setProperty('--line', t.line);
-        root.style.setProperty('--accent', t.accent);
-        root.style.setProperty('--chip', t.chip);
-        root.style.colorScheme = t.dark ? 'dark' : 'light';
-        themeBtn.querySelector('span').style.background = t.accent;
-        try { localStorage.setItem('bio-theme-id', t.id); } catch (e) {}
-        markActive();
-      }
-
-      function buildThemeList() {
-        tlist.innerHTML = '';
-        THEMES.forEach(function (t) {
-          var b = document.createElement('button');
-          b.type = 'button';
-          b.className = 'tbtn';
-          b.setAttribute('data-id', t.id);
-          b.innerHTML =
-            '<span class="name"></span>' +
-            '<span class="dots">' +
-              '<i style="background:' + t.bg + '"></i>' +
-              '<i style="background:' + t.card + '"></i>' +
-              '<i style="background:' + t.ink + '"></i>' +
-              '<i style="background:' + t.accent + '"></i>' +
-            '</span>';
-          b.querySelector('.name').textContent = t.name;
-          b.addEventListener('click', function () {
-            setTheme(t.id);
-            closePanel();
+    /* ========================================================================
+       1. KHỞI TẠO LIQUID-GL (CDN) & KÉO THẢ CẢM ỨNG TRÊN ĐIỆN THOẠI
+       ======================================================================== */
+    window.addEventListener('load', () => {
+      if (typeof liquidGL === 'function') {
+        try {
+          liquidGL({
+            target: '.liquid-top-lens',
+            snapshot: 'main',
+            resolution: 1.2,
+            refraction: 0.018,
+            aberration: 0.25,
+            bevelDepth: 0.06,
+            bevelWidth: 0.14,
+            frost: 4,
+            shadow: false,
+            specular: true,
+            content: false
           });
-          tlist.appendChild(b);
-        });
-      }
 
-      function markActive() {
-        tlist.querySelectorAll('.tbtn').forEach(function (b) {
-          var on = b.getAttribute('data-id') === themeId;
-          b.classList.toggle('on', on);
-          if (on) b.setAttribute('aria-current', 'true');
-          else b.removeAttribute('aria-current');
-        });
-      }
+          liquidGL({
+            target: '.liquid-dock-lens',
+            snapshot: 'main',
+            resolution: 1.2,
+            refraction: 0.022,
+            aberration: 0.3,
+            bevelDepth: 0.08,
+            bevelWidth: 0.16,
+            frost: 5,
+            shadow: false,
+            specular: true,
+            content: false
+          });
 
-      function openPanel() {
-        tpanel.hidden = false;
-        themeBtn.setAttribute('aria-expanded', 'true');
-      }
-
-      function closePanel() {
-        tpanel.hidden = true;
-        themeBtn.setAttribute('aria-expanded', 'false');
-      }
-
-      themeBtn.addEventListener('click', function (e) {
-        e.stopPropagation();
-        if (tpanel.hidden) openPanel();
-        else closePanel();
-      });
-
-      function openHelp() {
-        helpModal.hidden = false;
-        closeHelp.focus();
-      }
-
-      function closeHelpModal() {
-        helpModal.hidden = true;
-        helpBtn.focus();
-      }
-
-      helpBtn.addEventListener('click', openHelp);
-      closeHelp.addEventListener('click', closeHelpModal);
-      helpModal.addEventListener('click', function (e) {
-        if (e.target === helpModal) closeHelpModal();
-      });
-
-      document.addEventListener('click', function (e) {
-        if (!tpanel.hidden && !tpanel.contains(e.target) && e.target !== themeBtn) closePanel();
-      });
-
-      document.addEventListener('keydown', function (e) {
-        if (e.key === 'Escape') {
-          closePanel();
-          if (!helpModal.hidden) closeHelpModal();
+          liquidGL({
+            target: '#liquidOrb',
+            snapshot: 'main',
+            resolution: 1.4,
+            refraction: 0.045,
+            aberration: 0.48,
+            bevelDepth: 0.12,
+            bevelWidth: 0.22,
+            frost: 0.5,
+            magnify: 1.24,
+            shadow: true,
+            specular: true,
+            content: true
+          });
+        } catch (err) {
+          console.warn('liquidGL fallback:', err);
         }
-      });
-
-      function apply() {
-        var d = T[lang];
-        root.setAttribute('lang', lang);
-        document.querySelectorAll('[data-i18n]').forEach(function (el) {
-          var key = el.getAttribute('data-i18n');
-          if (d[key] !== undefined) el.textContent = d[key];
-        });
-        langBtn.textContent = d.nextLabel;
-        langBtn.setAttribute('aria-label', d.langLabel);
-        themeBtn.setAttribute('aria-label', d.themeLabel);
-        helpBtn.setAttribute('aria-label', d.helpLabel);
-        closeHelp.setAttribute('aria-label', d.closeLabel);
-        avatar.setAttribute('alt', d.ariaAvatar);
-        navLinks.setAttribute('aria-label', d.ariaLinks);
       }
+    });
 
-      langBtn.addEventListener('click', function () {
-        lang = lang === 'vi' ? 'en' : 'vi';
-        try { localStorage.setItem('bio-lang', lang); } catch (e) {}
-        apply();
-      });
+    // Kéo thả viên thấu kính mượt mà trên cả cảm ứng điện thoại & chuột
+    const orb = document.getElementById('liquidOrb');
+    let dragging = false, startX = 0, startY = 0, orbX = 0, orbY = 0;
 
-      buildThemeList();
-      setTheme(themeId);
-      apply();
-    })();
-  </script>
+    orb.addEventListener('pointerdown', e => {
+      dragging = true;
+      orb.setPointerCapture(e.pointerId);
+      const rect = orb.getBoundingClientRect();
+      orb.style.right = 'auto';
+      orb.style.bottom = 'auto';
+      orb.style.left = rect.left + 'px';
+      orb.style.top = rect.top + 'px';
+      startX = e.clientX - rect.left;
+      startY = e.clientY - rect.top;
+    });
 
-  <script>
-    (function () {
-      var a = document.getElementById('audio');
-      var playBtn = document.getElementById('playBtn');
-      var seek = document.getElementById('seek');
-      var cur = document.getElementById('cur');
-      var dur = document.getElementById('dur');
+    orb.addEventListener('pointermove', e => {
+      if (!dragging) return;
+      orbX = Math.max(8, Math.min(window.innerWidth - 82, e.clientX - startX));
+      orbY = Math.max(8, Math.min(window.innerHeight - 82, e.clientY - startY));
+      orb.style.left = orbX + 'px';
+      orb.style.top = orbY + 'px';
+    });
 
-      function fmt(s) {
-        if (!isFinite(s)) return '0:00';
-        var m = Math.floor(s / 60), c = Math.floor(s % 60);
-        return m + ':' + (c < 10 ? '0' : '') + c;
-      }
+    orb.addEventListener('pointerup', () => { dragging = false; });
+    orb.addEventListener('pointercancel', () => { dragging = false; });
 
-      playBtn.addEventListener('click', function () {
-        if (a.paused) a.play().catch(function () {});
-        else a.pause();
-      });
-      a.addEventListener('play', function () { playBtn.textContent = '❚❚'; });
-      a.addEventListener('pause', function () { playBtn.textContent = '▶'; });
-      a.addEventListener('ended', function () { playBtn.textContent = '▶'; });
-      a.addEventListener('loadedmetadata', function () { dur.textContent = fmt(a.duration); });
-      a.addEventListener('timeupdate', function () {
-        if (a.duration) {
-          seek.value = a.currentTime / a.duration * 100;
-          cur.textContent = fmt(a.currentTime);
+    /* ========================================================================
+       2. MATERIAL YOU COLOR ENGINE + RECAPTCHA THEME SYNC
+       ======================================================================== */
+    const root = document.documentElement;
+    const swatches = document.querySelectorAll('.swatch');
+    const customPicker = document.getElementById('customColorPicker');
+    const themeBtn = document.getElementById('themeBtn');
+    const themeIcon = document.getElementById('themeIcon');
+
+    // Thay bằng Site Key thật từ https://www.google.com/recaptcha/admin khi public
+    const RECAPTCHA_SITE_KEY = '6LeIxAcTAAAAAJcZVRqyHh71UMIEGNQ_MXjiZKhI';
+    let recaptchaWidgetId = null;
+    let recaptchaReady = false;
+    const isFileProtocol = window.location.protocol === 'file:';
+
+    function hexToHSL(hex) {
+      let r = parseInt(hex.slice(1, 3), 16) / 255;
+      let g = parseInt(hex.slice(3, 5), 16) / 255;
+      let b = parseInt(hex.slice(5, 7), 16) / 255;
+      let max = Math.max(r, g, b), min = Math.min(r, g, b);
+      let h = 0, s = 0, l = (max + min) / 2;
+      if (max !== min) {
+        let d = max - min;
+        s = l > 0.5 ? d / (2 - max - min) : d / (max + min);
+        switch (max) {
+          case r: h = (g - b) / d + (g < b ? 6 : 0); break;
+          case g: h = (b - r) / d + 2; break;
+          case b: h = (r - g) / d + 4; break;
         }
-      });
-      seek.addEventListener('input', function () {
-        if (a.duration) a.currentTime = seek.value / 100 * a.duration;
-      });
-    })();
-  </script>
+        h *= 60;
+      }
+      return { h: Math.round(h), s: Math.round(s * 100) };
+    }
 
-  <script>
-    (function () {
-      var canvas = document.getElementById('fx');
-      var btn = document.getElementById('fxBtn');
-      var langBtn = document.getElementById('langBtn');
-      if (!canvas || !btn) return;
+    const clamp = (v, min, max) => Math.min(Math.max(v, min), max);
 
-      var ctx = canvas.getContext('2d');
-      var dpr = Math.min(window.devicePixelRatio || 1, 2);
-      var w = 0, h = 0, raf = null, parts = [];
-      var MODES = ['off', 'snow', 'rain', 'stars'];
-      var SYM = { off: '—', snow: '❄', rain: '☔', stars: '✦' };
-      var LABEL = {
-        vi: { off: 'Tắt hiệu ứng', snow: 'Tuyết rơi', rain: 'Mưa', stars: 'Sao lấp lánh' },
-        en: { off: 'No effect', snow: 'Snow', rain: 'Rain', stars: 'Twinkling stars' }
-      };
-      var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-      var mode = 'off';
+    function applyMaterialPalette(hex, theme) {
+      const { h, s } = hexToHSL(hex);
+      const h3 = (h + 48) % 360;
+      const sat = clamp(s, 42, 84);
+      const vars = {};
+
+      if (theme === 'dark') {
+        vars['--primary'] = `hsl(${h}, ${clamp(sat + 10, 62, 92)}%, 82%)`;
+        vars['--on-primary'] = `hsl(${h}, 65%, 18%)`;
+        vars['--primary-container'] = `hsl(${h}, ${clamp(sat * 0.72, 36, 58)}%, 27%)`;
+        vars['--on-primary-container'] = `hsl(${h}, 85%, 92%)`;
+        vars['--secondary-container'] = `hsl(${h}, 20%, 24%)`;
+        vars['--on-secondary-container'] = `hsl(${h}, 28%, 90%)`;
+        vars['--tertiary'] = `hsl(${h3}, 72%, 82%)`;
+        vars['--tertiary-container'] = `hsl(${h3}, 42%, 26%)`;
+        vars['--on-tertiary-container'] = `hsl(${h3}, 82%, 92%)`;
+        vars['--surface'] = `hsl(${h}, 18%, 6.5%)`;
+        vars['--surface-low'] = `hsl(${h}, 18%, 10%)`;
+        vars['--surface-card'] = `hsl(${h}, 17%, 12.5%)`;
+        vars['--surface-high'] = `hsl(${h}, 16%, 17.5%)`;
+        vars['--on-surface'] = `hsl(${h}, 18%, 94%)`;
+        vars['--on-surface-variant'] = `hsl(${h}, 12%, 74%)`;
+        vars['--outline-variant'] = `hsla(${h}, 45%, 80%, 0.14)`;
+        vars['--inverse-surface'] = `hsl(${h}, 18%, 92%)`;
+        vars['--inverse-on-surface'] = `hsl(${h}, 18%, 11%)`;
+        vars['--error'] = `#F2B8B5`;
+      } else {
+        const safeL = (h > 44 && h < 192) ? 31 : 41;
+        vars['--primary'] = `hsl(${h}, ${sat}%, ${safeL}%)`;
+        vars['--on-primary'] = `#FFFFFF`;
+        vars['--primary-container'] = `hsl(${h}, ${clamp(sat + 8, 52, 88)}%, 90%)`;
+        vars['--on-primary-container'] = `hsl(${h}, 75%, 14%)`;
+        vars['--secondary-container'] = `hsl(${h}, 28%, 90%)`;
+        vars['--on-secondary-container'] = `hsl(${h}, 28%, 16%)`;
+        vars['--tertiary'] = `hsl(${h3}, 48%, 36%)`;
+        vars['--tertiary-container'] = `hsl(${h3}, 68%, 90%)`;
+        vars['--on-tertiary-container'] = `hsl(${h3}, 70%, 15%)`;
+        vars['--surface'] = `hsl(${h}, 28%, 98%)`;
+        vars['--surface-low'] = `hsl(${h}, 30%, 95.5%)`;
+        vars['--surface-card'] = `hsl(${h}, 26%, 94%)`;
+        vars['--surface-high'] = `hsl(${h}, 22%, 90%)`;
+        vars['--on-surface'] = `hsl(${h}, 14%, 11%)`;
+        vars['--on-surface-variant'] = `hsl(${h}, 12%, 34%)`;
+        vars['--outline-variant'] = `hsla(${h}, 22%, 40%, 0.16)`;
+        vars['--inverse-surface'] = `hsl(${h}, 15%, 18%)`;
+        vars['--inverse-on-surface'] = `hsl(${h}, 24%, 95%)`;
+        vars['--error'] = `#B3261E`;
+      }
+
+      Object.entries(vars).forEach(([k, v]) => root.style.setProperty(k, v));
+      root.setAttribute('data-theme', theme);
+      themeIcon.textContent = theme === 'dark' ? 'light_mode' : 'dark_mode';
+      localStorage.setItem('m3_lgl_hex', hex);
+      localStorage.setItem('m3_lgl_theme', theme);
+    }
+
+    let currentHex = localStorage.getItem('m3_lgl_hex') || '#6750A4';
+    let currentTheme = localStorage.getItem('m3_lgl_theme') || 'dark';
+    customPicker.value = currentHex;
+
+    function syncSwatches(hex) {
+      swatches.forEach(s => s.classList.toggle('active', s.dataset.hex.toLowerCase() === hex.toLowerCase()));
+    }
+
+    applyMaterialPalette(currentHex, currentTheme);
+    syncSwatches(currentHex);
+
+    swatches.forEach(s => s.addEventListener('click', () => {
+      currentHex = s.dataset.hex;
+      customPicker.value = currentHex;
+      syncSwatches(currentHex);
+      applyMaterialPalette(currentHex, currentTheme);
+    }));
+
+    customPicker.addEventListener('input', e => {
+      currentHex = e.target.value;
+      syncSwatches(currentHex);
+      applyMaterialPalette(currentHex, currentTheme);
+    });
+
+    themeBtn.addEventListener('click', () => {
+      currentTheme = currentTheme === 'dark' ? 'light' : 'dark';
+      applyMaterialPalette(currentHex, currentTheme);
+      renderRecaptchaWidget();
+    });
+
+    /* ========================================================================
+       3. GOOGLE RECAPTCHA & CONTACT FORM
+       ======================================================================== */
+    function renderRecaptchaWidget() {
+      const mount = document.getElementById('recaptchaMount');
+      if (isFileProtocol) {
+        mount.innerHTML = `<div class="file-notice"><strong>Google reCAPTCHA v2</strong> đã sẵn sàng.<br/>Khi up lên GitHub Pages (<code>https://</code>), widget xác thực sẽ tự động hiển thị tại đây.</div>`;
+        return;
+      }
+      if (!recaptchaReady || typeof grecaptcha === 'undefined') return;
+      mount.innerHTML = '';
+      const box = document.createElement('div');
+      mount.appendChild(box);
       try {
-        var saved = localStorage.getItem('bio-fx');
-        if (MODES.indexOf(saved) > -1) mode = saved;
-      } catch (e) {}
+        recaptchaWidgetId = grecaptcha.render(box, {
+          sitekey: RECAPTCHA_SITE_KEY,
+          theme: currentTheme === 'dark' ? 'dark' : 'light'
+        });
+      } catch (err) { console.warn(err); }
+    }
 
-      function lang() {
-        return document.documentElement.getAttribute('lang') === 'en' ? 'en' : 'vi';
-      }
+    window.onRecaptchaLoad = function () {
+      recaptchaReady = true;
+      renderRecaptchaWidget();
+    };
+    if (isFileProtocol) renderRecaptchaWidget();
 
-      function color() {
-        return getComputedStyle(document.documentElement).getPropertyValue('--muted').trim() || '#888';
-      }
-
-      function size() {
-        w = window.innerWidth;
-        h = window.innerHeight;
-        canvas.width = w * dpr;
-        canvas.height = h * dpr;
-        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      }
-
-      function make() {
-        if (mode === 'snow') {
-          return { x: Math.random() * w, y: Math.random() * h, r: Math.random() * 2.5 + 1, v: Math.random() * 0.8 + 0.4, p: Math.random() * Math.PI * 2 };
-        }
-        if (mode === 'rain') {
-          return { x: Math.random() * w, y: Math.random() * h, l: Math.random() * 14 + 10, v: Math.random() * 6 + 8 };
-        }
-        return { x: Math.random() * w, y: Math.random() * h, r: Math.random() * 1.6 + 0.6, ph: Math.random() * Math.PI * 2, sp: Math.random() * 0.03 + 0.01 };
-      }
-
-      function init() {
-        parts = [];
-        ctx.clearRect(0, 0, w, h);
-        if (mode === 'off') return;
-        var n = mode === 'rain' ? 90 : (mode === 'stars' ? 70 : 60);
-        for (var i = 0; i < n; i++) parts.push(make());
-      }
-
-      function frame() {
-        ctx.clearRect(0, 0, w, h);
-        if (mode === 'off') return;
-        var c = color();
-        ctx.fillStyle = c;
-        ctx.strokeStyle = c;
-        for (var i = 0; i < parts.length; i++) {
-          var p = parts[i];
-          if (mode === 'snow') {
-            p.p += 0.01;
-            p.y += p.v;
-            p.x += Math.sin(p.p) * 0.5;
-            if (p.y > h + 5) { p.y = -5; p.x = Math.random() * w; }
-            ctx.globalAlpha = 0.85;
-            ctx.beginPath();
-            ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-            ctx.fill();
-          } else if (mode === 'rain') {
-            p.y += p.v;
-            p.x -= p.v * 0.15;
-            if (p.y > h + 20) { p.y = -20; p.x = Math.random() * w; }
-            ctx.globalAlpha = 0.35;
-            ctx.lineWidth = 1;
-            ctx.beginPath();
-            ctx.moveTo(p.x, p.y);
-            ctx.lineTo(p.x + p.l * 0.15, p.y + p.l);
-            ctx.stroke();
-          } else {
-            p.ph += p.sp;
-            ctx.globalAlpha = 0.25 + 0.75 * Math.abs(Math.sin(p.ph));
-            ctx.beginPath();
-            ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-            ctx.fill();
-          }
-        }
-        ctx.globalAlpha = 1;
-      }
-
-      function loop() {
-        frame();
-        raf = requestAnimationFrame(loop);
-      }
-
-      function stop() {
-        if (raf) { cancelAnimationFrame(raf); raf = null; }
-      }
-
-      function label() {
-        var l = lang();
-        btn.textContent = SYM[mode];
-        btn.setAttribute('aria-label', LABEL[l][mode]);
-        btn.title = LABEL[l][mode];
-      }
-
-      function setMode(m) {
-        mode = m;
-        try { localStorage.setItem('bio-fx', m); } catch (e) {}
-        stop();
-        init();
-        label();
-        if (mode !== 'off' && !reduce) loop();
-        else frame();
-      }
-
-      btn.addEventListener('click', function () {
-        setMode(MODES[(MODES.indexOf(mode) + 1) % MODES.length]);
+    let selectedTopic = 'Thiết kế UI/UX';
+    document.querySelectorAll('.topic-chip').forEach(chip => {
+      chip.addEventListener('click', () => {
+        document.querySelectorAll('.topic-chip').forEach(c => c.classList.remove('selected'));
+        chip.classList.add('selected');
+        selectedTopic = chip.textContent;
       });
-      langBtn.addEventListener('click', function () { setTimeout(label, 0); });
-      window.addEventListener('resize', function () { size(); init(); });
+    });
 
-      size();
-      setMode(mode);
-    })();
+    const contactForm = document.getElementById('contactForm');
+    const recaptchaShell = document.getElementById('recaptchaShell');
+
+    contactForm.addEventListener('submit', function (e) {
+      e.preventDefault();
+      if (!isFileProtocol) {
+        if (typeof grecaptcha === 'undefined' || recaptchaWidgetId === null) {
+          showToast('reCAPTCHA đang tải, vui lòng đợi chút.');
+          return;
+        }
+        const token = grecaptcha.getResponse(recaptchaWidgetId);
+        if (!token) {
+          recaptchaShell.classList.remove('error-shake');
+          void recaptchaShell.offsetWidth;
+          recaptchaShell.classList.add('error-shake');
+          showToast('Vui lòng tích vào ô "Tôi không phải là người máy"!');
+          return;
+        }
+      }
+
+      const r = this.querySelector('button[type="submit"]').getBoundingClientRect();
+      burstConfetti(r.left + r.width / 2, r.top);
+      showToast(`Đã xác thực & gửi tin nhắn về "${selectedTopic}"!`);
+      this.reset();
+      if (!isFileProtocol && typeof grecaptcha !== 'undefined' && recaptchaWidgetId !== null) {
+        grecaptcha.reset(recaptchaWidgetId);
+      }
+      closeModal('contactModal');
+    });
+
+    /* ========================================================================
+       4. DOCK FILTER & RIPPLE
+       ======================================================================== */
+    const dockBtns = document.querySelectorAll('.dock-btn');
+    const catItems = document.querySelectorAll('[data-cat]');
+
+    dockBtns.forEach(btn => btn.addEventListener('click', () => {
+      dockBtns.forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const f = btn.dataset.filter;
+      catItems.forEach(item => item.classList.toggle('is-hidden', f !== 'all' && item.dataset.cat !== f));
+    }));
+
+    document.querySelectorAll('.m3-tap').forEach(el => {
+      el.addEventListener('pointerdown', function (e) {
+        const r = this.getBoundingClientRect();
+        const sz = Math.max(r.width, r.height);
+        const rip = document.createElement('span');
+        rip.className = 'm3-ripple';
+        rip.style.width = rip.style.height = `${sz}px`;
+        rip.style.left = `${e.clientX - r.left - sz / 2}px`;
+        rip.style.top = `${e.clientY - r.top - sz / 2}px`;
+        this.appendChild(rip);
+        rip.addEventListener('animationend', () => rip.remove());
+      });
+    });
+
+    /* ========================================================================
+       5. CANVAS WAVEFORM + SYNTH
+       ======================================================================== */
+    const waveCanvas = document.getElementById('waveCanvas');
+    const wCtx = waveCanvas.getContext('2d');
+    const audioBtn = document.getElementById('audioToggleBtn');
+    const audioIcon = document.getElementById('audioIcon');
+    const audioLabel = document.getElementById('audioLabel');
+
+    let audioPlaying = false, phase = 0, audioCtx = null, masterGain = null, chordInterval = null;
+
+    function resizeWave() {
+      waveCanvas.width = waveCanvas.offsetWidth * (window.devicePixelRatio || 1);
+      waveCanvas.height = waveCanvas.offsetHeight * (window.devicePixelRatio || 1);
+    }
+    resizeWave();
+    window.addEventListener('resize', resizeWave);
+
+    function drawWave() {
+      const w = waveCanvas.width, h = waveCanvas.height;
+      wCtx.clearRect(0, 0, w, h);
+      const color = getComputedStyle(document.querySelector('.wave-player')).color;
+      const ampScale = audioPlaying ? 1 : 0.28;
+      phase += audioPlaying ? 0.08 : 0.025;
+
+      [
+        { freq: 0.022, amp: 12 * ampScale, alpha: 0.9, speed: 1 },
+        { freq: 0.035, amp: 8 * ampScale, alpha: 0.45, speed: 1.5 },
+        { freq: 0.015, amp: 6 * ampScale, alpha: 0.25, speed: 0.7 }
+      ].forEach(layer => {
+        wCtx.beginPath();
+        wCtx.strokeStyle = color;
+        wCtx.globalAlpha = layer.alpha;
+        wCtx.lineWidth = 2.5 * (window.devicePixelRatio || 1);
+        for (let x = 0; x <= w; x += 4) {
+          const env = Math.sin((x / w) * Math.PI);
+          const y = h / 2 + Math.sin(x * layer.freq + phase * layer.speed) * layer.amp * env;
+          x === 0 ? wCtx.moveTo(x, y) : wCtx.lineTo(x, y);
+        }
+        wCtx.stroke();
+      });
+      requestAnimationFrame(drawWave);
+    }
+    requestAnimationFrame(drawWave);
+
+    function playWarmChord(freqs) {
+      if (!audioCtx) return;
+      const now = audioCtx.currentTime;
+      freqs.forEach(f => {
+        const osc = audioCtx.createOscillator();
+        const g = audioCtx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(f, now);
+        g.gain.setValueAtTime(0.0001, now);
+        g.gain.exponentialRampToValueAtTime(0.035, now + 0.8);
+        g.gain.exponentialRampToValueAtTime(0.0001, now + 3.4);
+        osc.connect(g);
+        g.connect(masterGain);
+        osc.start(now);
+        osc.stop(now + 3.5);
+      });
+    }
+
+    audioBtn.addEventListener('click', () => {
+      audioPlaying = !audioPlaying;
+      audioIcon.textContent = audioPlaying ? 'pause' : 'play_arrow';
+      audioLabel.textContent = audioPlaying ? 'Đang phát hợp âm thư giãn...' : 'Đã tạm dừng âm thanh';
+
+      if (audioPlaying) {
+        if (!audioCtx) {
+          audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+          masterGain = audioCtx.createGain();
+          masterGain.connect(audioCtx.destination);
+        }
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+        const chords = [
+          [261.63, 329.63, 392.00, 493.88],
+          [220.00, 261.63, 329.63, 392.00],
+          [174.61, 220.00, 261.63, 329.63],
+          [196.00, 246.94, 293.66, 349.23]
+        ];
+        let step = 0;
+        playWarmChord(chords[step]);
+        chordInterval = setInterval(() => {
+          step = (step + 1) % chords.length;
+          playWarmChord(chords[step]);
+        }, 3200);
+      } else {
+        clearInterval(chordInterval);
+      }
+    });
+
+    /* ========================================================================
+       6. CONFETTI, MODALS, SNACKBAR & CLOCK
+       ======================================================================== */
+    const cCanvas = document.getElementById('confetti');
+    const cCtx = cCanvas.getContext('2d');
+    let parts = [];
+
+    function fitConfetti() { cCanvas.width = window.innerWidth; cCanvas.height = window.innerHeight; }
+    fitConfetti();
+    window.addEventListener('resize', fitConfetti);
+
+    function burstConfetti(ox, oy) {
+      const cs = getComputedStyle(root);
+      const cols = [cs.getPropertyValue('--primary').trim(), cs.getPropertyValue('--primary-container').trim(), cs.getPropertyValue('--tertiary').trim(), '#22C55E', '#F59E0B'];
+      for (let i = 0; i < 36; i++) {
+        const a = Math.random() * Math.PI * 2, v = 4 + Math.random() * 8;
+        parts.push({ x: ox, y: oy, vx: Math.cos(a) * v, vy: Math.sin(a) * v - 4.5, s: 5 + Math.random() * 6, r: Math.random() * 6, vr: (Math.random() - 0.5) * 0.2, c: cols[i % cols.length], t: i % 3, life: 1 });
+      }
+      if (parts.length <= 36) requestAnimationFrame(tickConfetti);
+    }
+
+    function tickConfetti() {
+      cCtx.clearRect(0, 0, cCanvas.width, cCanvas.height);
+      parts.forEach(p => {
+        p.x += p.vx; p.y += p.vy; p.vy += 0.26; p.vx *= 0.985; p.r += p.vr; p.life -= 0.016;
+        cCtx.save(); cCtx.translate(p.x, p.y); cCtx.rotate(p.r);
+        cCtx.globalAlpha = Math.max(0, p.life); cCtx.fillStyle = p.c;
+        if (p.t === 0) { cCtx.beginPath(); cCtx.arc(0, 0, p.s / 2, 0, Math.PI * 2); cCtx.fill(); }
+        else if (p.t === 1) { cCtx.beginPath(); cCtx.roundRect(-p.s, -p.s / 3, p.s * 2, p.s * 0.66, 4); cCtx.fill(); }
+        else { cCtx.fillRect(-p.s / 2, -p.s / 2, p.s, p.s); }
+        cCtx.restore();
+      });
+      parts = parts.filter(p => p.life > 0);
+      if (parts.length > 0) requestAnimationFrame(tickConfetti);
+    }
+
+    let waves = parseInt(localStorage.getItem('m3_lgl_waves') || '142', 10);
+    const waveCountEl = document.getElementById('waveCount');
+    waveCountEl.textContent = waves;
+    document.getElementById('waveBtn').addEventListener('click', function () {
+      waves += 1;
+      waveCountEl.textContent = waves;
+      localStorage.setItem('m3_lgl_waves', waves);
+      const r = this.getBoundingClientRect();
+      burstConfetti(r.left + r.width / 2, r.top + r.height / 2);
+      showToast('Xin chào! Rất vui được kết nối 👋');
+    });
+
+    let toastTimer;
+    function showToast(msg) {
+      const sb = document.getElementById('snackbar');
+      document.getElementById('snackbarText').textContent = msg;
+      sb.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => sb.classList.remove('show'), 2800);
+    }
+
+    function openModal(id) { document.getElementById(id).classList.add('open'); }
+    function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+    document.querySelectorAll('.modal-backdrop').forEach(bd => {
+      bd.addEventListener('click', e => { if (e.target === bd) bd.classList.remove('open'); });
+    });
+
+    document.getElementById('qrBtn').addEventListener('click', () => openModal('qrModal'));
+    document.getElementById('openContactBtn').addEventListener('click', () => openModal('contactModal'));
+
+    function copyEmailAndClose() {
+      navigator.clipboard.writeText('hello@minhanh.dev').catch(() => {});
+      closeModal('contactModal');
+      showToast('Đã sao chép: hello@minhanh.dev');
+    }
+
+    document.getElementById('copyEmailBtn').addEventListener('click', function () {
+      navigator.clipboard.writeText('hello@minhanh.dev').catch(() => {});
+      const r = this.getBoundingClientRect();
+      burstConfetti(r.left + r.width / 2, r.top);
+      showToast('Đã sao chép: hello@minhanh.dev');
+    });
+
+    document.getElementById('shareBtn').addEventListener('click', async () => {
+      if (navigator.share) {
+        try { await navigator.share({ title: document.title, url: location.href }); } catch {}
+      } else {
+        await navigator.clipboard.writeText(location.href).catch(() => {});
+        showToast('Đã sao chép liên kết Bio!');
+      }
+    });
+
+    const projectData = {
+      portfolio: {
+        tag: 'Featured Showcase • 2026',
+        title: 'Portfolio & Design System 2026',
+        desc: 'Hệ thống thiết kế toàn diện xây dựng trên chuẩn Material 3 Expressive kết hợp liquidGL.',
+        points: ['✓ Dynamic Color tự động', '✓ Kính lỏng WebGL khúc xạ thời gian thực', '✓ Tối ưu mượt trên di động']
+      },
+      weather: {
+        tag: 'UI Kit • Open Source',
+        title: 'Material Weather App',
+        desc: 'Ứng dụng thời tiết với bảng màu biến thiên theo nhiệt độ và thời gian trong ngày.',
+        points: ['✓ Hơn 2.400 lượt sao trên GitHub', '✓ Biểu đồ nhiệt độ trực quan', '✓ Hỗ trợ Widget màn hình chính']
+      },
+      focus: {
+        tag: 'Web App • 15k+ Users',
+        title: 'FocusFlow Pomodoro',
+        desc: 'Công cụ làm việc sâu tối giản tích hợp âm thanh nền tập trung.',
+        points: ['✓ 15.000+ người dùng hàng tháng', '✓ Thống kê hiệu suất làm việc', '✓ Hoạt động ngoại tuyến (PWA)']
+      }
+    };
+
+    function openProject(key) {
+      const data = projectData[key];
+      if (!data) return;
+      document.getElementById('projTag').textContent = data.tag;
+      document.getElementById('projTitle').textContent = data.title;
+      document.getElementById('projDesc').textContent = data.desc;
+      document.getElementById('projHighlights').innerHTML = data.points.map(p => `<div>${p}</div>`).join('');
+      openModal('projectModal');
+    }
+
+    function updateClock() {
+      document.getElementById('clock').textContent = new Date().toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' });
+    }
+    updateClock();
+    setInterval(updateClock, 15000);
   </script>
 </body>
 </html>
