@@ -3,19 +3,29 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Nguyễn Minh Anh — Material 3 × liquidGL</title>
+  <title>Nguyễn Minh Anh — Material Design 3 Expressive × Liquid Glass</title>
 
-  <!-- Fonts -->
+  <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,500,0..1,0" rel="stylesheet" />
 
-  <!-- Thư viện liquid-gl chính thức (bản mới nhất trên GitHub CDN) -->
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js" defer></script>
-  <script src="https://cdn.jsdelivr.net/gh/naughtyduk/liquidGL@main/scripts/liquidGL.js" defer></script>
+  <!-- Import Map cho @samasante/liquid-glass -->
+  <script type="importmap">
+    {
+      "imports": {
+        "react": "https://esm.sh/react@18.3.1",
+        "react/jsx-runtime": "https://esm.sh/react@18.3.1/jsx-runtime",
+        "react-dom": "https://esm.sh/react-dom@18.3.1",
+        "react-dom/client": "https://esm.sh/react-dom@18.3.1/client",
+        "htm": "https://esm.sh/htm@3.1.1",
+        "@samasante/liquid-glass": "https://esm.sh/@samasante/liquid-glass@0.1.1?external=react,react-dom"
+      }
+    }
+  </script>
 
-  <!-- Google reCAPTCHA v2 -->
+  <!-- Google reCAPTCHA v2 (Tiếng Việt) -->
   <script src="https://www.google.com/recaptcha/api.js?onload=onRecaptchaLoad&render=explicit&hl=vi" async defer></script>
 
   <style>
@@ -31,6 +41,7 @@
       --r-full: 9999px;
 
       --spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+      --spring-soft: cubic-bezier(0.22, 1, 0.36, 1);
       --ease-m3: cubic-bezier(0.2, 0, 0, 1);
 
       --primary: #D0BCFF;
@@ -42,13 +53,16 @@
       --tertiary: #EFB8C8;
       --tertiary-container: #633B48;
       --on-tertiary-container: #FFD8E4;
-      --surface: #0E0C15;
+      --surface: #0D0B14;
+      --surface-lowest: #08060D;
       --surface-low: #171422;
-      --surface-card: #1E1A2B;
+      --surface-card: rgba(30, 26, 43, 0.74);
       --surface-high: #2A243B;
+      --surface-highest: #362F4B;
       --on-surface: #F4F0FC;
       --on-surface-variant: #CBC3DA;
-      --outline-variant: rgba(255, 255, 255, 0.14);
+      --outline: #948DA3;
+      --outline-variant: rgba(255, 255, 255, 0.16);
       --inverse-surface: #EAE4F2;
       --inverse-on-surface: #1B1822;
       --error: #F2B8B5;
@@ -70,7 +84,7 @@
       min-height: 100vh;
       line-height: 1.55;
       overflow-x: hidden;
-      transition: background-color 400ms ease, color 400ms ease;
+      transition: background-color 420ms ease, color 420ms ease;
     }
 
     .material-symbols-rounded {
@@ -82,7 +96,123 @@
     }
     .filled { font-variation-settings: 'FILL' 1, 'wght' 500, 'GRAD' 0, 'opsz' 24; }
 
-    /* Nền rực rỡ nằm trong body để liquidGL chụp và bẻ cong ánh sáng rõ nhất */
+    /* ==========================================================================
+       MÀN HÌNH LOAD 8 GIÂY MATERIAL 3 EXPRESSIVE (COOKIE MORPH + WAVY BAR)
+       ========================================================================== */
+    .cookie-splash {
+      position: fixed;
+      inset: 0;
+      z-index: 300;
+      background-color: var(--surface);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      transition: opacity 520ms ease, transform 520ms var(--spring-soft), visibility 520ms;
+    }
+    .cookie-splash.done {
+      opacity: 0;
+      transform: scale(1.04);
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .splash-glow {
+      position: absolute;
+      width: 360px;
+      height: 360px;
+      border-radius: 50%;
+      background: radial-gradient(circle, var(--primary-container) 0%, transparent 70%);
+      filter: blur(60px);
+      opacity: 0.72;
+      pointer-events: none;
+    }
+
+    .splash-card {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      max-width: 410px;
+      padding: 32px 26px 26px;
+      border-radius: 36px;
+      background-color: var(--surface-low);
+      border: 1px solid var(--outline-variant);
+      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.52);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 20px;
+    }
+
+    /* M3 Expressive ContainedLoadingIndicator (Hình biến đổi Cookie 9 -> Burst -> Cookie 4 -> Sunny) */
+    .m3e-contained-loader {
+      width: 104px;
+      height: 104px;
+      border-radius: 50%;
+      background-color: var(--primary-container);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 12px 32px -10px color-mix(in srgb, var(--primary) 45%, transparent);
+    }
+    .m3e-morph-svg {
+      width: 68px;
+      height: 68px;
+      color: var(--on-primary-container);
+      overflow: visible;
+    }
+
+    .splash-percent {
+      font-family: var(--font-mono);
+      font-size: 2.5rem;
+      font-weight: 700;
+      letter-spacing: -0.04em;
+      line-height: 1;
+      color: var(--primary);
+    }
+
+    .splash-status {
+      font-size: 0.86rem;
+      color: var(--on-surface-variant);
+      min-height: 22px;
+      margin-top: 4px;
+    }
+
+    /* Đường đang load lượn sóng chuẩn Material 3 Expressive (LinearWavyProgressIndicator) */
+    .m3e-wavy-wrap {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    #wavyProgressCanvas {
+      width: 100%;
+      height: 28px;
+      display: block;
+    }
+    .m3-progress-meta {
+      display: flex;
+      justify-content: space-between;
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      color: var(--on-surface-variant);
+    }
+
+    .splash-skip-btn {
+      margin-top: 2px;
+      padding: 8px 20px;
+      border-radius: 9999px;
+      border: 1px solid var(--outline-variant);
+      background-color: var(--surface-high);
+      color: var(--on-surface);
+      font-family: var(--font-sans);
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* Nền Mesh Aurora & Dot Grid */
     .ambient-stage {
       position: fixed;
       inset: 0;
@@ -93,163 +223,35 @@
     .dot-grid {
       position: absolute;
       inset: 0;
-      background-image: radial-gradient(var(--outline-variant) 1.4px, transparent 1.4px);
+      background-image: radial-gradient(var(--outline-variant) 1.5px, transparent 1.5px);
       background-size: 24px 24px;
-      opacity: 0.75;
+      opacity: 0.78;
     }
     .aurora {
       position: absolute;
       border-radius: 50%;
-      filter: blur(80px);
+      filter: blur(82px);
       opacity: 0.58;
       transition: background-color 600ms ease;
     }
-    [data-theme="light"] .aurora { opacity: 0.7; }
+    [data-theme="light"] .aurora { opacity: 0.68; }
     .aurora-a { width: 390px; height: 390px; top: -100px; right: -80px; background: var(--primary); }
     .aurora-b { width: 350px; height: 350px; top: 40%; left: -90px; background: var(--tertiary); }
     .aurora-c { width: 330px; height: 330px; bottom: -80px; right: 12%; background: var(--primary-container); }
 
-    /* ==========================================================================
-       PHẦN TỬ LIQUID-GL: GIỮ NỀN TRONG SUỐT ĐỂ SHADER WEBGL/WEBGPU HIỂN THỊ
-       ========================================================================== */
-    .top-bar-shell {
-      position: sticky;
-      top: 10px;
-      z-index: 50;
-      margin-bottom: 16px;
-      border-radius: var(--r-full);
-      border: 1px solid rgba(255, 255, 255, 0.22);
-      background: transparent;
-    }
-    .top-bar-inner {
-      position: relative;
-      z-index: 2;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      padding: 7px 10px 7px 14px;
-    }
+    .shell { max-width: 880px; margin: 0 auto; padding: 12px 14px 118px; }
 
-    .dock-shell {
-      position: fixed;
-      bottom: 14px;
-      left: 50%;
-      transform: translateX(-50%);
-      z-index: 60;
-      border-radius: var(--r-full);
-      border: 1px solid rgba(255, 255, 255, 0.24);
-      background: transparent;
-    }
-    .dock-inner {
-      position: relative;
-      z-index: 2;
-      display: flex;
-      align-items: center;
-      gap: 4px;
-      padding: 6px;
-    }
-
-    /* Nếu trình duyệt không hỗ trợ WebGL/WebGPU mới dùng fallback CSS */
-    .css-glass-fallback {
-      background: rgba(255, 255, 255, 0.1) !important;
-      backdrop-filter: blur(18px) saturate(160%) !important;
-      -webkit-backdrop-filter: blur(18px) saturate(160%) !important;
-    }
-
-    .dock-btn {
-      height: 42px;
-      padding: 0 14px;
-      border-radius: var(--r-full);
-      border: none;
-      background: transparent;
-      color: var(--on-surface);
-      font-family: var(--font-sans);
-      font-size: 0.82rem;
-      font-weight: 700;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-    }
-    .dock-btn.active { background-color: var(--primary-container); color: var(--on-primary-container); }
-    .dock-fab {
-      height: 42px;
-      padding: 0 16px;
-      border-radius: var(--r-full);
-      border: none;
-      background: var(--primary);
-      color: var(--on-primary);
-      font-family: var(--font-sans);
-      font-size: 0.82rem;
-      font-weight: 800;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-    }
-    @media (max-width: 440px) {
-      .dock-txt { display: none; }
-      .dock-btn { padding: 0 12px; }
-    }
-
-    /* Viên thấu kính phóng đại liquidGL kéo thả trực tiếp */
-    #liquidOrb {
-      position: fixed;
-      bottom: 80px;
-      right: 16px;
-      width: 82px;
-      height: 82px;
-      border-radius: 9999px;
-      z-index: 80;
-      background: transparent;
-      border: 1.5px solid rgba(255, 255, 255, 0.45);
-      touch-action: none;
-      cursor: grab;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-    #liquidOrb:active { cursor: grabbing; }
-    .orb-hint {
-      position: relative;
-      z-index: 3;
-      pointer-events: none;
-      font-size: 0.65rem;
-      font-weight: 800;
-      color: #fff;
-      text-shadow: 0 1px 6px rgba(0,0,0,0.75);
-      text-align: center;
-      line-height: 1.15;
-    }
-
-    /* Ripple & Layout */
-    .m3-tap {
-      position: relative;
-      overflow: hidden;
-      cursor: pointer;
-      user-select: none;
-      transition: transform 220ms var(--spring), border-radius 220ms var(--spring), background-color 200ms ease;
-    }
-    .m3-tap:active { transform: scale(0.965); }
-    .m3-ripple {
-      position: absolute;
-      border-radius: 50%;
-      background: currentColor;
-      opacity: 0.18;
-      transform: scale(0);
-      animation: ripple-out 540ms var(--ease-m3) forwards;
-      pointer-events: none;
-      z-index: 4;
-    }
-    @keyframes ripple-out { to { transform: scale(4); opacity: 0; } }
-
-    .shell { max-width: 880px; margin: 0 auto; padding: 12px 14px 110px; }
+    /* Top Bar Sticky */
+    .top-bar-wrap { position: sticky; top: 10px; z-index: 60; margin-bottom: 16px; }
+    .top-bar-inner { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 7px 10px 7px 14px; }
     .brand-status { display: flex; align-items: center; gap: 8px; font-family: var(--font-mono); font-size: 0.8rem; font-weight: 600; }
     .live-dot { width: 8px; height: 8px; border-radius: 50%; background: #22C55E; box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.28); }
 
     .top-controls { display: flex; align-items: center; gap: 5px; }
     .palette-bar { display: flex; align-items: center; gap: 5px; padding: 4px 7px; border-radius: var(--r-full); background-color: var(--surface-high); }
-    .swatch { width: 17px; height: 17px; border-radius: 50%; border: 2px solid transparent; cursor: pointer; }
-    .swatch.active { border-color: var(--on-surface); transform: scale(1.12); }
+    .swatch { width: 17px; height: 17px; border-radius: 50%; border: 2px solid transparent; cursor: pointer; transition: transform 200ms var(--spring); }
+    .swatch:hover { transform: scale(1.18); }
+    .swatch.active { border-color: var(--on-surface); transform: scale(1.14); }
     .custom-color-label {
       width: 19px; height: 19px; border-radius: 50%;
       background: conic-gradient(#ff595e, #ffca3a, #8ac926, #1982c4, #6a4c93, #ff595e);
@@ -269,14 +271,65 @@
     }
     @media (max-width: 520px) { .swatch.hide-sm { display: none; } .wave-label { display: none; } }
 
-    /* Bento Cards */
+    /* Floating Bottom Dock */
+    .dock-wrap {
+      position: fixed; bottom: 14px; left: 50%; transform: translateX(-50%);
+      z-index: 70; box-shadow: 0 16px 38px rgba(0, 0, 0, 0.35); border-radius: var(--r-full);
+    }
+    .dock-inner { display: flex; align-items: center; gap: 4px; padding: 6px; }
+    .dock-btn {
+      height: 42px; padding: 0 14px; border-radius: var(--r-full); border: none;
+      background: transparent; color: var(--on-surface);
+      font-family: var(--font-sans); font-size: 0.82rem; font-weight: 700;
+      display: inline-flex; align-items: center; gap: 6px;
+    }
+    .dock-btn.active { background-color: var(--primary-container); color: var(--on-primary-container); }
+    .dock-fab {
+      height: 42px; padding: 0 16px; border-radius: var(--r-full); border: none;
+      background: var(--primary); color: var(--on-primary);
+      font-family: var(--font-sans); font-size: 0.82rem; font-weight: 800;
+      display: inline-flex; align-items: center; gap: 6px;
+    }
+    @media (max-width: 440px) { .dock-txt { display: none; } .dock-btn { padding: 0 12px; } }
+
+    /* Viên thấu kính phóng đại <Glass> kéo thả */
+    .orb-wrap {
+      position: fixed; bottom: 80px; right: 16px;
+      width: 84px; height: 84px; z-index: 80;
+      touch-action: none; cursor: grab; border-radius: 9999px;
+      box-shadow: 0 14px 30px rgba(0, 0, 0, 0.32);
+    }
+    .orb-wrap:active { cursor: grabbing; transform: scale(1.06); }
+    .orb-label {
+      width: 100%; height: 100%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.62rem; font-weight: 800; color: #fff;
+      text-shadow: 0 1px 6px rgba(0, 0, 0, 0.75);
+      text-align: center; line-height: 1.15; pointer-events: none;
+    }
+
+    /* Ripple & Cards */
+    .m3-tap {
+      position: relative; overflow: hidden; cursor: pointer; user-select: none;
+      transition: transform 220ms var(--spring), border-radius 220ms var(--spring), background-color 200ms ease;
+    }
+    .m3-tap:active { transform: scale(0.965); }
+    .m3-ripple {
+      position: absolute; border-radius: 50%; background: currentColor; opacity: 0.18;
+      transform: scale(0); animation: ripple-out 540ms var(--ease-m3) forwards; pointer-events: none; z-index: 4;
+    }
+    @keyframes ripple-out { to { transform: scale(4); opacity: 0; } }
+
     .surface-card {
       background-color: var(--surface-card);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
       border: 1px solid var(--outline-variant);
       border-radius: var(--r-xl);
       box-shadow: 0 14px 36px -18px rgba(0, 0, 0, 0.42);
       transition: transform 280ms var(--spring), background-color 350ms ease, border-color 260ms ease;
     }
+
     .bento { display: grid; grid-template-columns: 1fr; gap: 14px; }
     @media (min-width: 740px) {
       .bento { grid-template-columns: repeat(12, 1fr); }
@@ -291,13 +344,19 @@
     @media (min-width: 540px) { .hero-identity { flex-direction: row; align-items: center; gap: 24px; } }
 
     .avatar-rig { position: relative; width: 114px; height: 114px; flex-shrink: 0; }
-    .avatar-frame { position: absolute; inset: -3px; background: linear-gradient(135deg, var(--primary), var(--tertiary)); clip-path: url(#m3-flower-shape); }
+    .avatar-frame {
+      position: absolute; inset: -3px;
+      background: linear-gradient(135deg, var(--primary), var(--tertiary));
+      clip-path: url(#m3-flower-shape);
+      transition: transform 600ms var(--spring);
+    }
+    .hero-poster:hover .avatar-frame { transform: rotate(18deg) scale(1.04); }
     .avatar-photo { position: relative; width: 100%; height: 100%; object-fit: cover; clip-path: url(#m3-flower-shape); z-index: 1; }
     .verified-dot {
       position: absolute; bottom: 2px; right: 2px; z-index: 2;
       width: 30px; height: 30px; border-radius: 50%;
       background: var(--primary); color: var(--on-primary);
-      border: 2.5px solid var(--surface-card);
+      border: 2.5px solid var(--surface);
       display: flex; align-items: center; justify-content: center;
     }
 
@@ -316,7 +375,8 @@
 
     .stats-cluster { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
     @media (min-width: 680px) { .stats-cluster { display: flex; flex-direction: column; } }
-    .stat-shape-card { padding: 10px 14px; background-color: var(--surface-high); border: 1px solid var(--outline-variant); text-align: center; }
+    .stat-shape-card { padding: 10px 14px; background-color: var(--surface-high); border: 1px solid var(--outline-variant); text-align: center; transition: transform 240ms var(--spring); }
+    .stat-shape-card:hover { transform: translateY(-2px); background-color: var(--primary-container); color: var(--on-primary-container); }
     .shape-pill-card { border-radius: var(--r-full); }
     .shape-squircle-card { border-radius: 16px; }
     .shape-asymmetric-card { border-radius: 22px 8px 22px 8px; }
@@ -333,27 +393,26 @@
     .btn-primary { background: linear-gradient(135deg, var(--primary), color-mix(in srgb, var(--primary) 72%, var(--tertiary))); color: var(--on-primary); }
     .btn-tonal { background-color: var(--secondary-container); color: var(--on-secondary-container); }
     .btn-outline { background: transparent; color: var(--primary); border: 1.5px solid var(--outline-variant); }
-    .is-hidden { display: none !important; }
 
-    .featured-card {
-      padding: 22px 24px;
-      background: linear-gradient(125deg, var(--primary-container) 0%, var(--tertiary-container) 100%);
-      color: var(--on-primary-container); border: none;
-      display: flex; align-items: center; justify-content: space-between; gap: 16px; text-decoration: none;
+    .refract-showcase {
+      position: relative; border-radius: var(--r-xl); overflow: hidden; padding: 20px;
+      background: linear-gradient(135deg, var(--primary-container), var(--tertiary-container));
+      border: 1px solid var(--outline-variant);
     }
-    .featured-badge-icon {
-      width: 52px; height: 52px; border-radius: 16px; background-color: var(--primary); color: var(--on-primary);
-      display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+    .refract-wallpaper-bg {
+      position: absolute; inset: 0; pointer-events: none;
+      background-image:
+        repeating-linear-gradient(45deg, rgba(255,255,255,0.14) 0px, rgba(255,255,255,0.14) 12px, transparent 12px, transparent 28px),
+        radial-gradient(circle at 80% 30%, var(--primary) 0%, transparent 55%);
     }
+    .featured-inner { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 18px 20px; text-decoration: none; color: #fff; }
+    .featured-badge-icon { width: 52px; height: 52px; border-radius: 16px; background-color: var(--primary); color: var(--on-primary); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
 
     .section-card { padding: 22px; }
     .label-cap { font-size: 0.76rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.09em; color: var(--primary); margin-bottom: 12px; display: flex; align-items: center; gap: 6px; }
     .social-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
     @media (max-width: 420px) { .social-grid { grid-template-columns: 1fr; } }
-    .social-tile {
-      padding: 15px; border-radius: var(--r-lg); background-color: var(--surface-high); color: var(--on-surface);
-      text-decoration: none; display: flex; flex-direction: column; justify-content: space-between; gap: 14px;
-    }
+    .social-tile { padding: 15px; border-radius: var(--r-lg); background-color: var(--surface-high); color: var(--on-surface); text-decoration: none; display: flex; flex-direction: column; justify-content: space-between; gap: 14px; }
     .tile-top { display: flex; align-items: center; justify-content: space-between; }
     .tile-icon { width: 40px; height: 40px; border-radius: 13px; background-color: var(--surface-low); color: var(--primary); display: flex; align-items: center; justify-content: center; }
 
@@ -365,18 +424,10 @@
     #waveCanvas { width: 100%; height: 40px; display: block; }
 
     .marquee-card { padding: 18px 0; overflow: hidden; }
-    .marquee-track-wrap {
-      display: flex; overflow: hidden;
-      mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
-      -webkit-mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
-    }
+    .marquee-track-wrap { display: flex; overflow: hidden; mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent); -webkit-mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent); }
     .marquee-track { display: flex; gap: 10px; width: max-content; animation: scroll-left 26s linear infinite; }
     @keyframes scroll-left { from { transform: translateX(0); } to { transform: translateX(-50%); } }
-    .tech-pill {
-      height: 36px; padding: 0 14px; border-radius: var(--r-full);
-      background-color: var(--surface-high); border: 1px solid var(--outline-variant);
-      font-size: 0.82rem; font-weight: 600; display: inline-flex; align-items: center; gap: 6px; white-space: nowrap;
-    }
+    .tech-pill { height: 36px; padding: 0 14px; border-radius: var(--r-full); background-color: var(--surface-high); border: 1px solid var(--outline-variant); font-size: 0.82rem; font-weight: 600; display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
     .tech-pill .material-symbols-rounded { font-size: 16px; color: var(--primary); }
 
     .project-tile { padding: 18px; display: flex; flex-direction: column; gap: 14px; cursor: pointer; }
@@ -384,81 +435,125 @@
     .vis-weather { background: linear-gradient(135deg, var(--primary-container), color-mix(in srgb, var(--tertiary-container) 75%, var(--primary))); }
     .vis-focus { background: linear-gradient(135deg, var(--secondary-container), var(--primary-container)); }
     .vis-svg { position: absolute; inset: 0; width: 100%; height: 100%; }
-    .glass-tag {
-      position: relative; z-index: 2; padding: 4px 11px; border-radius: var(--r-full);
-      background-color: color-mix(in srgb, var(--surface-low) 84%, transparent);
-      backdrop-filter: blur(10px); font-size: 0.72rem; font-weight: 700; border: 1px solid var(--outline-variant);
+    .glass-tag { position: relative; z-index: 2; padding: 4px 11px; border-radius: var(--r-full); background-color: color-mix(in srgb, var(--surface-low) 84%, transparent); backdrop-filter: blur(10px); font-size: 0.72rem; font-weight: 700; border: 1px solid var(--outline-variant); }
+
+    /* COOKIE BANNER M3 EXPRESSIVE */
+    .cookie-overlay {
+      position: fixed; bottom: 78px; left: 50%; width: calc(100% - 24px); max-width: 480px; z-index: 95;
+      transform: translateX(-50%) translateY(130%) scale(0.92); opacity: 0; pointer-events: none;
+      transition: transform 520ms var(--spring), opacity 320ms ease;
     }
+    .cookie-overlay.visible { transform: translateX(-50%) translateY(0) scale(1); opacity: 1; pointer-events: auto; }
+    .cookie-m3-card {
+      background-color: var(--surface-highest); color: var(--on-surface); border: 1px solid var(--outline-variant);
+      border-radius: 30px; padding: 20px; box-shadow: 0 24px 60px -12px rgba(0, 0, 0, 0.55);
+      display: flex; flex-direction: column; gap: 14px;
+    }
+    .cookie-head { display: flex; align-items: center; gap: 14px; }
+    .m3-cookie-emblem {
+      width: 56px; height: 56px; flex-shrink: 0; border-radius: 18px;
+      background-color: var(--tertiary-container);
+      display: flex; align-items: center; justify-content: center;
+    }
+    .m3-cookie-emblem svg { width: 42px; height: 42px; color: var(--on-tertiary-container); animation: cookie-spin 14s linear infinite; }
+    @keyframes cookie-spin { to { transform: rotate(360deg); } }
+
+    .cookie-prefs-panel {
+      display: flex; flex-direction: column; gap: 10px; padding: 12px 14px;
+      border-radius: 20px; background-color: var(--surface-low); border: 1px solid var(--outline-variant);
+    }
+    .cookie-pref-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+
+    .m3-switch {
+      position: relative; width: 52px; height: 32px; border-radius: 9999px;
+      border: 2px solid var(--outline); background-color: var(--surface-high); cursor: pointer; flex-shrink: 0;
+      transition: background-color 220ms ease, border-color 220ms ease;
+    }
+    .m3-switch.on { background-color: var(--primary); border-color: var(--primary); }
+    .m3-switch.locked { opacity: 0.68; cursor: not-allowed; }
+    .m3-switch-thumb {
+      position: absolute; top: 50%; left: 6px; width: 16px; height: 16px; border-radius: 50%;
+      background-color: var(--outline); transform: translateY(-50%);
+      display: flex; align-items: center; justify-content: center;
+      transition: left 260ms var(--spring), width 220ms var(--spring), height 220ms var(--spring), background-color 200ms ease;
+    }
+    .m3-switch.on .m3-switch-thumb { left: 22px; width: 24px; height: 24px; background-color: var(--on-primary); }
+    .m3-switch-thumb .material-symbols-rounded { font-size: 15px; color: var(--primary); opacity: 0; transform: scale(0.5); transition: opacity 180ms ease, transform 220ms var(--spring); }
+    .m3-switch.on .m3-switch-thumb .material-symbols-rounded { opacity: 1; transform: scale(1); }
+    .cookie-actions { display: flex; flex-wrap: wrap; gap: 8px; }
 
     /* Modals & Form */
-    .modal-backdrop {
-      position: fixed; inset: 0; background: rgba(0, 0, 0, 0.65); backdrop-filter: blur(8px);
-      display: flex; align-items: center; justify-content: center;
-      padding: 14px; z-index: 120; opacity: 0; pointer-events: none; transition: opacity 240ms ease;
-    }
+    .modal-backdrop { position: fixed; inset: 0; background: rgba(0, 0, 0, 0.65); backdrop-filter: blur(8px); display: flex; align-items: center; justify-content: center; padding: 14px; z-index: 120; opacity: 0; pointer-events: none; transition: opacity 240ms ease; }
     .modal-backdrop.open { opacity: 1; pointer-events: auto; }
-    .modal-sheet {
-      width: 100%; max-width: 450px; max-height: 90vh; overflow-y: auto;
-      background-color: var(--surface-high); border: 1px solid var(--outline-variant);
-      border-radius: var(--r-xl); padding: 24px;
-      transform: scale(0.92) translateY(16px); transition: transform 320ms var(--spring);
-    }
+    .modal-sheet { width: 100%; max-width: 450px; max-height: 90vh; overflow-y: auto; background-color: var(--surface-high); border: 1px solid var(--outline-variant); border-radius: var(--r-xl); padding: 24px; transform: scale(0.92) translateY(16px); transition: transform 320ms var(--spring); }
     .modal-backdrop.open .modal-sheet { transform: scale(1) translateY(0); }
 
     .topic-chips { display: flex; flex-wrap: wrap; gap: 7px; margin: 12px 0 14px; }
-    .topic-chip {
-      padding: 7px 12px; border-radius: var(--r-full);
-      border: 1px solid var(--outline-variant); background-color: var(--surface-card);
-      color: var(--on-surface); font-family: var(--font-sans); font-size: 0.8rem; font-weight: 600;
-    }
+    .topic-chip { padding: 7px 12px; border-radius: var(--r-full); border: 1px solid var(--outline-variant); background-color: var(--surface-low); color: var(--on-surface); font-family: var(--font-sans); font-size: 0.8rem; font-weight: 600; }
     .topic-chip.selected { background-color: var(--primary-container); color: var(--on-primary-container); border-color: var(--primary); }
 
     .m3-form { display: flex; flex-direction: column; gap: 10px; }
     .m3-field-label { font-size: 0.76rem; font-weight: 700; color: var(--on-surface-variant); margin-bottom: 4px; display: block; }
-    .m3-input, .m3-textarea {
-      width: 100%; padding: 11px 14px; border-radius: 14px;
-      border: 1.5px solid var(--outline-variant); background-color: var(--surface-card);
-      color: var(--on-surface); font-family: var(--font-sans); font-size: 0.9rem; outline: none;
-    }
+    .m3-input, .m3-textarea { width: 100%; padding: 11px 14px; border-radius: 14px; border: 1.5px solid var(--outline-variant); background-color: var(--surface-low); color: var(--on-surface); font-family: var(--font-sans); font-size: 0.9rem; outline: none; }
     .m3-input:focus, .m3-textarea:focus { border-color: var(--primary); }
     .m3-textarea { resize: vertical; min-height: 76px; }
 
-    .recaptcha-shell {
-      margin: 4px 0; padding: 10px; border-radius: 16px;
-      background-color: var(--surface-card); border: 1px solid var(--outline-variant);
-      display: flex; align-items: center; justify-content: center; min-height: 92px;
-    }
+    .recaptcha-shell { margin: 4px 0; padding: 10px; border-radius: 16px; background-color: var(--surface-low); border: 1px solid var(--outline-variant); display: flex; align-items: center; justify-content: center; min-height: 92px; }
     .recaptcha-shell.error-shake { border-color: var(--error); animation: shake 400ms ease; }
-    @keyframes shake {
-      0%, 100% { transform: translateX(0); } 25% { transform: translateX(-6px); } 75% { transform: translateX(6px); }
-    }
+    @keyframes shake { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-6px); } 75% { transform: translateX(6px); } }
     .recaptcha-scale-wrap { display: flex; justify-content: center; transform-origin: center; }
     @media (max-width: 390px) { .recaptcha-scale-wrap { transform: scale(0.84); } }
     .file-notice { font-size: 0.78rem; color: var(--on-surface-variant); text-align: center; line-height: 1.45; }
 
     .qr-card { width: 186px; height: 186px; margin: 16px auto; padding: 14px; border-radius: var(--r-lg); background: #fff; display: flex; align-items: center; justify-content: center; }
 
-    .snackbar {
-      position: fixed; bottom: 72px; left: 50%;
-      transform: translateX(-50%) translateY(110px);
-      background-color: var(--inverse-surface); color: var(--inverse-on-surface);
-      padding: 11px 18px; border-radius: var(--r-full); font-size: 0.85rem; font-weight: 600;
-      display: flex; align-items: center; gap: 8px; z-index: 200;
-      transition: transform 340ms var(--spring); white-space: nowrap;
-    }
+    .snackbar { position: fixed; bottom: 72px; left: 50%; transform: translateX(-50%) translateY(110px); background-color: var(--inverse-surface); color: var(--inverse-on-surface); padding: 11px 18px; border-radius: var(--r-full); font-size: 0.85rem; font-weight: 600; display: flex; align-items: center; gap: 8px; z-index: 200; transition: transform 340ms var(--spring); white-space: nowrap; }
     .snackbar.show { transform: translateX(-50%) translateY(0); }
 
-    #confetti { position: fixed; inset: 0; pointer-events: none; z-index: 150; }
+    #confetti { position: fixed; inset: 0; pointer-events: none; z-index: 350; }
     .footer { text-align: center; margin-top: 26px; font-size: 0.8rem; color: var(--on-surface-variant); }
-    .engine-pill {
-      display: inline-block; margin-top: 8px; padding: 4px 12px; border-radius: var(--r-full);
-      background: var(--surface-high); border: 1px solid var(--outline-variant);
-      font-family: var(--font-mono); font-size: 0.72rem;
-    }
+    .footer-pills { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 10px; }
+    .engine-pill { display: inline-flex; align-items: center; gap: 5px; padding: 5px 14px; border-radius: var(--r-full); background: var(--surface-high); border: 1px solid var(--outline-variant); color: var(--on-surface); font-family: var(--font-mono); font-size: 0.72rem; }
   </style>
 </head>
 <body>
-  <canvas id="confetti" data-liquid-ignore></canvas>
+  <canvas id="confetti"></canvas>
+
+  <!-- MÀN HÌNH LOAD 8 GIÂY MATERIAL 3 EXPRESSIVE (COOKIE MORPH + WAVY BAR 1%-100%) -->
+  <div id="cookieSplash" class="cookie-splash" role="progressbar" aria-valuemin="1" aria-valuemax="100" aria-valuenow="1">
+    <div class="splash-glow"></div>
+    <div class="splash-card">
+      <!-- Material 3 Expressive ContainedLoadingIndicator chính thức -->
+      <div class="m3e-contained-loader">
+        <svg class="m3e-morph-svg" viewBox="0 0 100 100">
+          <g id="morphGroup" transform="rotate(0 50 50)">
+            <path id="morphShapePath" fill="currentColor" d="" />
+          </g>
+        </svg>
+      </div>
+
+      <div>
+        <div class="splash-percent" id="splashPercent">1%</div>
+        <div style="font-family:var(--font-display); font-size:1.25rem; font-weight:800; margin-top:6px;">
+          Material 3 Expressive
+        </div>
+        <div class="splash-status" id="splashStatus">Đang chuẩn bị Cookie Material 3...</div>
+      </div>
+
+      <!-- Đường đang load lượn sóng chuẩn LinearWavyProgressIndicator (1% -> 100%) -->
+      <div class="m3e-wavy-wrap">
+        <canvas id="wavyProgressCanvas"></canvas>
+        <div class="m3-progress-meta">
+          <span id="splashElapsed">0.0s / 8.0s</span>
+          <span>1% → 100%</span>
+        </div>
+      </div>
+
+      <button type="button" id="skipSplashBtn" class="splash-skip-btn m3-tap">
+        Bỏ qua →
+      </button>
+    </div>
+  </div>
 
   <svg width="0" height="0" style="position:absolute">
     <defs>
@@ -468,7 +563,6 @@
     </defs>
   </svg>
 
-  <!-- Nền Aurora + Grid -->
   <div class="ambient-stage">
     <div class="dot-grid"></div>
     <div class="aurora aurora-a"></div>
@@ -476,306 +570,11 @@
     <div class="aurora aurora-c"></div>
   </div>
 
-  <!-- Viên Thấu Kính Lỏng liquidGL thật (kéo thả bằng ngón tay hoặc chuột) -->
-  <div id="liquidOrb" title="Kéo viên kính lỏng qua chữ và ảnh">
-    <div class="orb-hint">Kéo<br>liquidGL</div>
-  </div>
-
-  <!-- Thanh Floating Bottom Dock dùng liquidGL -->
-  <nav class="dock-shell" aria-label="Điều hướng nhanh">
-    <div class="dock-inner">
-      <button class="dock-btn active m3-tap" data-filter="all">
-        <span class="material-symbols-rounded" style="font-size:19px">grid_view</span>
-        <span class="dock-txt">Tất cả</span>
-      </button>
-      <button class="dock-btn m3-tap" data-filter="links">
-        <span class="material-symbols-rounded" style="font-size:19px">hub</span>
-        <span class="dock-txt">Kết nối</span>
-      </button>
-      <button class="dock-btn m3-tap" data-filter="projects">
-        <span class="material-symbols-rounded" style="font-size:19px">deployed_code</span>
-        <span class="dock-txt">Dự án</span>
-      </button>
-      <button class="dock-fab m3-tap" onclick="openModal('contactModal')">
-        <span class="material-symbols-rounded" style="font-size:19px">send</span>
-        <span>Liên hệ</span>
-      </button>
-    </div>
-  </nav>
-
-  <main class="shell">
-    <!-- TOP BAR DÙNG LIQUID-GL -->
-    <header class="top-bar-shell">
-      <div class="top-bar-inner">
-        <div class="brand-status">
-          <span class="live-dot"></span>
-          <span>@minhanh.dev</span>
-        </div>
-
-        <div class="top-controls">
-          <div class="palette-bar" role="group" aria-label="Bảng màu Material You">
-            <button class="swatch active" data-hex="#6750A4" style="background:#6750A4" title="Tím Iris"></button>
-            <button class="swatch" data-hex="#0B57D0" style="background:#0B57D0" title="Xanh Cobalt"></button>
-            <button class="swatch" data-hex="#146C2E" style="background:#146C2E" title="Xanh Matcha"></button>
-            <button class="swatch hide-sm" data-hex="#B5411D" style="background:#B5411D" title="Cam Đất"></button>
-            <label class="custom-color-label" title="Tự chọn màu">
-              <input type="color" id="customColorPicker" class="custom-color-input" value="#6750A4" />
-            </label>
-          </div>
-
-          <button id="waveBtn" class="wave-chip m3-tap">
-            <span>👋</span>
-            <span class="wave-label">Hi</span>
-            <span id="waveCount">142</span>
-          </button>
-
-          <button id="themeBtn" class="icon-circle m3-tap" aria-label="Đổi Sáng/Tối">
-            <span class="material-symbols-rounded" id="themeIcon">light_mode</span>
-          </button>
-
-          <button id="qrBtn" class="icon-circle m3-tap" aria-label="Mã QR">
-            <span class="material-symbols-rounded">qr_code_2</span>
-          </button>
-        </div>
-      </div>
-    </header>
-
-    <!-- BENTO GRID -->
-    <div class="bento">
-      <!-- 1. HERO -->
-      <section class="surface-card hero-poster col-12">
-        <div class="hero-main-row">
-          <div class="hero-identity">
-            <div class="avatar-rig">
-              <div class="avatar-frame"></div>
-              <img
-                class="avatar-photo"
-                src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=420&q=85"
-                alt="Nguyễn Minh Anh"
-              />
-              <div class="verified-dot">
-                <span class="material-symbols-rounded filled" style="font-size:16px">verified</span>
-              </div>
-            </div>
-
-            <div>
-              <div class="eyebrow-badge">
-                <span class="material-symbols-rounded" style="font-size:14px">auto_awesome</span>
-                Material 3 × liquidGL
-              </div>
-              <h1 class="hero-title">Nguyễn <span class="accent">Minh Anh</span></h1>
-              <p class="hero-desc">
-                Product Designer & Creative Developer. Tạo trải nghiệm web sống động với Material Design 3 và hiệu ứng khúc xạ kính lỏng WebGPU/WebGL.
-              </p>
-              <div class="hero-meta-row">
-                <span class="meta-tag"><span class="material-symbols-rounded">location_on</span>TP. Hồ Chí Minh</span>
-                <span class="meta-tag"><span class="material-symbols-rounded">schedule</span><span id="clock">16:57</span></span>
-                <span class="meta-tag"><span class="material-symbols-rounded">verified_user</span>reCAPTCHA</span>
-              </div>
-            </div>
-          </div>
-
-          <div class="stats-cluster">
-            <div class="stat-shape-card shape-pill-card">
-              <span class="stat-val">5+</span>
-              <span class="stat-lbl">Năm KN</span>
-            </div>
-            <div class="stat-shape-card shape-asymmetric-card">
-              <span class="stat-val">42</span>
-              <span class="stat-lbl">Dự án</span>
-            </div>
-            <div class="stat-shape-card shape-squircle-card">
-              <span class="stat-val">18k</span>
-              <span class="stat-lbl">Users</span>
-            </div>
-          </div>
-        </div>
-
-        <div class="hero-cta-row">
-          <button id="openContactBtn" class="btn-m3 btn-primary m3-tap">
-            <span class="material-symbols-rounded">send</span>
-            Liên hệ hợp tác
-          </button>
-          <button id="copyEmailBtn" class="btn-m3 btn-tonal m3-tap">
-            <span class="material-symbols-rounded">content_copy</span>
-            hello@minhanh.dev
-          </button>
-          <button id="shareBtn" class="btn-m3 btn-outline m3-tap">
-            <span class="material-symbols-rounded">share</span>
-            Chia sẻ
-          </button>
-        </div>
-      </section>
-
-      <!-- 2. FEATURED BANNER -->
-      <a href="#" data-cat="links" class="surface-card featured-card col-12 m3-tap" onclick="openProject('portfolio'); return false;">
-        <div style="display:flex; align-items:center; gap:14px;">
-          <div class="featured-badge-icon">
-            <span class="material-symbols-rounded filled" style="font-size:24px">rocket_launch</span>
-          </div>
-          <div>
-            <div style="font-family:var(--font-display); font-size:1.12rem; font-weight:800;">Portfolio & Design System 2026</div>
-            <div style="font-size:0.84rem; opacity:0.88;">Case studies UI/UX & Component Material 3 Expressive</div>
-          </div>
-        </div>
-        <span class="material-symbols-rounded">arrow_forward</span>
-      </a>
-
-      <!-- 3. SOCIAL GRID -->
-      <section data-cat="links" class="surface-card section-card col-7">
-        <div class="label-cap">
-          <span class="material-symbols-rounded" style="font-size:16px">hub</span>
-          Kênh kết nối
-        </div>
-        <div class="social-grid">
-          <a href="https://github.com" target="_blank" rel="noopener" class="social-tile m3-tap">
-            <div class="tile-top">
-              <div class="tile-icon"><span class="material-symbols-rounded">code</span></div>
-              <span class="material-symbols-rounded" style="font-size:18px; opacity:0.6">north_east</span>
-            </div>
-            <div>
-              <div style="font-weight:700; font-size:0.95rem;">GitHub</div>
-              <div style="font-size:0.78rem; color:var(--on-surface-variant);">@minhanh-dev</div>
-            </div>
-          </a>
-
-          <a href="https://linkedin.com" target="_blank" rel="noopener" class="social-tile m3-tap">
-            <div class="tile-top">
-              <div class="tile-icon"><span class="material-symbols-rounded">work</span></div>
-              <span class="material-symbols-rounded" style="font-size:18px; opacity:0.6">north_east</span>
-            </div>
-            <div>
-              <div style="font-weight:700; font-size:0.95rem;">LinkedIn</div>
-              <div style="font-size:0.78rem; color:var(--on-surface-variant);">Hồ sơ & CV</div>
-            </div>
-          </a>
-
-          <a href="https://instagram.com" target="_blank" rel="noopener" class="social-tile m3-tap">
-            <div class="tile-top">
-              <div class="tile-icon"><span class="material-symbols-rounded">photo_camera</span></div>
-              <span class="material-symbols-rounded" style="font-size:18px; opacity:0.6">north_east</span>
-            </div>
-            <div>
-              <div style="font-weight:700; font-size:0.95rem;">Instagram</div>
-              <div style="font-size:0.78rem; color:var(--on-surface-variant);">Desk & UI Shots</div>
-            </div>
-          </a>
-
-          <a href="https://youtube.com" target="_blank" rel="noopener" class="social-tile m3-tap">
-            <div class="tile-top">
-              <div class="tile-icon"><span class="material-symbols-rounded">play_circle</span></div>
-              <span class="material-symbols-rounded" style="font-size:18px; opacity:0.6">north_east</span>
-            </div>
-            <div>
-              <div style="font-weight:700; font-size:0.95rem;">YouTube</div>
-              <div style="font-size:0.78rem; color:var(--on-surface-variant);">Figma & Motion</div>
-            </div>
-          </a>
-        </div>
-      </section>
-
-      <!-- 4. QUOTE & AUDIO WAVEFORM -->
-      <section data-cat="links" class="surface-card audio-card col-5">
-        <div>
-          <div class="label-cap">
-            <span class="material-symbols-rounded" style="font-size:16px">format_quote</span>
-            Triết lý thiết kế
-          </div>
-          <div class="quote-box">
-            “Một giao diện xuất sắc phải mang lại cảm giác sống động và tự nhiên trong từng cú chạm.”
-          </div>
-        </div>
-
-        <div class="wave-player">
-          <div class="wave-header">
-            <div>
-              <div style="font-weight:800; font-size:0.9rem;">Ambient Coding Synth</div>
-              <div style="font-size:0.75rem; opacity:0.86;" id="audioLabel">Nhấn Play để nghe nhạc nền</div>
-            </div>
-            <button id="audioToggleBtn" class="play-fab m3-tap" aria-label="Phát / Dừng">
-              <span class="material-symbols-rounded filled" id="audioIcon">play_arrow</span>
-            </button>
-          </div>
-          <canvas id="waveCanvas"></canvas>
-        </div>
-      </section>
-
-      <!-- 5. TECH MARQUEE -->
-      <section data-cat="links" class="surface-card marquee-card col-12">
-        <div class="label-cap" style="padding: 0 22px;">
-          <span class="material-symbols-rounded" style="font-size:16px">deployed_code</span>
-          Công nghệ & Công cụ
-        </div>
-        <div class="marquee-track-wrap">
-          <div class="marquee-track">
-            <span class="tech-pill"><span class="material-symbols-rounded">design_services</span>Figma</span>
-            <span class="tech-pill"><span class="material-symbols-rounded">layers</span>Material 3</span>
-            <span class="tech-pill"><span class="material-symbols-rounded">blur_on</span>liquidGL</span>
-            <span class="tech-pill"><span class="material-symbols-rounded">code_blocks</span>React / Next.js</span>
-            <span class="tech-pill"><span class="material-symbols-rounded">bolt</span>TypeScript</span>
-            <span class="tech-pill"><span class="material-symbols-rounded">smartphone</span>Flutter</span>
-            <span class="tech-pill"><span class="material-symbols-rounded">animation</span>Motion UI</span>
-            <span class="tech-pill"><span class="material-symbols-rounded">design_services</span>Figma</span>
-            <span class="tech-pill"><span class="material-symbols-rounded">layers</span>Material 3</span>
-            <span class="tech-pill"><span class="material-symbols-rounded">blur_on</span>liquidGL</span>
-            <span class="tech-pill"><span class="material-symbols-rounded">code_blocks</span>React / Next.js</span>
-            <span class="tech-pill"><span class="material-symbols-rounded">bolt</span>TypeScript</span>
-            <span class="tech-pill"><span class="material-symbols-rounded">smartphone</span>Flutter</span>
-            <span class="tech-pill"><span class="material-symbols-rounded">animation</span>Motion UI</span>
-          </div>
-        </div>
-      </section>
-
-      <!-- 6. PROJECTS -->
-      <article data-cat="projects" class="surface-card project-tile col-6 m3-tap" onclick="openProject('weather')">
-        <div class="project-visual vis-weather">
-          <svg class="vis-svg" viewBox="0 0 400 200" preserveAspectRatio="xMidYMid slice">
-            <circle cx="315" cy="56" r="46" fill="var(--primary)" opacity="0.35"/>
-            <path d="M125 162 Q140 112 185 118 Q215 84 255 106 Q292 108 296 162 Z" fill="#fff" opacity="0.5"/>
-            <rect x="26" y="24" width="124" height="78" rx="20" fill="var(--surface-low)" opacity="0.9"/>
-            <circle cx="52" cy="50" r="10" fill="var(--primary)"/>
-            <rect x="70" y="44" width="58" height="7" rx="3.5" fill="var(--on-surface)" opacity="0.6"/>
-          </svg>
-          <span class="glass-tag">UI Kit • Open Source</span>
-          <span class="glass-tag">Chi tiết ↗</span>
-        </div>
-        <div>
-          <h3 style="font-family:var(--font-display); font-size:1.1rem; font-weight:800;">Material Weather App</h3>
-          <p style="font-size:0.86rem; color:var(--on-surface-variant); margin-top:3px;">
-            Ứng dụng thời tiết với bảng màu biến thiên theo nhiệt độ thực tế.
-          </p>
-        </div>
-      </article>
-
-      <article data-cat="projects" class="surface-card project-tile col-6 m3-tap" onclick="openProject('focus')">
-        <div class="project-visual vis-focus">
-          <svg class="vis-svg" viewBox="0 0 400 200" preserveAspectRatio="xMidYMid slice">
-            <circle cx="295" cy="96" r="64" fill="none" stroke="var(--primary)" stroke-width="11" opacity="0.22"/>
-            <circle cx="295" cy="96" r="64" fill="none" stroke="var(--primary)" stroke-width="11" stroke-dasharray="260 420" stroke-linecap="round" opacity="0.88"/>
-            <text x="295" y="104" text-anchor="middle" font-family="JetBrains Mono, monospace" font-weight="700" font-size="22" fill="var(--on-surface)">25:00</text>
-            <rect x="28" y="36" width="136" height="22" rx="11" fill="var(--surface-low)" opacity="0.88"/>
-            <rect x="28" y="68" width="102" height="22" rx="11" fill="var(--primary)" opacity="0.38"/>
-          </svg>
-          <span class="glass-tag">Web App • 15k+ Users</span>
-          <span class="glass-tag">Chi tiết ↗</span>
-        </div>
-        <div>
-          <h3 style="font-family:var(--font-display); font-size:1.1rem; font-weight:800;">FocusFlow Pomodoro</h3>
-          <p style="font-size:0.86rem; color:var(--on-surface-variant); margin-top:3px;">
-            Không gian làm việc tập trung tối giản tích hợp âm thanh tự nhiên.
-          </p>
-        </div>
-      </article>
-    </div>
-
-    <footer class="footer">
-      <div>Material Design 3 × <strong>liquidGL</strong> • Kéo viên kính lỏng qua chữ để xem độ khúc xạ</div>
-      <div class="engine-pill" id="liquidStatus">Đang khởi tạo liquidGL...</div>
-    </footer>
-  </main>
+  <!-- React Root -->
+  <div id="app"></div>
 
   <!-- MODAL 1: QR -->
-  <div class="modal-backdrop" id="qrModal" data-liquid-ignore role="dialog" aria-modal="true">
+  <div class="modal-backdrop" id="qrModal" role="dialog" aria-modal="true">
     <div class="modal-sheet" style="max-width:340px; text-align:center;">
       <span class="material-symbols-rounded filled" style="font-size:30px; color:var(--primary)">qr_code_scanner</span>
       <h2 style="font-family:var(--font-display); font-size:1.25rem; font-weight:800; margin-top:6px;">Quét mã mở Bio</h2>
@@ -799,7 +598,7 @@
   </div>
 
   <!-- MODAL 2: CONTACT + GOOGLE RECAPTCHA -->
-  <div class="modal-backdrop" id="contactModal" data-liquid-ignore role="dialog" aria-modal="true">
+  <div class="modal-backdrop" id="contactModal" role="dialog" aria-modal="true">
     <div class="modal-sheet">
       <div style="display:flex; justify-content:space-between; align-items:center;">
         <div>
@@ -849,7 +648,7 @@
   </div>
 
   <!-- MODAL 3: PROJECT DETAIL -->
-  <div class="modal-backdrop" id="projectModal" data-liquid-ignore role="dialog" aria-modal="true">
+  <div class="modal-backdrop" id="projectModal" role="dialog" aria-modal="true">
     <div class="modal-sheet">
       <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:12px;">
         <div>
@@ -861,118 +660,19 @@
         </button>
       </div>
       <p id="projDesc" style="font-size:0.9rem; color:var(--on-surface-variant); margin-top:10px;"></p>
-      <div id="projHighlights" style="margin:14px 0; padding:12px; border-radius:var(--r-md); background:var(--surface-card); font-size:0.84rem; display:flex; flex-direction:column; gap:5px;"></div>
+      <div id="projHighlights" style="margin:14px 0; padding:12px; border-radius:var(--r-md); background:var(--surface-low); font-size:0.84rem; display:flex; flex-direction:column; gap:5px;"></div>
       <button class="btn-m3 btn-primary m3-tap" style="width:100%" onclick="closeModal('projectModal')">Đóng</button>
     </div>
   </div>
 
   <!-- SNACKBAR -->
-  <div id="snackbar" class="snackbar" data-liquid-ignore role="status" aria-live="polite">
+  <div id="snackbar" class="snackbar" role="status" aria-live="polite">
     <span class="material-symbols-rounded filled" style="font-size:18px">check_circle</span>
     <span id="snackbarText">Đã sao chép!</span>
   </div>
 
   <script>
-    /* ========================================================================
-       1. KHỞI TẠO LIQUID-GL V3 ĐÚNG CHUẨN (SNAPSHOT BODY, KHÔNG CSS ĐÈ LÊN)
-       ======================================================================== */
-    function enableCssFallback() {
-      document.querySelector('.top-bar-shell').classList.add('css-glass-fallback');
-      document.querySelector('.dock-shell').classList.add('css-glass-fallback');
-      document.getElementById('liquidOrb').classList.add('css-glass-fallback');
-    }
-
-    document.addEventListener('DOMContentLoaded', () => {
-      const statusEl = document.getElementById('liquidStatus');
-
-      if (typeof window.liquidGL !== 'function') {
-        enableCssFallback();
-        statusEl.textContent = 'liquidGL: Dùng CSS Fallback (không tải được CDN)';
-        return;
-      }
-
-      try {
-        // 1. Thanh Top Bar
-        liquidGL({
-          target: '.top-bar-shell',
-          zIndex: 50,
-          snapshot: 'body',
-          resolution: 1.5,
-          refraction: 0.035,
-          aberration: 0.45,
-          bevelDepth: 0.08,
-          bevelWidth: 0.14,
-          frost: 3,
-          shadow: false,
-          specular: true,
-          reveal: 'none',
-          tint: 'rgba(20, 16, 30, 0.18)'
-        });
-
-        // 2. Thanh Dock phía dưới
-        liquidGL({
-          target: '.dock-shell',
-          zIndex: 60,
-          snapshot: 'body',
-          resolution: 1.5,
-          refraction: 0.045,
-          aberration: 0.5,
-          bevelDepth: 0.1,
-          bevelWidth: 0.15,
-          frost: 4,
-          shadow: true,
-          specular: true,
-          reveal: 'none',
-          tint: 'rgba(20, 16, 30, 0.22)'
-        });
-
-        // 3. Viên Thấu Kính Lỏng kéo thả (Fluid + Draggable + Phóng đại)
-        liquidGL({
-          target: '#liquidOrb',
-          zIndex: 80,
-          snapshot: 'body',
-          resolution: 2,
-          refraction: 0.135,
-          aberration: 0.65,
-          bevelDepth: 0.22,
-          bevelWidth: 0.14,
-          frost: 0,
-          magnify: 1.35,
-          shadow: true,
-          specular: true,
-          draggable: true,
-          interaction: 'fluid',
-          reveal: 'none',
-          tint: 'rgba(255, 255, 255, 0.04)',
-          on: {
-            init(instance) {
-              const mode = instance && instance.backend ? instance.backend : 'WebGPU/WebGL';
-              statusEl.textContent = `liquidGL: Đang hoạt động (${mode})`;
-            }
-          }
-        });
-
-        // Nếu thư viện tự hạ cấp sang DOM node fallback
-        setTimeout(() => {
-          if (statusEl.textContent.includes('Đang khởi tạo')) {
-            statusEl.textContent = 'liquidGL: Đã kích hoạt';
-          }
-        }, 1200);
-      } catch (err) {
-        enableCssFallback();
-        statusEl.textContent = 'liquidGL: Fallback CSS (' + (err.message || 'error') + ')';
-      }
-    });
-
-    /* ========================================================================
-       2. MATERIAL YOU COLOR ENGINE + RECAPTCHA THEME SYNC
-       ======================================================================== */
-    const root = document.documentElement;
-    const swatches = document.querySelectorAll('.swatch');
-    const customPicker = document.getElementById('customColorPicker');
-    const themeBtn = document.getElementById('themeBtn');
-    const themeIcon = document.getElementById('themeIcon');
-
+    const rootEl = document.documentElement;
     const RECAPTCHA_SITE_KEY = '6LeIxAcTAAAAAJcZVRqyHh71UMIEGNQ_MXjiZKhI';
     let recaptchaWidgetId = null;
     let recaptchaReady = false;
@@ -996,15 +696,13 @@
       }
       return { h: Math.round(h), s: Math.round(s * 100) };
     }
-
     const clamp = (v, min, max) => Math.min(Math.max(v, min), max);
 
-    function applyMaterialPalette(hex, theme) {
+    window.applyMaterialPalette = function (hex, theme) {
       const { h, s } = hexToHSL(hex);
       const h3 = (h + 48) % 360;
       const sat = clamp(s, 42, 84);
       const vars = {};
-
       if (theme === 'dark') {
         vars['--primary'] = `hsl(${h}, ${clamp(sat + 10, 62, 92)}%, 82%)`;
         vars['--on-primary'] = `hsl(${h}, 65%, 18%)`;
@@ -1016,12 +714,15 @@
         vars['--tertiary-container'] = `hsl(${h3}, 42%, 26%)`;
         vars['--on-tertiary-container'] = `hsl(${h3}, 82%, 92%)`;
         vars['--surface'] = `hsl(${h}, 18%, 6.5%)`;
+        vars['--surface-lowest'] = `hsl(${h}, 20%, 4.5%)`;
         vars['--surface-low'] = `hsl(${h}, 18%, 10%)`;
-        vars['--surface-card'] = `hsl(${h}, 17%, 12.5%)`;
-        vars['--surface-high'] = `hsl(${h}, 16%, 17.5%)`;
+        vars['--surface-card'] = `hsla(${h}, 17%, 14%, 0.74)`;
+        vars['--surface-high'] = `hsl(${h}, 16%, 18%)`;
+        vars['--surface-highest'] = `hsl(${h}, 16%, 22%)`;
         vars['--on-surface'] = `hsl(${h}, 18%, 94%)`;
         vars['--on-surface-variant'] = `hsl(${h}, 12%, 74%)`;
-        vars['--outline-variant'] = `hsla(${h}, 45%, 80%, 0.14)`;
+        vars['--outline'] = `hsl(${h}, 14%, 58%)`;
+        vars['--outline-variant'] = `hsla(${h}, 45%, 80%, 0.16)`;
         vars['--inverse-surface'] = `hsl(${h}, 18%, 92%)`;
         vars['--inverse-on-surface'] = `hsl(${h}, 18%, 11%)`;
         vars['--error'] = `#F2B8B5`;
@@ -1036,60 +737,276 @@
         vars['--tertiary'] = `hsl(${h3}, 48%, 36%)`;
         vars['--tertiary-container'] = `hsl(${h3}, 68%, 90%)`;
         vars['--on-tertiary-container'] = `hsl(${h3}, 70%, 15%)`;
-        vars['--surface'] = `hsl(${h}, 28%, 98%)`;
-        vars['--surface-low'] = `hsl(${h}, 30%, 95.5%)`;
-        vars['--surface-card'] = `hsl(${h}, 26%, 94%)`;
+        vars['--surface'] = `hsl(${h}, 28%, 97%)`;
+        vars['--surface-lowest'] = `#FFFFFF`;
+        vars['--surface-low'] = `hsl(${h}, 30%, 95%)`;
+        vars['--surface-card'] = `hsla(${h}, 26%, 98%, 0.74)`;
         vars['--surface-high'] = `hsl(${h}, 22%, 90%)`;
+        vars['--surface-highest'] = `hsl(${h}, 20%, 87%)`;
         vars['--on-surface'] = `hsl(${h}, 14%, 11%)`;
         vars['--on-surface-variant'] = `hsl(${h}, 12%, 34%)`;
+        vars['--outline'] = `hsl(${h}, 14%, 48%)`;
         vars['--outline-variant'] = `hsla(${h}, 22%, 40%, 0.16)`;
         vars['--inverse-surface'] = `hsl(${h}, 15%, 18%)`;
         vars['--inverse-on-surface'] = `hsl(${h}, 24%, 95%)`;
         vars['--error'] = `#B3261E`;
       }
+      Object.entries(vars).forEach(([k, v]) => rootEl.style.setProperty(k, v));
+      rootEl.setAttribute('data-theme', theme);
+      localStorage.setItem('m3_slg_hex', hex);
+      localStorage.setItem('m3_slg_theme', theme);
+    };
 
-      Object.entries(vars).forEach(([k, v]) => root.style.setProperty(k, v));
-      root.setAttribute('data-theme', theme);
-      themeIcon.textContent = theme === 'dark' ? 'light_mode' : 'dark_mode';
-      localStorage.setItem('m3_lgl_hex', hex);
-      localStorage.setItem('m3_lgl_theme', theme);
+    window.applyMaterialPalette(
+      localStorage.getItem('m3_slg_hex') || '#6750A4',
+      localStorage.getItem('m3_slg_theme') || 'dark'
+    );
+
+    // =========================================================================
+    // ĐỘNG CƠ MATERIAL 3 EXPRESSIVE (SHAPE-MORPHING COOKIE + WAVY PROGRESS BAR)
+    // =========================================================================
+    const N_PTS = 120;
+    const R_BASE = 41;
+
+    function sampleShape(fn) {
+      const pts = [];
+      for (let i = 0; i < N_PTS; i++) {
+        const a = (i / N_PTS) * Math.PI * 2 - Math.PI / 2;
+        pts.push(fn(a));
+      }
+      return pts;
     }
 
-    let currentHex = localStorage.getItem('m3_lgl_hex') || '#6750A4';
-    let currentTheme = localStorage.getItem('m3_lgl_theme') || 'dark';
-    customPicker.value = currentHex;
-
-    function syncSwatches(hex) {
-      swatches.forEach(s => s.classList.toggle('active', s.dataset.hex.toLowerCase() === hex.toLowerCase()));
+    function sampleRoundedPolygon(sides, radius, roundness) {
+      return sampleShape(a => {
+        const step = (Math.PI * 2) / sides;
+        const local = ((a + Math.PI / 2) % step + step) % step - step / 2;
+        const polyR = (radius * Math.cos(Math.PI / sides)) / Math.cos(local);
+        const r = polyR * (1 - roundness) + radius * 0.92 * roundness;
+        return [50 + r * Math.cos(a), 50 + r * Math.sin(a)];
+      });
     }
 
-    applyMaterialPalette(currentHex, currentTheme);
-    syncSwatches(currentHex);
+    // Chuỗi 6 hình chính thức của Material 3 Expressive LoadingIndicator
+    const M3E_SHAPES = [
+      // 1. Cookie 9 cánh
+      sampleShape(a => {
+        const r = R_BASE * (0.78 + 0.22 * Math.pow(0.5 + 0.5 * Math.cos(9 * (a + Math.PI / 2)), 0.6));
+        return [50 + r * Math.cos(a), 50 + r * Math.sin(a)];
+      }),
+      // 2. Soft Burst
+      sampleShape(a => {
+        const r = R_BASE * (0.68 + 0.32 * Math.pow(0.5 + 0.5 * Math.cos(10 * (a + Math.PI / 2)), 1.35));
+        return [50 + r * Math.cos(a), 50 + r * Math.sin(a)];
+      }),
+      // 3. Cookie 4 cánh (Clover)
+      sampleShape(a => {
+        const r = R_BASE * (0.70 + 0.30 * Math.pow(0.5 + 0.5 * Math.cos(4 * (a + Math.PI / 2)), 0.55));
+        return [50 + r * Math.cos(a), 50 + r * Math.sin(a)];
+      }),
+      // 4. Sunny (8 tia tròn)
+      sampleShape(a => {
+        const r = R_BASE * (0.76 + 0.24 * Math.pow(0.5 + 0.5 * Math.cos(8 * (a + Math.PI / 2)), 1.1));
+        return [50 + r * Math.cos(a), 50 + r * Math.sin(a)];
+      }),
+      // 5. Ngũ giác bo (Rounded Pentagon)
+      sampleRoundedPolygon(5, R_BASE * 1.04, 0.38),
+      // 6. Oval / Pill
+      sampleShape(a => [50 + R_BASE * 1.08 * Math.cos(a), 50 + R_BASE * 0.72 * Math.sin(a)])
+    ];
 
-    swatches.forEach(s => s.addEventListener('click', () => {
-      currentHex = s.dataset.hex;
-      customPicker.value = currentHex;
-      syncSwatches(currentHex);
-      applyMaterialPalette(currentHex, currentTheme);
-    }));
+    // Xuất sẵn chuỗi SVG Cookie 9 cánh chuẩn M3 cho Cookie Banner
+    window.M3_COOKIE9_PATH = (() => {
+      const pts = M3E_SHAPES[0];
+      return pts.map((p, i) => `${i === 0 ? 'M' : 'L'}${p[0].toFixed(2)},${p[1].toFixed(2)}`).join(' ') + ' Z';
+    })();
 
-    customPicker.addEventListener('input', e => {
-      currentHex = e.target.value;
-      syncSwatches(currentHex);
-      applyMaterialPalette(currentHex, currentTheme);
+    function interpolatePath(shapeA, shapeB, t) {
+      let d = '';
+      for (let i = 0; i < N_PTS; i++) {
+        const x = shapeA[i][0] + (shapeB[i][0] - shapeA[i][0]) * t;
+        const y = shapeA[i][1] + (shapeB[i][1] - shapeA[i][1]) * t;
+        d += (i === 0 ? 'M' : 'L') + x.toFixed(2) + ',' + y.toFixed(2);
+      }
+      return d + ' Z';
+    }
+
+    const splashEl = document.getElementById('cookieSplash');
+    const splashPercent = document.getElementById('splashPercent');
+    const splashStatus = document.getElementById('splashStatus');
+    const splashElapsed = document.getElementById('splashElapsed');
+    const morphPathEl = document.getElementById('morphShapePath');
+    const morphGroupEl = document.getElementById('morphGroup');
+    const wavyCanvas = document.getElementById('wavyProgressCanvas');
+    const wavyCtx = wavyCanvas.getContext('2d');
+
+    let splashRaf = null;
+    let splashFinished = false;
+
+    function fitWavyCanvas() {
+      const dpr = window.devicePixelRatio || 1;
+      wavyCanvas.width = Math.max(1, wavyCanvas.offsetWidth) * dpr;
+      wavyCanvas.height = Math.max(1, wavyCanvas.offsetHeight) * dpr;
+    }
+    fitWavyCanvas();
+    window.addEventListener('resize', fitWavyCanvas);
+
+    // Vẽ đường lượn sóng chuẩn M3 Expressive LinearWavyProgressIndicator
+    function drawM3ExpressiveWavyBar(ratio, timeSec) {
+      const dpr = window.devicePixelRatio || 1;
+      const w = wavyCanvas.width;
+      const h = wavyCanvas.height;
+      wavyCtx.clearRect(0, 0, w, h);
+
+      const cs = getComputedStyle(rootEl);
+      const primaryColor = cs.getPropertyValue('--primary').trim() || '#D0BCFF';
+      const trackColor = cs.getPropertyValue('--surface-highest').trim() || '#362F4B';
+
+      const pad = 6 * dpr;
+      const usableW = w - pad * 2;
+      const cy = h / 2;
+      const strokeW = 5 * dpr;
+      const gap = 8 * dpr;
+
+      const activeEndX = pad + usableW * ratio;
+      const ampMax = 4.6 * dpr;
+      // M3 tapers wave near 0% and 100% smoothly
+      const edgeFade = Math.min(1, ratio * 12) * Math.min(1, (1 - ratio) * 18 + 0.15);
+      const amp = ampMax * edgeFade;
+      const wavelength = 28 * dpr;
+      const wavePhase = timeSec * 5.2; // tốc độ sóng trôi mượt
+
+      // 1. Phần track thẳng còn lại (chưa load) + Stop Indicator Dot ở 100%
+      const trackStartX = Math.min(pad + usableW, activeEndX + gap);
+      if (trackStartX < pad + usableW - 2 * dpr) {
+        wavyCtx.beginPath();
+        wavyCtx.strokeStyle = trackColor;
+        wavyCtx.lineWidth = strokeW;
+        wavyCtx.lineCap = 'round';
+        wavyCtx.moveTo(trackStartX, cy);
+        wavyCtx.lineTo(pad + usableW, cy);
+        wavyCtx.stroke();
+      }
+
+      // Chấm neo cuối thanh (Stop indicator dot chuẩn M3)
+      if (ratio < 0.985) {
+        wavyCtx.beginPath();
+        wavyCtx.fillStyle = primaryColor;
+        wavyCtx.arc(pad + usableW, cy, strokeW * 0.52, 0, Math.PI * 2);
+        wavyCtx.fill();
+      }
+
+      // 2. Đường đang load lượn sóng (Active Wavy Squiggle)
+      if (activeEndX > pad + 1) {
+        wavyCtx.beginPath();
+        wavyCtx.strokeStyle = primaryColor;
+        wavyCtx.lineWidth = strokeW;
+        wavyCtx.lineCap = 'round';
+        wavyCtx.lineJoin = 'round';
+
+        const stepPx = 2 * dpr;
+        for (let x = pad; x <= activeEndX; x += stepPx) {
+          const distFromEnd = activeEndX - x;
+          const tipTaper = Math.min(1, distFromEnd / (10 * dpr));
+          const y = cy + Math.sin(((x - pad) / wavelength) * Math.PI * 2 - wavePhase) * amp * tipTaper;
+          if (x === pad) wavyCtx.moveTo(x, y);
+          else wavyCtx.lineTo(x, y);
+        }
+        wavyCtx.lineTo(activeEndX, cy);
+        wavyCtx.stroke();
+      }
+    }
+
+    function finishCookieSplash(withConfetti) {
+      if (splashFinished) return;
+      splashFinished = true;
+      cancelAnimationFrame(splashRaf);
+      splashPercent.textContent = '100%';
+      splashElapsed.textContent = '8.0s / 8.0s';
+      splashStatus.textContent = 'Hoàn tất 100%! Chào mừng bạn 🍪';
+      splashEl.setAttribute('aria-valuenow', '100');
+      drawM3ExpressiveWavyBar(1, 8);
+
+      if (withConfetti && typeof window.burstConfetti === 'function') {
+        window.burstConfetti(window.innerWidth / 2, window.innerHeight / 2);
+      }
+
+      setTimeout(() => {
+        splashEl.classList.add('done');
+        if (typeof window.onCookieSplashComplete === 'function') {
+          window.onCookieSplashComplete();
+        }
+      }, 280);
+    }
+
+    window.startCookieSplash = function () {
+      splashFinished = false;
+      splashEl.classList.remove('done');
+      fitWavyCanvas();
+      const DURATION = 8000;
+      const startTime = performance.now();
+
+      function step(now) {
+        if (splashFinished) return;
+        const elapsed = now - startTime;
+        const timeSec = elapsed / 1000;
+        const ratio = Math.min(1, elapsed / DURATION);
+        const pct = Math.max(1, Math.min(100, Math.floor(ratio * 99) + 1));
+
+        // Morphing 6 hình Material 3 Expressive (mỗi 1.1s chuyển sang hình mới với độ nảy)
+        const morphPeriod = 1100;
+        const morphTotal = elapsed / morphPeriod;
+        const idxA = Math.floor(morphTotal) % M3E_SHAPES.length;
+        const idxB = (idxA + 1) % M3E_SHAPES.length;
+        const rawT = morphTotal - Math.floor(morphTotal);
+        // Chỉ morph trong 45% đầu chu kỳ rồi giữ dáng (nhịp điệu đặc trưng M3 Expressive)
+        const morphWin = Math.min(1, rawT / 0.52);
+        const springT = morphWin < 1
+          ? 1 - Math.pow(1 - morphWin, 3) * Math.cos(morphWin * Math.PI * 0.5)
+          : 1;
+
+        morphPathEl.setAttribute('d', interpolatePath(M3E_SHAPES[idxA], M3E_SHAPES[idxB], springT));
+        const rot = (Math.floor(morphTotal) * 45) + springT * 45 + timeSec * 14;
+        morphGroupEl.setAttribute('transform', `rotate(${rot.toFixed(1)} 50 50)`);
+
+        // Vẽ đường load lượn sóng
+        drawM3ExpressiveWavyBar(ratio, timeSec);
+
+        splashPercent.textContent = pct + '%';
+        splashElapsed.textContent = `${Math.min(8, timeSec).toFixed(1)}s / 8.0s`;
+        splashEl.setAttribute('aria-valuenow', String(pct));
+
+        if (pct < 28) {
+          splashStatus.textContent = 'Đang chuẩn bị Cookie Material 3 Expressive...';
+        } else if (pct < 58) {
+          splashStatus.textContent = 'Đang pha bảng màu động Material You...';
+        } else if (pct < 86) {
+          splashStatus.textContent = 'Đang hiệu chỉnh thấu kính @samasante/liquid-glass...';
+        } else {
+          splashStatus.textContent = 'Đang hoàn tất bảo mật Google reCAPTCHA...';
+        }
+
+        if (ratio < 1) {
+          splashRaf = requestAnimationFrame(step);
+        } else {
+          finishCookieSplash(true);
+        }
+      }
+      splashRaf = requestAnimationFrame(step);
+    };
+
+    document.getElementById('skipSplashBtn').addEventListener('click', () => {
+      finishCookieSplash(false);
     });
 
-    themeBtn.addEventListener('click', () => {
-      currentTheme = currentTheme === 'dark' ? 'light' : 'dark';
-      applyMaterialPalette(currentHex, currentTheme);
-      renderRecaptchaWidget();
-    });
+    window.startCookieSplash();
 
-    /* ========================================================================
-       3. GOOGLE RECAPTCHA & CONTACT FORM
-       ======================================================================== */
-    function renderRecaptchaWidget() {
+    // =========================================================================
+    // RECAPTCHA, CONFETTI, MODALS & SNACKBAR
+    // =========================================================================
+    window.renderRecaptchaWidget = function (theme) {
       const mount = document.getElementById('recaptchaMount');
+      if (!mount) return;
       if (isFileProtocol) {
         mount.innerHTML = `<div class="file-notice"><strong>Google reCAPTCHA v2</strong> đã sẵn sàng.<br/>Khi mở qua GitHub Pages (<code>https://</code>), widget sẽ tự động hiện lên.</div>`;
         return;
@@ -1101,16 +1018,16 @@
       try {
         recaptchaWidgetId = grecaptcha.render(box, {
           sitekey: RECAPTCHA_SITE_KEY,
-          theme: currentTheme === 'dark' ? 'dark' : 'light'
+          theme: theme === 'dark' ? 'dark' : 'light'
         });
       } catch (err) { console.warn(err); }
-    }
+    };
 
     window.onRecaptchaLoad = function () {
       recaptchaReady = true;
-      renderRecaptchaWidget();
+      window.renderRecaptchaWidget(rootEl.getAttribute('data-theme') || 'dark');
     };
-    if (isFileProtocol) renderRecaptchaWidget();
+    if (isFileProtocol) window.renderRecaptchaWidget('dark');
 
     let selectedTopic = 'Thiết kế UI/UX';
     document.querySelectorAll('.topic-chip').forEach(chip => {
@@ -1123,7 +1040,6 @@
 
     const contactForm = document.getElementById('contactForm');
     const recaptchaShell = document.getElementById('recaptchaShell');
-
     contactForm.addEventListener('submit', function (e) {
       e.preventDefault();
       if (!isFileProtocol) {
@@ -1140,7 +1056,6 @@
           return;
         }
       }
-
       const r = this.querySelector('button[type="submit"]').getBoundingClientRect();
       burstConfetti(r.left + r.width / 2, r.top);
       showToast(`Đã xác thực & gửi tin nhắn về "${selectedTopic}"!`);
@@ -1151,146 +1066,22 @@
       closeModal('contactModal');
     });
 
-    /* ========================================================================
-       4. DOCK FILTER & RIPPLE
-       ======================================================================== */
-    const dockBtns = document.querySelectorAll('.dock-btn');
-    const catItems = document.querySelectorAll('[data-cat]');
-
-    dockBtns.forEach(btn => btn.addEventListener('click', () => {
-      dockBtns.forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
-      const f = btn.dataset.filter;
-      catItems.forEach(item => item.classList.toggle('is-hidden', f !== 'all' && item.dataset.cat !== f));
-    }));
-
-    document.querySelectorAll('.m3-tap').forEach(el => {
-      el.addEventListener('pointerdown', function (e) {
-        const r = this.getBoundingClientRect();
-        const sz = Math.max(r.width, r.height);
-        const rip = document.createElement('span');
-        rip.className = 'm3-ripple';
-        rip.style.width = rip.style.height = `${sz}px`;
-        rip.style.left = `${e.clientX - r.left - sz / 2}px`;
-        rip.style.top = `${e.clientY - r.top - sz / 2}px`;
-        this.appendChild(rip);
-        rip.addEventListener('animationend', () => rip.remove());
-      });
-    });
-
-    /* ========================================================================
-       5. CANVAS WAVEFORM + SYNTH
-       ======================================================================== */
-    const waveCanvas = document.getElementById('waveCanvas');
-    const wCtx = waveCanvas.getContext('2d');
-    const audioBtn = document.getElementById('audioToggleBtn');
-    const audioIcon = document.getElementById('audioIcon');
-    const audioLabel = document.getElementById('audioLabel');
-
-    let audioPlaying = false, phase = 0, audioCtx = null, masterGain = null, chordInterval = null;
-
-    function resizeWave() {
-      waveCanvas.width = waveCanvas.offsetWidth * (window.devicePixelRatio || 1);
-      waveCanvas.height = waveCanvas.offsetHeight * (window.devicePixelRatio || 1);
-    }
-    resizeWave();
-    window.addEventListener('resize', resizeWave);
-
-    function drawWave() {
-      const w = waveCanvas.width, h = waveCanvas.height;
-      wCtx.clearRect(0, 0, w, h);
-      const color = getComputedStyle(document.querySelector('.wave-player')).color;
-      const ampScale = audioPlaying ? 1 : 0.28;
-      phase += audioPlaying ? 0.08 : 0.025;
-
-      [
-        { freq: 0.022, amp: 12 * ampScale, alpha: 0.9, speed: 1 },
-        { freq: 0.035, amp: 8 * ampScale, alpha: 0.45, speed: 1.5 },
-        { freq: 0.015, amp: 6 * ampScale, alpha: 0.25, speed: 0.7 }
-      ].forEach(layer => {
-        wCtx.beginPath();
-        wCtx.strokeStyle = color;
-        wCtx.globalAlpha = layer.alpha;
-        wCtx.lineWidth = 2.5 * (window.devicePixelRatio || 1);
-        for (let x = 0; x <= w; x += 4) {
-          const env = Math.sin((x / w) * Math.PI);
-          const y = h / 2 + Math.sin(x * layer.freq + phase * layer.speed) * layer.amp * env;
-          x === 0 ? wCtx.moveTo(x, y) : wCtx.lineTo(x, y);
-        }
-        wCtx.stroke();
-      });
-      requestAnimationFrame(drawWave);
-    }
-    requestAnimationFrame(drawWave);
-
-    function playWarmChord(freqs) {
-      if (!audioCtx) return;
-      const now = audioCtx.currentTime;
-      freqs.forEach(f => {
-        const osc = audioCtx.createOscillator();
-        const g = audioCtx.createGain();
-        osc.type = 'sine';
-        osc.frequency.setValueAtTime(f, now);
-        g.gain.setValueAtTime(0.0001, now);
-        g.gain.exponentialRampToValueAtTime(0.035, now + 0.8);
-        g.gain.exponentialRampToValueAtTime(0.0001, now + 3.4);
-        osc.connect(g);
-        g.connect(masterGain);
-        osc.start(now);
-        osc.stop(now + 3.5);
-      });
-    }
-
-    audioBtn.addEventListener('click', () => {
-      audioPlaying = !audioPlaying;
-      audioIcon.textContent = audioPlaying ? 'pause' : 'play_arrow';
-      audioLabel.textContent = audioPlaying ? 'Đang phát hợp âm thư giãn...' : 'Đã tạm dừng âm thanh';
-
-      if (audioPlaying) {
-        if (!audioCtx) {
-          audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-          masterGain = audioCtx.createGain();
-          masterGain.connect(audioCtx.destination);
-        }
-        if (audioCtx.state === 'suspended') audioCtx.resume();
-        const chords = [
-          [261.63, 329.63, 392.00, 493.88],
-          [220.00, 261.63, 329.63, 392.00],
-          [174.61, 220.00, 261.63, 329.63],
-          [196.00, 246.94, 293.66, 349.23]
-        ];
-        let step = 0;
-        playWarmChord(chords[step]);
-        chordInterval = setInterval(() => {
-          step = (step + 1) % chords.length;
-          playWarmChord(chords[step]);
-        }, 3200);
-      } else {
-        clearInterval(chordInterval);
-      }
-    });
-
-    /* ========================================================================
-       6. CONFETTI, MODALS, SNACKBAR & CLOCK
-       ======================================================================== */
     const cCanvas = document.getElementById('confetti');
     const cCtx = cCanvas.getContext('2d');
     let parts = [];
-
     function fitConfetti() { cCanvas.width = window.innerWidth; cCanvas.height = window.innerHeight; }
     fitConfetti();
     window.addEventListener('resize', fitConfetti);
 
-    function burstConfetti(ox, oy) {
-      const cs = getComputedStyle(root);
+    window.burstConfetti = function (ox, oy) {
+      const cs = getComputedStyle(rootEl);
       const cols = [cs.getPropertyValue('--primary').trim(), cs.getPropertyValue('--primary-container').trim(), cs.getPropertyValue('--tertiary').trim(), '#22C55E', '#F59E0B'];
       for (let i = 0; i < 36; i++) {
         const a = Math.random() * Math.PI * 2, v = 4 + Math.random() * 8;
         parts.push({ x: ox, y: oy, vx: Math.cos(a) * v, vy: Math.sin(a) * v - 4.5, s: 5 + Math.random() * 6, r: Math.random() * 6, vr: (Math.random() - 0.5) * 0.2, c: cols[i % cols.length], t: i % 3, life: 1 });
       }
       if (parts.length <= 36) requestAnimationFrame(tickConfetti);
-    }
-
+    };
     function tickConfetti() {
       cCtx.clearRect(0, 0, cCanvas.width, cCanvas.height);
       parts.forEach(p => {
@@ -1306,64 +1097,32 @@
       if (parts.length > 0) requestAnimationFrame(tickConfetti);
     }
 
-    let waves = parseInt(localStorage.getItem('m3_lgl_waves') || '142', 10);
-    const waveCountEl = document.getElementById('waveCount');
-    waveCountEl.textContent = waves;
-    document.getElementById('waveBtn').addEventListener('click', function () {
-      waves += 1;
-      waveCountEl.textContent = waves;
-      localStorage.setItem('m3_lgl_waves', waves);
-      const r = this.getBoundingClientRect();
-      burstConfetti(r.left + r.width / 2, r.top + r.height / 2);
-      showToast('Xin chào! Rất vui được kết nối 👋');
-    });
-
     let toastTimer;
-    function showToast(msg) {
+    window.showToast = function (msg) {
       const sb = document.getElementById('snackbar');
       document.getElementById('snackbarText').textContent = msg;
       sb.classList.add('show');
       clearTimeout(toastTimer);
       toastTimer = setTimeout(() => sb.classList.remove('show'), 2800);
-    }
-
-    function openModal(id) { document.getElementById(id).classList.add('open'); }
-    function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+    };
+    window.openModal = id => document.getElementById(id).classList.add('open');
+    window.closeModal = id => document.getElementById(id).classList.remove('open');
     document.querySelectorAll('.modal-backdrop').forEach(bd => {
       bd.addEventListener('click', e => { if (e.target === bd) bd.classList.remove('open'); });
     });
 
-    document.getElementById('qrBtn').addEventListener('click', () => openModal('qrModal'));
-    document.getElementById('openContactBtn').addEventListener('click', () => openModal('contactModal'));
-
-    function copyEmailAndClose() {
+    window.copyEmailAndClose = function () {
       navigator.clipboard.writeText('hello@minhanh.dev').catch(() => {});
       closeModal('contactModal');
       showToast('Đã sao chép: hello@minhanh.dev');
-    }
-
-    document.getElementById('copyEmailBtn').addEventListener('click', function () {
-      navigator.clipboard.writeText('hello@minhanh.dev').catch(() => {});
-      const r = this.getBoundingClientRect();
-      burstConfetti(r.left + r.width / 2, r.top);
-      showToast('Đã sao chép: hello@minhanh.dev');
-    });
-
-    document.getElementById('shareBtn').addEventListener('click', async () => {
-      if (navigator.share) {
-        try { await navigator.share({ title: document.title, url: location.href }); } catch {}
-      } else {
-        await navigator.clipboard.writeText(location.href).catch(() => {});
-        showToast('Đã sao chép liên kết Bio!');
-      }
-    });
+    };
 
     const projectData = {
       portfolio: {
         tag: 'Featured Showcase • 2026',
         title: 'Portfolio & Design System 2026',
-        desc: 'Hệ thống thiết kế toàn diện xây dựng trên chuẩn Material 3 Expressive kết hợp liquidGL.',
-        points: ['✓ Dynamic Color tự động', '✓ Kính lỏng WebGPU/WebGL khúc xạ thời gian thực', '✓ Tối ưu mượt trên di động']
+        desc: 'Hệ thống thiết kế toàn diện xây dựng trên chuẩn Material 3 Expressive kết hợp kính lỏng @samasante/liquid-glass.',
+        points: ['✓ Hỗ trợ refract mode chạy mượt trên cả iPhone & Android', '✓ Dynamic Color tự động', '✓ Hiệu ứng M3 Expressive Wavy Load 1-100%']
       },
       weather: {
         tag: 'UI Kit • Open Source',
@@ -1378,8 +1137,7 @@
         points: ['✓ 15.000+ người dùng hàng tháng', '✓ Thống kê hiệu suất làm việc', '✓ Hoạt động ngoại tuyến (PWA)']
       }
     };
-
-    function openProject(key) {
+    window.openProject = function (key) {
       const data = projectData[key];
       if (!data) return;
       document.getElementById('projTag').textContent = data.tag;
@@ -1387,13 +1145,665 @@
       document.getElementById('projDesc').textContent = data.desc;
       document.getElementById('projHighlights').innerHTML = data.points.map(p => `<div>${p}</div>`).join('');
       openModal('projectModal');
+    };
+
+    window.triggerRipple = function (e) {
+      const el = e.currentTarget;
+      const r = el.getBoundingClientRect();
+      const sz = Math.max(r.width, r.height);
+      const rip = document.createElement('span');
+      rip.className = 'm3-ripple';
+      rip.style.width = rip.style.height = `${sz}px`;
+      rip.style.left = `${e.clientX - r.left - sz / 2}px`;
+      rip.style.top = `${e.clientY - r.top - sz / 2}px`;
+      el.appendChild(rip);
+      rip.addEventListener('animationend', () => rip.remove());
+    };
+  </script>
+
+  <script type="module">
+    import React, { useState, useEffect, useRef } from 'react';
+    import { createRoot } from 'react-dom/client';
+    import htm from 'htm';
+
+    const html = htm.bind(React.createElement);
+
+    let GlassComponent = null;
+    let glassEngineLabel = '@samasante/liquid-glass v0.1.1 (Đang hoạt động)';
+
+    try {
+      const mod = await import('@samasante/liquid-glass');
+      GlassComponent = mod.Glass || mod.default;
+      if (!GlassComponent) throw new Error('Không tìm thấy export Glass');
+    } catch (err) {
+      console.warn('Glass import fallback:', err);
+      glassEngineLabel = 'CSS Fallback (' + (err.message || 'lỗi CDN') + ')';
+      GlassComponent = ({ children, style, className }) =>
+        html`<div className=${className} style=${{ ...style, backdropFilter: 'blur(20px) saturate(165%)', WebkitBackdropFilter: 'blur(20px) saturate(165%)', border: '1px solid var(--outline-variant)' }}>${children}</div>`;
     }
 
-    function updateClock() {
-      document.getElementById('clock').textContent = new Date().toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' });
+    const Glass = GlassComponent;
+
+    function M3Switch({ checked, locked, onToggle, label }) {
+      return html`
+        <button
+          type="button"
+          role="switch"
+          aria-checked=${checked}
+          aria-label=${label}
+          className=${'m3-switch ' + (checked ? 'on ' : '') + (locked ? 'locked' : '')}
+          onClick=${() => { if (!locked) onToggle(); }}
+        >
+          <span className="m3-switch-thumb">
+            <span className="material-symbols-rounded">check</span>
+          </span>
+        </button>
+      `;
     }
-    updateClock();
-    setInterval(updateClock, 15000);
+
+    function App() {
+      const [hex, setHex] = useState(localStorage.getItem('m3_slg_hex') || '#6750A4');
+      const [theme, setTheme] = useState(localStorage.getItem('m3_slg_theme') || 'dark');
+      const [filter, setFilter] = useState('all');
+      const [waves, setWaves] = useState(() => parseInt(localStorage.getItem('m3_slg_waves') || '142', 10));
+      const [clock, setClock] = useState(() => new Date().toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' }));
+      const [audioPlaying, setAudioPlaying] = useState(false);
+
+      const [showCookie, setShowCookie] = useState(false);
+      const [expandCookiePrefs, setExpandCookiePrefs] = useState(false);
+      const [cookieThemePref, setCookieThemePref] = useState(true);
+      const [cookieAnalyticsPref, setCookieAnalyticsPref] = useState(true);
+
+      const [orbPos, setOrbPos] = useState(null);
+      const dragRef = useRef({ active: false, sx: 0, sy: 0 });
+      const waveCanvasRef = useRef(null);
+      const audioRef = useRef({ ctx: null, gain: null, timer: null, playing: false });
+
+      useEffect(() => {
+        window.onCookieSplashComplete = () => {
+          if (!localStorage.getItem('m3_cookie_consent')) {
+            setTimeout(() => setShowCookie(true), 220);
+          }
+        };
+      }, []);
+
+      useEffect(() => {
+        window.applyMaterialPalette(hex, theme);
+        window.renderRecaptchaWidget(theme);
+      }, [hex, theme]);
+
+      useEffect(() => {
+        const t = setInterval(() => {
+          setClock(new Date().toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' }));
+        }, 15000);
+        return () => clearInterval(t);
+      }, []);
+
+      useEffect(() => {
+        const canvas = waveCanvasRef.current;
+        if (!canvas) return;
+        const ctx = canvas.getContext('2d');
+        let phase = 0, raf;
+        const resize = () => {
+          canvas.width = canvas.offsetWidth * (window.devicePixelRatio || 1);
+          canvas.height = canvas.offsetHeight * (window.devicePixelRatio || 1);
+        };
+        resize();
+        window.addEventListener('resize', resize);
+
+        const draw = () => {
+          const w = canvas.width, h = canvas.height;
+          ctx.clearRect(0, 0, w, h);
+          const color = getComputedStyle(document.documentElement).getPropertyValue('--on-tertiary-container') || '#fff';
+          const playing = audioRef.current.playing;
+          const ampScale = playing ? 1 : 0.28;
+          phase += playing ? 0.08 : 0.025;
+
+          [
+            { freq: 0.022, amp: 12 * ampScale, alpha: 0.9, speed: 1 },
+            { freq: 0.035, amp: 8 * ampScale, alpha: 0.45, speed: 1.5 },
+            { freq: 0.015, amp: 6 * ampScale, alpha: 0.25, speed: 0.7 }
+          ].forEach(layer => {
+            ctx.beginPath();
+            ctx.strokeStyle = color;
+            ctx.globalAlpha = layer.alpha;
+            ctx.lineWidth = 2.5 * (window.devicePixelRatio || 1);
+            for (let x = 0; x <= w; x += 4) {
+              const env = Math.sin((x / w) * Math.PI);
+              const y = h / 2 + Math.sin(x * layer.freq + phase * layer.speed) * layer.amp * env;
+              x === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
+            }
+            ctx.stroke();
+          });
+          raf = requestAnimationFrame(draw);
+        };
+        raf = requestAnimationFrame(draw);
+        return () => { cancelAnimationFrame(raf); window.removeEventListener('resize', resize); };
+      }, [filter]);
+
+      const saveCookieConsent = (mode, e) => {
+        if (e) window.triggerRipple(e);
+        const payload = mode === 'all'
+          ? { essential: true, themePref: true, analytics: true }
+          : mode === 'essential'
+            ? { essential: true, themePref: false, analytics: false }
+            : { essential: true, themePref: cookieThemePref, analytics: cookieAnalyticsPref };
+
+        localStorage.setItem('m3_cookie_consent', JSON.stringify(payload));
+        setShowCookie(false);
+        setExpandCookiePrefs(false);
+
+        if (e) {
+          const r = e.currentTarget.getBoundingClientRect();
+          window.burstConfetti(r.left + r.width / 2, r.top);
+        }
+        window.showToast(mode === 'essential' ? 'Đã chỉ lưu Cookie thiết yếu 🍪' : 'Đã chấp nhận Cookie Material Design 3 🍪');
+      };
+
+      const toggleAudio = () => {
+        const next = !audioPlaying;
+        setAudioPlaying(next);
+        audioRef.current.playing = next;
+        const st = audioRef.current;
+
+        const playChord = freqs => {
+          if (!st.ctx) return;
+          const now = st.ctx.currentTime;
+          freqs.forEach(f => {
+            const osc = st.ctx.createOscillator();
+            const g = st.ctx.createGain();
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(f, now);
+            g.gain.setValueAtTime(0.0001, now);
+            g.gain.exponentialRampToValueAtTime(0.035, now + 0.8);
+            g.gain.exponentialRampToValueAtTime(0.0001, now + 3.4);
+            osc.connect(g);
+            g.connect(st.gain);
+            osc.start(now);
+            osc.stop(now + 3.5);
+          });
+        };
+
+        if (next) {
+          if (!st.ctx) {
+            st.ctx = new (window.AudioContext || window.webkitAudioContext)();
+            st.gain = st.ctx.createGain();
+            st.gain.connect(st.ctx.destination);
+          }
+          if (st.ctx.state === 'suspended') st.ctx.resume();
+          const chords = [
+            [261.63, 329.63, 392.00, 493.88],
+            [220.00, 261.63, 329.63, 392.00],
+            [174.61, 220.00, 261.63, 329.63],
+            [196.00, 246.94, 293.66, 349.23]
+          ];
+          let step = 0;
+          playChord(chords[step]);
+          st.timer = setInterval(() => { step = (step + 1) % chords.length; playChord(chords[step]); }, 3200);
+        } else {
+          clearInterval(st.timer);
+        }
+      };
+
+      const handleWave = e => {
+        window.triggerRipple(e);
+        const next = waves + 1;
+        setWaves(next);
+        localStorage.setItem('m3_slg_waves', String(next));
+        const r = e.currentTarget.getBoundingClientRect();
+        window.burstConfetti(r.left + r.width / 2, r.top + r.height / 2);
+        window.showToast('Xin chào! Rất vui được kết nối 👋');
+      };
+
+      const handleCopyEmail = e => {
+        window.triggerRipple(e);
+        navigator.clipboard.writeText('hello@minhanh.dev').catch(() => {});
+        const r = e.currentTarget.getBoundingClientRect();
+        window.burstConfetti(r.left + r.width / 2, r.top);
+        window.showToast('Đã sao chép: hello@minhanh.dev');
+      };
+
+      const handleShare = async e => {
+        window.triggerRipple(e);
+        if (navigator.share) {
+          try { await navigator.share({ title: document.title, url: location.href }); } catch {}
+        } else {
+          await navigator.clipboard.writeText(location.href).catch(() => {});
+          window.showToast('Đã sao chép liên kết Bio!');
+        }
+      };
+
+      const onOrbDown = e => {
+        e.currentTarget.setPointerCapture(e.pointerId);
+        const r = e.currentTarget.getBoundingClientRect();
+        dragRef.current = { active: true, sx: e.clientX - r.left, sy: e.clientY - r.top };
+      };
+      const onOrbMove = e => {
+        if (!dragRef.current.active) return;
+        const x = Math.max(8, Math.min(window.innerWidth - 92, e.clientX - dragRef.current.sx));
+        const y = Math.max(8, Math.min(window.innerHeight - 92, e.clientY - dragRef.current.sy));
+        setOrbPos({ left: x, top: y });
+      };
+      const onOrbUp = () => { dragRef.current.active = false; };
+
+      const glassTint = theme === 'dark' ? 'rgba(28, 24, 42, 0.36)' : 'rgba(255, 255, 255, 0.44)';
+      const lensTint = theme === 'dark' ? 'rgba(255, 255, 255, 0.06)' : 'rgba(255, 255, 255, 0.22)';
+      const swatches = ['#6750A4', '#0B57D0', '#146C2E', '#B5411D'];
+      const refractArtwork = html`<div className="refract-wallpaper-bg"></div>`;
+
+      return html`
+        <!-- COOKIE CONSENT BANNER M3 EXPRESSIVE (DÙNG ĐÚNG COOKIE 9 CÁNH M3) -->
+        <aside className=${'cookie-overlay ' + (showCookie ? 'visible' : '')} role="dialog" aria-label="Tùy chọn Cookie">
+          <div className="cookie-m3-card">
+            <div className="cookie-head">
+              <div className="m3-cookie-emblem" aria-hidden="true">
+                <svg viewBox="0 0 100 100" fill="currentColor">
+                  <path d=${window.M3_COOKIE9_PATH} />
+                  <circle cx="40" cy="40" r="4.5" fill="var(--tertiary-container)" />
+                  <circle cx="62" cy="44" r="3.5" fill="var(--tertiary-container)" />
+                  <circle cx="48" cy="62" r="4" fill="var(--tertiary-container)" />
+                </svg>
+              </div>
+
+              <div style=${{ flex: 1 }}>
+                <div style=${{ fontFamily: 'var(--font-display)', fontSize: '1.08rem', fontWeight: 800 }}>
+                  Cookie & Trải nghiệm Material You
+                </div>
+                <p style=${{ fontSize: '0.8rem', color: 'var(--on-surface-variant)', marginTop: 2 }}>
+                  Trang dùng Cookie để lưu bảng màu bạn chọn và bảo mật reCAPTCHA.
+                </p>
+              </div>
+            </div>
+
+            ${expandCookiePrefs && html`
+              <div className="cookie-prefs-panel">
+                <div className="cookie-pref-row">
+                  <div>
+                    <div style=${{ fontSize: '0.84rem', fontWeight: 700 }}>Thiết yếu & Bảo mật</div>
+                    <div style=${{ fontSize: '0.74rem', color: 'var(--on-surface-variant)' }}>Google reCAPTCHA chống spam</div>
+                  </div>
+                  <${M3Switch} checked=${true} locked=${true} label="Cookie thiết yếu" />
+                </div>
+
+                <div className="cookie-pref-row">
+                  <div>
+                    <div style=${{ fontSize: '0.84rem', fontWeight: 700 }}>Giao diện Material You</div>
+                    <div style=${{ fontSize: '0.74rem', color: 'var(--on-surface-variant)' }}>Nhớ màu sắc & chế độ Sáng/Tối</div>
+                  </div>
+                  <${M3Switch} checked=${cookieThemePref} onToggle=${() => setCookieThemePref(v => !v)} label="Lưu màu Material You" />
+                </div>
+
+                <div className="cookie-pref-row">
+                  <div>
+                    <div style=${{ fontSize: '0.84rem', fontWeight: 700 }}>Hiệu ứng & Tương tác</div>
+                    <div style=${{ fontSize: '0.74rem', color: 'var(--on-surface-variant)' }}>Lưu bộ đếm lượt Say Hi 👋</div>
+                  </div>
+                  <${M3Switch} checked=${cookieAnalyticsPref} onToggle=${() => setCookieAnalyticsPref(v => !v)} label="Lưu bộ đếm" />
+                </div>
+              </div>
+            `}
+
+            <div className="cookie-actions">
+              <button className="btn-m3 btn-primary m3-tap" style=${{ flex: 1, height: 42, padding: '0 16px', fontSize: '0.84rem' }} onClick=${e => saveCookieConsent(expandCookiePrefs ? 'custom' : 'all', e)}>
+                <span className="material-symbols-rounded" style=${{ fontSize: 17 }}>done_all</span>
+                ${expandCookiePrefs ? 'Lưu tùy chọn' : 'Chấp nhận tất cả'}
+              </button>
+              <button className="btn-m3 btn-tonal m3-tap" style=${{ height: 42, padding: '0 14px', fontSize: '0.82rem' }} onClick=${e => saveCookieConsent('essential', e)}>
+                Chỉ cần thiết
+              </button>
+              <button className="btn-m3 btn-outline m3-tap" style=${{ height: 42, padding: '0 14px', fontSize: '0.82rem' }} onClick=${e => { window.triggerRipple(e); setExpandCookiePrefs(v => !v); }}>
+                ${expandCookiePrefs ? 'Thu gọn' : 'Tùy chỉnh'}
+              </button>
+            </div>
+          </div>
+        </aside>
+
+        <!-- VIÊN KÍNH LỎNG KÉO THẢ -->
+        <div
+          className="orb-wrap"
+          style=${orbPos ? { left: orbPos.left + 'px', top: orbPos.top + 'px', right: 'auto', bottom: 'auto' } : {}}
+          onPointerDown=${onOrbDown}
+          onPointerMove=${onOrbMove}
+          onPointerUp=${onOrbUp}
+          onPointerCancel=${onOrbUp}
+        >
+          <${Glass}
+            style=${{ width: '100%', height: '100%', borderRadius: 9999, background: lensTint }}
+            optics=${{ frost: 0, strength: 0.65, depth: 0.42, curvature: 0.88, dispersion: 0.9, bend: 0.72, sheen: 0.95 }}
+          >
+            <div className="orb-label">Kéo<br/>Glass</div>
+          <//>
+        </div>
+
+        <!-- BOTTOM FLOATING DOCK -->
+        <nav className="dock-wrap" aria-label="Điều hướng nhanh">
+          <${Glass}
+            style=${{ borderRadius: 9999, background: glassTint }}
+            optics=${{ frost: 3, strength: 0.32, depth: 0.24, curvature: 0.5, dispersion: 0.7, bend: 0.48, sheen: 0.75 }}
+          >
+            <div className="dock-inner">
+              <button className=${'dock-btn m3-tap ' + (filter === 'all' ? 'active' : '')} onClick=${e => { window.triggerRipple(e); setFilter('all'); }}>
+                <span className="material-symbols-rounded" style=${{ fontSize: 19 }}>grid_view</span>
+                <span className="dock-txt">Tất cả</span>
+              </button>
+              <button className=${'dock-btn m3-tap ' + (filter === 'links' ? 'active' : '')} onClick=${e => { window.triggerRipple(e); setFilter('links'); }}>
+                <span className="material-symbols-rounded" style=${{ fontSize: 19 }}>hub</span>
+                <span className="dock-txt">Kết nối</span>
+              </button>
+              <button className=${'dock-btn m3-tap ' + (filter === 'projects' ? 'active' : '')} onClick=${e => { window.triggerRipple(e); setFilter('projects'); }}>
+                <span className="material-symbols-rounded" style=${{ fontSize: 19 }}>deployed_code</span>
+                <span className="dock-txt">Dự án</span>
+              </button>
+              <button className="dock-fab m3-tap" onClick=${e => { window.triggerRipple(e); window.openModal('contactModal'); }}>
+                <span className="material-symbols-rounded" style=${{ fontSize: 19 }}>send</span>
+                <span>Liên hệ</span>
+              </button>
+            </div>
+          <//>
+        </nav>
+
+        <main className="shell">
+          <!-- TOP BAR -->
+          <header className="top-bar-wrap">
+            <${Glass}
+              style=${{ borderRadius: 9999, background: glassTint }}
+              optics=${{ frost: 3, strength: 0.28, depth: 0.22, curvature: 0.45, dispersion: 0.6, bend: 0.42, sheen: 0.7 }}
+            >
+              <div className="top-bar-inner">
+                <div className="brand-status">
+                  <span className="live-dot"></span>
+                  <span>@minhanh.dev</span>
+                </div>
+
+                <div className="top-controls">
+                  <div className="palette-bar" role="group" aria-label="Bảng màu Material You">
+                    ${swatches.map((c, idx) => html`
+                      <button
+                        key=${c}
+                        className=${'swatch ' + (idx === 3 ? 'hide-sm ' : '') + (hex.toLowerCase() === c.toLowerCase() ? 'active' : '')}
+                        style=${{ background: c }}
+                        onClick=${() => setHex(c)}
+                      />
+                    `)}
+                    <label className="custom-color-label" title="Tự chọn màu">
+                      <input type="color" className="custom-color-input" value=${hex} onInput=${e => setHex(e.target.value)} />
+                    </label>
+                  </div>
+
+                  <button className="wave-chip m3-tap" onClick=${handleWave}>
+                    <span>👋</span>
+                    <span className="wave-label">Hi</span>
+                    <span>${waves}</span>
+                  </button>
+
+                  <button className="icon-circle m3-tap" onClick=${e => { window.triggerRipple(e); setTheme(t => t === 'dark' ? 'light' : 'dark'); }} aria-label="Đổi Sáng/Tối">
+                    <span className="material-symbols-rounded">${theme === 'dark' ? 'light_mode' : 'dark_mode'}</span>
+                  </button>
+
+                  <button className="icon-circle m3-tap" onClick=${e => { window.triggerRipple(e); window.openModal('qrModal'); }} aria-label="Mã QR">
+                    <span className="material-symbols-rounded">qr_code_2</span>
+                  </button>
+                </div>
+              </div>
+            <//>
+          </header>
+
+          <!-- BENTO GRID -->
+          <div className="bento">
+            <div className="col-12">
+              <${Glass}
+                style=${{ borderRadius: 34, background: glassTint }}
+                optics=${{ frost: 4, strength: 0.2, depth: 0.2, curvature: 0.35, dispersion: 0.45, bend: 0.35, sheen: 0.6 }}
+              >
+                <section className="hero-poster">
+                  <div className="hero-main-row">
+                    <div className="hero-identity">
+                      <div className="avatar-rig">
+                        <div className="avatar-frame"></div>
+                        <img
+                          className="avatar-photo"
+                          src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=420&q=85"
+                          alt="Nguyễn Minh Anh"
+                        />
+                        <div className="verified-dot">
+                          <span className="material-symbols-rounded filled" style=${{ fontSize: 16 }}>verified</span>
+                        </div>
+                      </div>
+
+                      <div>
+                        <div className="eyebrow-badge">
+                          <span className="material-symbols-rounded" style=${{ fontSize: 14 }}>auto_awesome</span>
+                          Material 3 Expressive × Liquid Glass
+                        </div>
+                        <h1 className="hero-title">Nguyễn <span className="accent">Minh Anh</span></h1>
+                        <p className="hero-desc">
+                          Product Designer & Creative Developer. Tạo trải nghiệm web sống động với Material Design 3 Expressive và thấu kính khúc xạ.
+                        </p>
+                        <div className="hero-meta-row">
+                          <span className="meta-tag"><span className="material-symbols-rounded">location_on</span>TP. Hồ Chí Minh</span>
+                          <span className="meta-tag"><span className="material-symbols-rounded">schedule</span><span>${clock}</span></span>
+                          <span className="meta-tag"><span className="material-symbols-rounded">verified_user</span>reCAPTCHA</span>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div className="stats-cluster">
+                      <div className="stat-shape-card shape-pill-card">
+                        <span className="stat-val">5+</span>
+                        <span className="stat-lbl">Năm KN</span>
+                      </div>
+                      <div className="stat-shape-card shape-asymmetric-card">
+                        <span className="stat-val">42</span>
+                        <span className="stat-lbl">Dự án</span>
+                      </div>
+                      <div className="stat-shape-card shape-squircle-card">
+                        <span className="stat-val">18k</span>
+                        <span className="stat-lbl">Users</span>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="hero-cta-row">
+                    <button className="btn-m3 btn-primary m3-tap" onClick=${e => { window.triggerRipple(e); window.openModal('contactModal'); }}>
+                      <span className="material-symbols-rounded">send</span>
+                      Liên hệ hợp tác
+                    </button>
+                    <button className="btn-m3 btn-tonal m3-tap" onClick=${handleCopyEmail}>
+                      <span className="material-symbols-rounded">content_copy</span>
+                      hello@minhanh.dev
+                    </button>
+                    <button className="btn-m3 btn-outline m3-tap" onClick=${handleShare}>
+                      <span className="material-symbols-rounded">share</span>
+                      Chia sẻ
+                    </button>
+                  </div>
+                </section>
+              <//>
+            </div>
+
+            ${(filter === 'all' || filter === 'links') && html`
+              <div className="col-12 refract-showcase">
+                <${Glass}
+                  refract=${refractArtwork}
+                  behind="transparent"
+                  style=${{ borderRadius: 24, background: 'rgba(20, 16, 36, 0.26)' }}
+                  optics=${{ frost: 1.5, strength: 0.55, depth: 0.35, curvature: 0.72, dispersion: 0.85, bend: 0.65, sheen: 0.88 }}
+                >
+                  <a href="#" className="featured-inner m3-tap" onClick=${e => { e.preventDefault(); window.triggerRipple(e); window.openProject('portfolio'); }}>
+                    <div style=${{ display: 'flex', alignItems: 'center', gap: 14 }}>
+                      <div className="featured-badge-icon">
+                        <span className="material-symbols-rounded filled" style=${{ fontSize: 24 }}>rocket_launch</span>
+                      </div>
+                      <div>
+                        <div style=${{ fontFamily: 'var(--font-display)', fontSize: '1.12rem', fontWeight: 800 }}>Portfolio & Design System 2026</div>
+                        <div style=${{ fontSize: '0.84rem', opacity: 0.9 }}>Thẻ kính lỏng khúc xạ đa trình duyệt (iOS Safari + Android Chrome)</div>
+                      </div>
+                    </div>
+                    <span className="material-symbols-rounded">arrow_forward</span>
+                  </a>
+                <//>
+              </div>
+
+              <section className="surface-card section-card col-7">
+                <div className="label-cap">
+                  <span className="material-symbols-rounded" style=${{ fontSize: 16 }}>hub</span>
+                  Kênh kết nối
+                </div>
+                <div className="social-grid">
+                  <a href="https://github.com" target="_blank" rel="noopener" className="social-tile m3-tap" onClick=${window.triggerRipple}>
+                    <div className="tile-top">
+                      <div className="tile-icon"><span className="material-symbols-rounded">code</span></div>
+                      <span className="material-symbols-rounded" style=${{ fontSize: 18, opacity: 0.6 }}>north_east</span>
+                    </div>
+                    <div>
+                      <div style=${{ fontWeight: 700, fontSize: '0.95rem' }}>GitHub</div>
+                      <div style=${{ fontSize: '0.78rem', color: 'var(--on-surface-variant)' }}>@minhanh-dev</div>
+                    </div>
+                  </a>
+
+                  <a href="https://linkedin.com" target="_blank" rel="noopener" className="social-tile m3-tap" onClick=${window.triggerRipple}>
+                    <div className="tile-top">
+                      <div className="tile-icon"><span className="material-symbols-rounded">work</span></div>
+                      <span className="material-symbols-rounded" style=${{ fontSize: 18, opacity: 0.6 }}>north_east</span>
+                    </div>
+                    <div>
+                      <div style=${{ fontWeight: 700, fontSize: '0.95rem' }}>LinkedIn</div>
+                      <div style=${{ fontSize: '0.78rem', color: 'var(--on-surface-variant)' }}>Hồ sơ & CV</div>
+                    </div>
+                  </a>
+
+                  <a href="https://instagram.com" target="_blank" rel="noopener" className="social-tile m3-tap" onClick=${window.triggerRipple}>
+                    <div className="tile-top">
+                      <div className="tile-icon"><span className="material-symbols-rounded">photo_camera</span></div>
+                      <span className="material-symbols-rounded" style=${{ fontSize: 18, opacity: 0.6 }}>north_east</span>
+                    </div>
+                    <div>
+                      <div style=${{ fontWeight: 700, fontSize: '0.95rem' }}>Instagram</div>
+                      <div style=${{ fontSize: '0.78rem', color: 'var(--on-surface-variant)' }}>Desk & UI Shots</div>
+                    </div>
+                  </a>
+
+                  <a href="https://youtube.com" target="_blank" rel="noopener" className="social-tile m3-tap" onClick=${window.triggerRipple}>
+                    <div className="tile-top">
+                      <div className="tile-icon"><span className="material-symbols-rounded">play_circle</span></div>
+                      <span className="material-symbols-rounded" style=${{ fontSize: 18, opacity: 0.6 }}>north_east</span>
+                    </div>
+                    <div>
+                      <div style=${{ fontWeight: 700, fontSize: '0.95rem' }}>YouTube</div>
+                      <div style=${{ fontSize: '0.78rem', color: 'var(--on-surface-variant)' }}>Figma & Motion</div>
+                    </div>
+                  </a>
+                </div>
+              </section>
+
+              <section className="surface-card audio-card col-5">
+                <div>
+                  <div className="label-cap">
+                    <span className="material-symbols-rounded" style=${{ fontSize: 16 }}>format_quote</span>
+                    Triết lý thiết kế
+                  </div>
+                  <div className="quote-box">
+                    “Một giao diện xuất sắc phải mang lại cảm giác sống động và tự nhiên trong từng cú chạm.”
+                  </div>
+                </div>
+
+                <div className="wave-player">
+                  <div className="wave-header">
+                    <div>
+                      <div style=${{ fontWeight: 800, fontSize: '0.9rem' }}>Ambient Coding Synth</div>
+                      <div style=${{ fontSize: '0.75rem', opacity: 0.86 }}>${audioPlaying ? 'Đang phát hợp âm thư giãn...' : 'Nhấn Play để nghe nhạc nền'}</div>
+                    </div>
+                    <button className="play-fab m3-tap" onClick=${e => { window.triggerRipple(e); toggleAudio(); }} aria-label="Phát / Dừng">
+                      <span className="material-symbols-rounded filled">${audioPlaying ? 'pause' : 'play_arrow'}</span>
+                    </button>
+                  </div>
+                  <canvas id="waveCanvas" ref=${waveCanvasRef}></canvas>
+                </div>
+              </section>
+
+              <section className="surface-card marquee-card col-12">
+                <div className="label-cap" style=${{ padding: '0 22px' }}>
+                  <span className="material-symbols-rounded" style=${{ fontSize: 16 }}>deployed_code</span>
+                  Công nghệ & Công cụ
+                </div>
+                <div className="marquee-track-wrap">
+                  <div className="marquee-track">
+                    ${[1, 2].map(() => html`
+                      <span className="tech-pill"><span className="material-symbols-rounded">design_services</span>Figma</span>
+                      <span className="tech-pill"><span className="material-symbols-rounded">layers</span>Material 3 Expressive</span>
+                      <span className="tech-pill"><span className="material-symbols-rounded">blur_on</span>@samasante/liquid-glass</span>
+                      <span className="tech-pill"><span className="material-symbols-rounded">code_blocks</span>React 18</span>
+                      <span className="tech-pill"><span className="material-symbols-rounded">bolt</span>TypeScript</span>
+                      <span className="tech-pill"><span className="material-symbols-rounded">smartphone</span>Flutter</span>
+                      <span className="tech-pill"><span className="material-symbols-rounded">animation</span>Motion UI</span>
+                    `)}
+                  </div>
+                </div>
+              </section>
+            `}
+
+            ${(filter === 'all' || filter === 'projects') && html`
+              <article className="surface-card project-tile col-6 m3-tap" onClick=${e => { window.triggerRipple(e); window.openProject('weather'); }}>
+                <div className="project-visual vis-weather">
+                  <svg className="vis-svg" viewBox="0 0 400 200" preserveAspectRatio="xMidYMid slice">
+                    <circle cx="315" cy="56" r="46" fill="var(--primary)" opacity="0.35"/>
+                    <path d="M125 162 Q140 112 185 118 Q215 84 255 106 Q292 108 296 162 Z" fill="#fff" opacity="0.5"/>
+                    <rect x="26" y="24" width="124" height="78" rx="20" fill="var(--surface-low)" opacity="0.9"/>
+                    <circle cx="52" cy="50" r="10" fill="var(--primary)"/>
+                    <rect x="70" y="44" width="58" height="7" rx="3.5" fill="var(--on-surface)" opacity="0.6"/>
+                  </svg>
+                  <span className="glass-tag">UI Kit • Open Source</span>
+                  <span className="glass-tag">Chi tiết ↗</span>
+                </div>
+                <div>
+                  <h3 style=${{ fontFamily: 'var(--font-display)', fontSize: '1.1rem', fontWeight: 800 }}>Material Weather App</h3>
+                  <p style=${{ fontSize: '0.86rem', color: 'var(--on-surface-variant)', marginTop: 3 }}>
+                    Ứng dụng thời tiết với bảng màu biến thiên theo nhiệt độ thực tế.
+                  </p>
+                </div>
+              </article>
+
+              <article className="surface-card project-tile col-6 m3-tap" onClick=${e => { window.triggerRipple(e); window.openProject('focus'); }}>
+                <div className="project-visual vis-focus">
+                  <svg className="vis-svg" viewBox="0 0 400 200" preserveAspectRatio="xMidYMid slice">
+                    <circle cx="295" cy="96" r="64" fill="none" stroke="var(--primary)" strokeWidth="11" opacity="0.22"/>
+                    <circle cx="295" cy="96" r="64" fill="none" stroke="var(--primary)" strokeWidth="11" strokeDasharray="260 420" strokeLinecap="round" opacity="0.88"/>
+                    <text x="295" y="104" textAnchor="middle" fontFamily="JetBrains Mono, monospace" fontWeight="700" fontSize="22" fill="var(--on-surface)">25:00</text>
+                    <rect x="28" y="36" width="136" height="22" rx="11" fill="var(--surface-low)" opacity="0.88"/>
+                    <rect x="28" y="68" width="102" height="22" rx="11" fill="var(--primary)" opacity="0.38"/>
+                  </svg>
+                  <span className="glass-tag">Web App • 15k+ Users</span>
+                  <span className="glass-tag">Chi tiết ↗</span>
+                </div>
+                <div>
+                  <h3 style=${{ fontFamily: 'var(--font-display)', fontSize: '1.1rem', fontWeight: 800 }}>FocusFlow Pomodoro</h3>
+                  <p style=${{ fontSize: '0.86rem', color: 'var(--on-surface-variant)', marginTop: 3 }}>
+                    Không gian làm việc tập trung tối giản tích hợp âm thanh tự nhiên.
+                  </p>
+                </div>
+              </article>
+            `}
+          </div>
+
+          <footer className="footer">
+            <div>Material Design 3 Expressive × <strong>@samasante/liquid-glass</strong></div>
+            <div className="footer-pills">
+              <span className="engine-pill">${glassEngineLabel}</span>
+              <button className="engine-pill m3-tap" onClick=${e => { window.triggerRipple(e); setShowCookie(true); }}>
+                <span className="material-symbols-rounded filled" style=${{ fontSize: 14, color: 'var(--primary)' }}>cookie</span>
+                Cài đặt Cookie
+              </button>
+              <button className="engine-pill m3-tap" onClick=${e => { window.triggerRipple(e); window.startCookieSplash(); }}>
+                <span className="material-symbols-rounded" style=${{ fontSize: 14, color: 'var(--primary)' }}>replay</span>
+                Chạy lại 8s Cookie
+              </button>
+            </div>
+          </footer>
+        </main>
+      `;
+    }
+
+    createRoot(document.getElementById('app')).render(html`<${App} />`);
   </script>
 </body>
 </html>
