@@ -1,2503 +1,2319 @@
- <!DOCTYPE html>
-<html lang="vi" data-theme="dark">
+<!DOCTYPE html>
+<html lang="vi" data-theme="violet" data-mode="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Nguyễn Minh Anh — Material Design 3 Expressive</title>
-
-  <!-- Google Fonts -->
+  <title>SomethingOS — Material 3 Expressive</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,500,0..1,0" rel="stylesheet" />
-
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet" />
   <style>
-    /* ==========================================================================
-       1. MATERIAL DESIGN 3 EXPRESSIVE TOKENS
-       ========================================================================== */
+    /* =========================================================
+       MATERIAL 3 EXPRESSIVE DESIGN TOKENS
+    ========================================================= */
     :root {
-      --font-display: 'Bricolage Grotesque', 'Plus Jakarta Sans', 'Hiragino Sans', 'Apple SD Gothic Neo', sans-serif;
-      --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Hiragino Sans', 'Apple SD Gothic Neo', sans-serif;
-      --font-mono: 'JetBrains Mono', monospace;
-
-      --r-xs: 8px;
-      --r-sm: 12px;
-      --r-md: 16px;
-      --r-lg: 24px;
-      --r-xl: 32px;
-      --r-full: 9999px;
-
-      --spring: cubic-bezier(0.34, 1.56, 0.64, 1);
-      --spring-soft: cubic-bezier(0.22, 1, 0.36, 1);
-      --ease-m3: cubic-bezier(0.2, 0, 0, 1);
-
-      --elev-1: 0 1px 3px 1px rgba(0, 0, 0, 0.12), 0 1px 2px 0 rgba(0, 0, 0, 0.18);
-      --elev-2: 0 4px 12px 2px rgba(0, 0, 0, 0.14), 0 1px 3px 0 rgba(0, 0, 0, 0.18);
-      --elev-3: 0 12px 32px 4px rgba(0, 0, 0, 0.24), 0 4px 8px 0 rgba(0, 0, 0, 0.18);
-
-      --primary: #D0BCFF;
-      --on-primary: #381E72;
-      --primary-container: #4F378B;
-      --on-primary-container: #EADDFF;
-      --secondary-container: #4A4458;
-      --on-secondary-container: #E8DEF8;
-      --tertiary: #EFB8C8;
-      --tertiary-container: #633B48;
-      --on-tertiary-container: #FFD8E4;
-      --surface: #141218;
-      --surface-lowest: #0F0D13;
-      --surface-low: #1D1B20;
-      --surface-card: #211F26;
-      --surface-high: #2B2930;
-      --surface-highest: #36343B;
-      --on-surface: #E6E0E9;
-      --on-surface-variant: #CAC4D0;
-      --outline: #938F99;
-      --outline-variant: #49454F;
-      --inverse-surface: #E6E0E9;
-      --inverse-on-surface: #322F35;
-      --error: #F2B8B5;
+      --spring-spatial: cubic-bezier(0.34, 1.48, 0.56, 1);
+      --spring-snappy: cubic-bezier(0.22, 1.28, 0.36, 1);
+      --spring-effects: cubic-bezier(0.2, 0.8, 0.2, 1);
+      --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-display: 'Space Grotesk', 'Plus Jakarta Sans', sans-serif;
     }
 
-    *, *::before, *::after {
+    /* --- THEME 1: ELECTRIC VIOLET (Default) --- */
+    [data-theme="violet"][data-mode="dark"] {
+      --md-primary: #D0BCFF;
+      --md-on-primary: #381E72;
+      --md-primary-container: #4F378B;
+      --md-on-primary-container: #EADDFF;
+      --md-secondary: #CCC2DC;
+      --md-secondary-container: #4A4458;
+      --md-on-secondary-container: #E8DEF8;
+      --md-tertiary: #EFB8C8;
+      --md-tertiary-container: #633B48;
+      --md-on-tertiary-container: #FFD8E4;
+      --md-surface: #141218;
+      --md-surface-dim: #0E0C12;
+      --md-surface-container-low: #1D1B20;
+      --md-surface-container: #211F26;
+      --md-surface-container-high: #2B2930;
+      --md-surface-container-highest: #36343B;
+      --md-on-surface: #E6E0E9;
+      --md-on-surface-variant: #CAC4D0;
+      --md-outline-variant: #49454F;
+      --wall-1: #3b1c7a;
+      --wall-2: #6d28d9;
+      --wall-3: #be185d;
+    }
+    [data-theme="violet"][data-mode="light"] {
+      --md-primary: #6750A4;
+      --md-on-primary: #FFFFFF;
+      --md-primary-container: #EADDFF;
+      --md-on-primary-container: #21005D;
+      --md-secondary: #625B71;
+      --md-secondary-container: #E8DEF8;
+      --md-on-secondary-container: #1D192B;
+      --md-tertiary: #7D5260;
+      --md-tertiary-container: #FFD8E4;
+      --md-on-tertiary-container: #31111D;
+      --md-surface: #FEF7FF;
+      --md-surface-dim: #DED8E1;
+      --md-surface-container-low: #F7F2FA;
+      --md-surface-container: #F3EDF7;
+      --md-surface-container-high: #ECE6F0;
+      --md-surface-container-highest: #E6E0E9;
+      --md-on-surface: #1D1B20;
+      --md-on-surface-variant: #49454F;
+      --md-outline-variant: #CAC4D0;
+      --wall-1: #d8b4fe;
+      --wall-2: #a78bfa;
+      --wall-3: #fbcfe8;
+    }
+
+    /* --- THEME 2: CORAL SUNSET --- */
+    [data-theme="coral"][data-mode="dark"] {
+      --md-primary: #FFB4A8;
+      --md-on-primary: #5F140E;
+      --md-primary-container: #852218;
+      --md-on-primary-container: #FFDAD4;
+      --md-secondary: #E7BDB6;
+      --md-secondary-container: #5D3F3B;
+      --md-on-secondary-container: #FFDAD4;
+      --md-tertiary: #E0C38C;
+      --md-tertiary-container: #574419;
+      --md-on-tertiary-container: #FDE0A6;
+      --md-surface: #1A1110;
+      --md-surface-dim: #120B0A;
+      --md-surface-container-low: #231918;
+      --md-surface-container: #271D1C;
+      --md-surface-container-high: #322826;
+      --md-surface-container-highest: #3D3230;
+      --md-on-surface: #F1DFDC;
+      --md-on-surface-variant: #D8C2BE;
+      --md-outline-variant: #534341;
+      --wall-1: #7c2d12;
+      --wall-2: #e11d48;
+      --wall-3: #f59e0b;
+    }
+    [data-theme="coral"][data-mode="light"] {
+      --md-primary: #B3261E;
+      --md-on-primary: #FFFFFF;
+      --md-primary-container: #FFDAD4;
+      --md-on-primary-container: #410002;
+      --md-secondary: #775651;
+      --md-secondary-container: #FFDAD4;
+      --md-on-secondary-container: #2C1512;
+      --md-tertiary: #705C2E;
+      --md-tertiary-container: #FDE0A6;
+      --md-on-tertiary-container: #261A00;
+      --md-surface: #FFF8F7;
+      --md-surface-dim: #E7D6D3;
+      --md-surface-container-low: #FFF0EE;
+      --md-surface-container: #FCEAE7;
+      --md-surface-container-high: #F6E4E1;
+      --md-surface-container-highest: #F1DFDC;
+      --md-on-surface: #231918;
+      --md-on-surface-variant: #534341;
+      --md-outline-variant: #D8C2BE;
+      --wall-1: #fecdd3;
+      --wall-2: #fb7185;
+      --wall-3: #fde68a;
+    }
+
+    /* --- THEME 3: EMERALD MINT --- */
+    [data-theme="mint"][data-mode="dark"] {
+      --md-primary: #7BDCA6;
+      --md-on-primary: #003821;
+      --md-primary-container: #005232;
+      --md-on-primary-container: #97F9C1;
+      --md-secondary: #B4CCB9;
+      --md-secondary-container: #364B3D;
+      --md-on-secondary-container: #D0E8D5;
+      --md-tertiary: #A3CDDB;
+      --md-tertiary-container: #224C58;
+      --md-on-tertiary-container: #BFEAF8;
+      --md-surface: #0F1511;
+      --md-surface-dim: #0A0F0C;
+      --md-surface-container-low: #171D19;
+      --md-surface-container: #1B211D;
+      --md-surface-container-high: #262C27;
+      --md-surface-container-highest: #303732;
+      --md-on-surface: #DEE4DE;
+      --md-on-surface-variant: #C0C9C0;
+      --md-outline-variant: #404942;
+      --wall-1: #064e3b;
+      --wall-2: #10b981;
+      --wall-3: #0284c7;
+    }
+    [data-theme="mint"][data-mode="light"] {
+      --md-primary: #006D43;
+      --md-on-primary: #FFFFFF;
+      --md-primary-container: #97F9C1;
+      --md-on-primary-container: #002111;
+      --md-secondary: #4E6354;
+      --md-secondary-container: #D0E8D5;
+      --md-on-secondary-container: #0B1F14;
+      --md-tertiary: #3C6471;
+      --md-tertiary-container: #BFEAF8;
+      --md-on-tertiary-container: #001F27;
+      --md-surface: #F5FBF5;
+      --md-surface-dim: #D6DCD6;
+      --md-surface-container-low: #EFF5EF;
+      --md-surface-container: #E9EFEA;
+      --md-surface-container-high: #E4EAE4;
+      --md-surface-container-highest: #DEE4DE;
+      --md-on-surface: #171D19;
+      --md-on-surface-variant: #404942;
+      --md-outline-variant: #C0C9C0;
+      --wall-1: #a7f3d0;
+      --wall-2: #34d399;
+      --wall-3: #bae6fd;
+    }
+
+    /* --- THEME 4: CYAN PULSE --- */
+    [data-theme="cyan"][data-mode="dark"] {
+      --md-primary: #82D3FF;
+      --md-on-primary: #00344B;
+      --md-primary-container: #004C6C;
+      --md-on-primary-container: #C6E7FF;
+      --md-secondary: #B6C9D8;
+      --md-secondary-container: #374955;
+      --md-on-secondary-container: #D2E5F4;
+      --md-tertiary: #CBC1E9;
+      --md-tertiary-container: #494263;
+      --md-on-tertiary-container: #E7DEFF;
+      --md-surface: #0F1418;
+      --md-surface-dim: #0A0F12;
+      --md-surface-container-low: #171C20;
+      --md-surface-container: #1B2024;
+      --md-surface-container-high: #262B2F;
+      --md-surface-container-highest: #30353A;
+      --md-on-surface: #DFE3E7;
+      --md-on-surface-variant: #C1C7CE;
+      --md-outline-variant: #41484D;
+      --wall-1: #0c4a6e;
+      --wall-2: #06b6d4;
+      --wall-3: #6366f1;
+    }
+    [data-theme="cyan"][data-mode="light"] {
+      --md-primary: #00658E;
+      --md-on-primary: #FFFFFF;
+      --md-primary-container: #C6E7FF;
+      --md-on-primary-container: #001E2D;
+      --md-secondary: #4F616E;
+      --md-secondary-container: #D2E5F4;
+      --md-on-secondary-container: #0B1D29;
+      --md-tertiary: #61597C;
+      --md-tertiary-container: #E7DEFF;
+      --md-on-tertiary-container: #1D1735;
+      --md-surface: #F7F9FD;
+      --md-surface-dim: #D7DADF;
+      --md-surface-container-low: #F1F4F8;
+      --md-surface-container: #EBEEF2;
+      --md-surface-container-high: #E5E8EC;
+      --md-surface-container-highest: #DFE3E7;
+      --md-on-surface: #171C20;
+      --md-on-surface-variant: #41484D;
+      --md-outline-variant: #C1C7CE;
+      --wall-1: #bae6fd;
+      --wall-2: #38bdf8;
+      --wall-3: #c7d2fe;
+    }
+
+    /* --- THEME 5: SOMETHING MONOCHROME + RED ACCENT --- */
+    [data-theme="mono"][data-mode="dark"] {
+      --md-primary: #FFFFFF;
+      --md-on-primary: #111111;
+      --md-primary-container: #2E2E2E;
+      --md-on-primary-container: #F5F5F5;
+      --md-secondary: #C6C6C6;
+      --md-secondary-container: #383838;
+      --md-on-secondary-container: #E5E5E5;
+      --md-tertiary: #FF4D4D;
+      --md-tertiary-container: #69000A;
+      --md-on-tertiary-container: #FFDAD6;
+      --md-surface: #0D0D0D;
+      --md-surface-dim: #050505;
+      --md-surface-container-low: #171717;
+      --md-surface-container: #1E1E1E;
+      --md-surface-container-high: #282828;
+      --md-surface-container-highest: #333333;
+      --md-on-surface: #F0F0F0;
+      --md-on-surface-variant: #B5B5B5;
+      --md-outline-variant: #404040;
+      --wall-1: #18181b;
+      --wall-2: #27272a;
+      --wall-3: #991b1b;
+    }
+    [data-theme="mono"][data-mode="light"] {
+      --md-primary: #111111;
+      --md-on-primary: #FFFFFF;
+      --md-primary-container: #E2E2E2;
+      --md-on-primary-container: #111111;
+      --md-secondary: #5E5E5E;
+      --md-secondary-container: #EAEAEA;
+      --md-on-secondary-container: #1B1B1B;
+      --md-tertiary: #D71921;
+      --md-tertiary-container: #FFDAD6;
+      --md-on-tertiary-container: #410002;
+      --md-surface: #F9F9F9;
+      --md-surface-dim: #DCDCDC;
+      --md-surface-container-low: #F3F3F3;
+      --md-surface-container: #ECECEC;
+      --md-surface-container-high: #E5E5E5;
+      --md-surface-container-highest: #DDDDDD;
+      --md-on-surface: #111111;
+      --md-on-surface-variant: #525252;
+      --md-outline-variant: #C6C6C6;
+      --wall-1: #e4e4e7;
+      --wall-2: #d4d4d8;
+      --wall-3: #fecaca;
+    }
+
+    * {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
       -webkit-tap-highlight-color: transparent;
+      user-select: none;
     }
-
-    html { scroll-behavior: smooth; }
 
     body {
       font-family: var(--font-sans);
-      background-color: var(--surface);
-      color: var(--on-surface);
+      background: radial-gradient(circle at 20% 20%, #1c1b29 0%, #09090d 100%);
+      color: #fff;
       min-height: 100vh;
-      line-height: 1.55;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 32px;
+      padding: 20px;
       overflow-x: hidden;
-      transition: background-color 400ms var(--ease-m3), color 400ms var(--ease-m3);
     }
 
     .material-symbols-rounded {
-      font-variation-settings: 'FILL' 0, 'wght' 500, 'GRAD' 0, 'opsz' 24;
+      font-variation-settings: 'FILL' 1, 'wght' 500, 'GRAD' 0, 'opsz' 24;
+      line-height: 1;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      user-select: none;
     }
-    .filled { font-variation-settings: 'FILL' 1, 'wght' 500, 'GRAD' 0, 'opsz' 24; }
 
-    /* ==========================================================================
-       2. MÀN HÌNH LOAD 8 GIÂY M3 EXPRESSIVE (COOKIE MORPH + WAVY BAR 1-100%)
-       ========================================================================== */
-    .cookie-splash {
-      position: fixed;
-      inset: 0;
-      z-index: 300;
-      background-color: var(--surface);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 20px;
-      transition: opacity 480ms ease, transform 480ms var(--spring-soft), visibility 480ms;
-    }
-    .cookie-splash.done {
-      opacity: 0;
-      transform: scale(1.03);
-      visibility: hidden;
-      pointer-events: none;
-    }
-    .splash-card {
-      width: 100%;
-      max-width: 400px;
-      padding: 34px 26px 26px;
-      border-radius: var(--r-xl);
-      background-color: var(--surface-card);
-      border: 1px solid var(--outline-variant);
-      box-shadow: var(--elev-3);
+    /* =========================================================
+       DESKTOP SIDE GUIDE PANEL
+    ========================================================= */
+    .side-guide {
+      max-width: 320px;
       display: flex;
       flex-direction: column;
-      align-items: center;
-      text-align: center;
-      gap: 20px;
+      gap: 14px;
     }
-    .m3e-contained-loader {
-      width: 104px;
-      height: 104px;
-      border-radius: 50%;
-      background-color: var(--primary-container);
+    .brand-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.14);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      width: fit-content;
+    }
+    .brand-dot {
+      width: 8px; height: 8px; border-radius: 50%;
+      background: var(--md-primary);
+      box-shadow: 0 0 12px var(--md-primary);
+    }
+    .side-guide h1 {
+      font-family: var(--font-display);
+      font-size: 30px;
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+    }
+    .side-guide p {
+      font-size: 13.5px;
+      color: rgba(255,255,255,0.72);
+      line-height: 1.55;
+    }
+    .guide-tips {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 4px;
+    }
+    .tip-item {
       display: flex;
       align-items: center;
-      justify-content: center;
+      gap: 10px;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.08);
+      padding: 10px 12px;
+      border-radius: 16px;
+      font-size: 12.5px;
+      color: rgba(255,255,255,0.88);
     }
-    .m3e-morph-svg { width: 68px; height: 68px; color: var(--on-primary-container); overflow: visible; }
-    .splash-percent {
-      font-family: var(--font-mono);
-      font-size: 2.55rem;
-      font-weight: 700;
-      font-variant-numeric: tabular-nums;
-      letter-spacing: -0.04em;
-      line-height: 1;
-      color: var(--primary);
-    }
-    .splash-status { font-size: 0.86rem; color: var(--on-surface-variant); min-height: 22px; margin-top: 6px; }
-    .m3e-wavy-wrap { width: 100%; display: flex; flex-direction: column; gap: 8px; }
-    #wavyProgressCanvas { width: 100%; height: 28px; display: block; }
-    .m3-progress-meta {
-      display: flex;
-      justify-content: space-between;
-      font-family: var(--font-mono);
-      font-size: 0.74rem;
-      color: var(--on-surface-variant);
-      font-variant-numeric: tabular-nums;
-    }
-    .splash-skip-btn {
-      padding: 8px 20px;
-      border-radius: var(--r-full);
-      border: none;
-      background-color: var(--secondary-container);
-      color: var(--on-secondary-container);
-      font-family: var(--font-sans);
-      font-size: 0.82rem;
-      font-weight: 700;
-      cursor: pointer;
+    .tip-item .material-symbols-rounded {
+      color: var(--md-primary);
+      font-size: 20px;
     }
 
-    /* ==========================================================================
-       3. RIPPLE & REVEAL
-       ========================================================================== */
-    .m3-tap {
+    @media (max-width: 860px) {
+      .side-guide { display: none; }
+      body { padding: 8px; }
+    }
+
+    /* =========================================================
+       HARDWARE PHONE CHASSIS + SIDE BUTTONS
+    ========================================================= */
+    .phone-wrapper {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .hw-buttons {
+      position: absolute;
+      right: -8px;
+      top: 165px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      z-index: 5;
+    }
+    .hw-btn {
+      width: 6px;
+      border-radius: 0 6px 6px 0;
+      background: #3d3b46;
+      border: none;
+      cursor: pointer;
+      transition: transform 0.15s ease, background 0.15s ease;
+    }
+    .hw-btn:hover { background: #646172; }
+    .hw-btn:active { transform: translateX(-2px); }
+    .hw-vol-up, .hw-vol-down { height: 48px; }
+    .hw-power { height: 62px; margin-top: 14px; background: #5a5568; }
+
+    .phone-frame {
+      width: 392px;
+      height: 824px;
+      max-height: 94vh;
+      background: var(--md-surface);
+      color: var(--md-on-surface);
+      border-radius: 52px;
+      border: 9px solid #1f1e24;
+      box-shadow:
+        0 30px 90px rgba(0, 0, 0, 0.72),
+        0 0 0 1px rgba(255, 255, 255, 0.12),
+        inset 0 0 0 1px rgba(255, 255, 255, 0.08);
       position: relative;
       overflow: hidden;
-      cursor: pointer;
-      user-select: none;
-      transition: transform 220ms var(--spring),
-                  border-radius 220ms var(--spring),
-                  background-color 200ms var(--ease-m3),
-                  box-shadow 220ms var(--ease-m3);
+      display: flex;
+      flex-direction: column;
+      transition: background 0.4s ease, color 0.3s ease;
     }
-    .m3-tap::after {
+
+    /* Camera punch hole */
+    .punch-hole {
+      position: absolute;
+      top: 13px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: #08080a;
+      box-shadow: inset 0 0 4px rgba(255,255,255,0.2);
+      z-index: 90;
+      pointer-events: none;
+    }
+
+    /* =========================================================
+       DYNAMIC EXPRESSIVE WALLPAPER
+    ========================================================= */
+    .wallpaper {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(circle at 18% 22%, var(--wall-1) 0%, transparent 58%),
+        radial-gradient(circle at 88% 35%, var(--wall-2) 0%, transparent 56%),
+        radial-gradient(circle at 45% 88%, var(--wall-3) 0%, transparent 60%),
+        var(--md-surface-dim);
+      transition: all 0.6s ease;
+      z-index: 0;
+    }
+    .wallpaper::after {
       content: "";
       position: absolute;
       inset: 0;
-      background-color: currentColor;
-      opacity: 0;
+      background-image: radial-gradient(rgba(255,255,255,0.06) 1px, transparent 1px);
+      background-size: 18px 18px;
+      opacity: 0.45;
       pointer-events: none;
-      transition: opacity 150ms ease;
     }
-    .m3-tap:hover::after { opacity: 0.08; }
-    .m3-tap:active { transform: scale(0.968); }
 
-    .m3-ripple {
-      position: absolute;
-      border-radius: 50%;
-      background: currentColor;
-      opacity: 0.16;
-      transform: scale(0);
-      animation: ripple-out 520ms var(--ease-m3) forwards;
-      pointer-events: none;
-      z-index: 4;
-    }
-    @keyframes ripple-out { to { transform: scale(4); opacity: 0; } }
-
-    .reveal {
-      opacity: 0;
-      transform: translateY(18px) scale(0.98);
-      animation: m3-enter 600ms var(--spring) forwards;
-      animation-delay: calc(var(--d, 0) * 60ms);
-    }
-    @keyframes m3-enter { to { opacity: 1; transform: translateY(0) scale(1); } }
-
-    /* ==========================================================================
-       4. LAYOUT & M3 TOP APP BAR (CÓ NÚT NGÔN NGỮ)
-       ========================================================================== */
-    .shell { max-width: 880px; margin: 0 auto; padding: 14px 14px 116px; }
-
-    .top-app-bar {
-      position: sticky;
-      top: 10px;
-      z-index: 60;
+    /* =========================================================
+       STATUS BAR
+    ========================================================= */
+    .status-bar {
+      position: relative;
+      z-index: 70;
+      height: 44px;
+      padding: 0 22px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 8px;
-      padding: 7px 9px 7px 14px;
-      margin-bottom: 16px;
-      border-radius: var(--r-full);
-      background-color: var(--surface-high);
-      border: 1px solid var(--outline-variant);
-      box-shadow: var(--elev-2);
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
     }
-
-    .brand-status {
+    .status-left {
       display: flex;
       align-items: center;
-      gap: 7px;
-      font-family: var(--font-mono);
-      font-size: 0.8rem;
-      font-weight: 600;
-      min-width: 0;
+      gap: 8px;
     }
-    .live-dot {
-      width: 8px; height: 8px; flex-shrink: 0;
-      border-radius: 50%;
-      background: #22C55E;
-      box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.25);
+    .live-pill-mini {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: var(--md-primary);
+      color: var(--md-on-primary);
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 10.5px;
+      font-weight: 800;
+      transition: transform 0.3s var(--spring-spatial);
+    }
+    .status-right {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .status-right .material-symbols-rounded { font-size: 16px; }
+
+    /* =========================================================
+       LOCKSCREEN
+    ========================================================= */
+    .lockscreen {
+      position: absolute;
+      inset: 0;
+      z-index: 65;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 64px 24px 36px;
+      backdrop-filter: blur(18px);
+      background: linear-gradient(180deg, rgba(0,0,0,0.18) 0%, rgba(0,0,0,0.42) 100%);
+      transition: transform 0.55s var(--spring-spatial), opacity 0.4s ease;
+    }
+    .lockscreen.unlocked {
+      transform: translateY(-105%) scale(0.96);
+      opacity: 0;
+      pointer-events: none;
+    }
+    .lock-top {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 6px;
+    }
+    .lock-date {
+      font-size: 15px;
+      font-weight: 600;
+      color: #fff;
+      opacity: 0.9;
+    }
+    .lock-clock {
+      font-family: var(--font-display);
+      font-size: 84px;
+      font-weight: 700;
+      line-height: 0.92;
+      letter-spacing: -0.04em;
+      color: var(--md-primary-container);
+      text-shadow: 0 10px 30px rgba(0,0,0,0.25);
+    }
+    [data-mode="light"] .lock-clock {
+      color: #fff;
+    }
+    .lock-weather-chip {
+      margin-top: 8px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255,255,255,0.16);
+      backdrop-filter: blur(12px);
+      color: #fff;
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+    }
+    .lock-live-card {
+      background: var(--md-surface-container-high);
+      color: var(--md-on-surface);
+      border-radius: 28px;
+      padding: 16px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      box-shadow: 0 12px 32px rgba(0,0,0,0.28);
+    }
+    .live-badge-icon {
+      width: 44px; height: 44px;
+      border-radius: 16px;
+      background: var(--md-primary);
+      color: var(--md-on-primary);
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+    }
+    .lock-unlock-area {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+    }
+    .fp-btn {
+      width: 68px; height: 68px;
+      border-radius: 26px;
+      border: none;
+      background: var(--md-primary-container);
+      color: var(--md-on-primary-container);
+      display: flex; align-items: center; justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 10px 26px rgba(0,0,0,0.3);
+      transition: transform 0.25s var(--spring-spatial), border-radius 0.25s ease;
+    }
+    .fp-btn:hover { transform: scale(1.07); }
+    .fp-btn:active { transform: scale(0.92); border-radius: 999px; }
+    .fp-btn .material-symbols-rounded { font-size: 32px; }
+    .unlock-hint {
+      font-size: 12px;
+      font-weight: 600;
+      color: rgba(255,255,255,0.8);
     }
 
-    .top-controls { display: flex; align-items: center; gap: 5px; flex-shrink: 0; }
-    .palette-bar {
+    /* =========================================================
+       HOME SCREEN
+    ========================================================= */
+    .homescreen {
+      position: relative;
+      z-index: 10;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      padding: 8px 18px 18px;
+      overflow: hidden;
+    }
+
+    .at-a-glance {
+      padding: 6px 4px 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .glance-date {
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+    .glance-sub {
+      font-size: 12.5px;
+      color: var(--md-on-surface-variant);
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      margin-top: 2px;
+    }
+    .qs-shortcut-pill {
       display: flex;
       align-items: center;
       gap: 5px;
-      padding: 4px 7px;
-      border-radius: var(--r-full);
-      background-color: var(--surface-lowest);
-    }
-    .swatch {
-      width: 16px; height: 16px;
-      border-radius: 50%;
-      border: 2px solid transparent;
-      cursor: pointer;
-      transition: transform 200ms var(--spring);
-    }
-    .swatch:hover { transform: scale(1.18); }
-    .swatch.active { border-color: var(--on-surface); transform: scale(1.14); }
-
-    .custom-color-label {
-      width: 18px; height: 18px;
-      border-radius: 50%;
-      background: conic-gradient(#ff595e, #ffca3a, #8ac926, #1982c4, #6a4c93, #ff595e);
-      position: relative;
-      cursor: pointer;
-    }
-    .custom-color-input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
-
-    .icon-btn {
-      width: 36px; height: 36px;
-      border-radius: var(--r-full);
+      padding: 8px 12px;
+      border-radius: 999px;
       border: none;
-      background-color: var(--surface-highest);
-      color: var(--on-surface);
-      display: inline-flex;
+      background: var(--md-surface-container-high);
+      color: var(--md-on-surface);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.25s var(--spring-spatial), background 0.2s ease;
+    }
+    .qs-shortcut-pill:active { transform: scale(0.92); }
+
+    /* Home Expressive Widgets */
+    .widgets-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .widget-row {
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+      gap: 12px;
+    }
+
+    .expressive-card {
+      background: var(--md-surface-container-low);
+      border-radius: 28px;
+      padding: 14px 16px;
+      transition: transform 0.3s var(--spring-spatial), border-radius 0.3s ease, background 0.3s ease;
+    }
+    .expressive-card.tinted {
+      background: var(--md-primary-container);
+      color: var(--md-on-primary-container);
+    }
+    .expressive-card.tertiary {
+      background: var(--md-tertiary-container);
+      color: var(--md-on-tertiary-container);
+    }
+
+    .clock-widget {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 118px;
+      cursor: pointer;
+    }
+    .clock-widget:active { transform: scale(0.96); }
+    .cw-time {
+      font-family: var(--font-display);
+      font-size: 36px;
+      font-weight: 700;
+      letter-spacing: -0.04em;
+      line-height: 1;
+    }
+    .cw-label {
+      font-size: 11.5px;
+      font-weight: 700;
+      opacity: 0.8;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .morph-widget {
+      display: flex;
+      flex-direction: column;
       align-items: center;
       justify-content: center;
+      gap: 6px;
+      min-height: 118px;
+      cursor: pointer;
     }
+    .morph-widget:active { transform: scale(0.96); }
 
-    .lang-pill {
-      height: 36px;
-      padding: 0 11px;
-      border-radius: var(--r-full);
-      border: 1px solid var(--outline-variant);
-      background-color: var(--surface-highest);
-      color: var(--on-surface);
-      font-family: var(--font-mono);
-      font-size: 0.76rem;
-      font-weight: 700;
-      display: inline-flex;
+    /* Media Wavy Widget */
+    .media-widget {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      background: var(--md-surface-container);
+    }
+    .media-top {
+      display: flex;
       align-items: center;
-      gap: 4px;
+      gap: 12px;
     }
-
-    .wave-chip {
-      height: 36px;
-      padding: 0 10px;
-      border-radius: var(--r-full);
+    .album-art {
+      width: 46px; height: 46px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, var(--md-primary), var(--md-tertiary));
+      display: flex; align-items: center; justify-content: center;
+      color: var(--md-on-primary);
+      flex-shrink: 0;
+    }
+    .media-info {
+      flex: 1;
+      min-width: 0;
+    }
+    .media-title {
+      font-size: 14px;
+      font-weight: 700;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .media-artist {
+      font-size: 12px;
+      color: var(--md-on-surface-variant);
+    }
+    .play-morph-btn {
+      width: 44px; height: 44px;
       border: none;
-      background-color: var(--primary-container);
-      color: var(--on-primary-container);
-      font-family: var(--font-sans);
-      font-size: 0.78rem;
+      border-radius: 999px;
+      background: var(--md-primary);
+      color: var(--md-on-primary);
+      display: flex; align-items: center; justify-content: center;
+      cursor: pointer;
+      transition: all 0.35s var(--spring-spatial);
+    }
+    .play-morph-btn.playing {
+      border-radius: 14px;
+    }
+    .play-morph-btn:active { transform: scale(0.88); }
+
+    /* Theme Quick Pills */
+    .palette-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--md-surface-container-low);
+      padding: 8px 12px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+    .palette-dots {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .p-dot {
+      width: 24px; height: 24px;
+      border-radius: 999px;
+      border: 2px solid transparent;
+      cursor: pointer;
+      transition: transform 0.25s var(--spring-spatial), border-radius 0.25s ease;
+    }
+    .p-dot.active {
+      transform: scale(1.16);
+      border-color: var(--md-on-surface);
+      border-radius: 8px;
+    }
+    .mode-toggle-chip {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      border: none;
+      background: var(--md-secondary-container);
+      color: var(--md-on-secondary-container);
+      font-family: inherit;
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* App Grid */
+    .app-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px 10px;
+      margin-bottom: auto;
+    }
+    .app-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      background: none;
+      border: none;
+      color: var(--md-on-surface);
+      font-family: inherit;
+      cursor: pointer;
+    }
+    .app-icon {
+      width: 58px; height: 58px;
+      border-radius: 22px;
+      background: var(--md-secondary-container);
+      color: var(--md-on-secondary-container);
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 6px 16px rgba(0,0,0,0.12);
+      transition: transform 0.3s var(--spring-spatial), border-radius 0.3s ease;
+    }
+    .app-item:hover .app-icon { transform: translateY(-2px) scale(1.04); }
+    .app-item:active .app-icon { transform: scale(0.88); border-radius: 16px; }
+    .app-icon .material-symbols-rounded { font-size: 28px; }
+    .app-icon.primary { background: var(--md-primary); color: var(--md-on-primary); }
+    .app-icon.tertiary { background: var(--md-tertiary-container); color: var(--md-on-tertiary-container); }
+    .app-icon.cookie { border-radius: 28px 14px 28px 14px; }
+    .app-label {
+      font-size: 11.5px;
+      font-weight: 600;
+      text-align: center;
+    }
+
+    /* Floating Expressive Dock */
+    .floating-dock {
+      background: var(--md-surface-container-high);
+      border-radius: 32px;
+      padding: 10px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-around;
+      box-shadow: 0 12px 28px rgba(0,0,0,0.22);
+      margin-bottom: 6px;
+    }
+    .dock-btn {
+      width: 48px; height: 48px;
+      border-radius: 18px;
+      border: none;
+      background: var(--md-primary-container);
+      color: var(--md-on-primary-container);
+      display: flex; align-items: center; justify-content: center;
+      cursor: pointer;
+      transition: transform 0.3s var(--spring-spatial), border-radius 0.25s ease;
+    }
+    .dock-btn:active { transform: scale(0.86); border-radius: 999px; }
+
+    /* =========================================================
+       QUICK SETTINGS & NOTIFICATION SHADE (M3 EXPRESSIVE)
+    ========================================================= */
+    .qs-shade {
+      position: absolute;
+      inset: 0;
+      z-index: 60;
+      background: color-mix(in srgb, var(--md-surface) 82%, transparent);
+      backdrop-filter: blur(28px);
+      display: flex;
+      flex-direction: column;
+      padding: 46px 18px 20px;
+      transform: translateY(-102%);
+      opacity: 0;
+      pointer-events: none;
+      transition: transform 0.45s var(--spring-snappy), opacity 0.3s ease;
+      overflow-y: auto;
+    }
+    .qs-shade.open {
+      transform: translateY(0);
+      opacity: 1;
+      pointer-events: auto;
+    }
+    .qs-shade::-webkit-scrollbar { display: none; }
+
+    .qs-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+    .qs-header-actions {
+      display: flex;
+      gap: 8px;
+    }
+    .icon-pill-btn {
+      height: 36px;
+      padding: 0 12px;
+      border-radius: 999px;
+      border: none;
+      background: var(--md-surface-container-highest);
+      color: var(--md-on-surface);
+      font-family: inherit;
+      font-size: 12px;
       font-weight: 700;
       display: inline-flex;
       align-items: center;
-      gap: 4px;
+      gap: 5px;
+      cursor: pointer;
+      transition: all 0.25s var(--spring-spatial);
     }
-    @media (max-width: 560px) {
-      .swatch.hide-sm { display: none; }
-      .wave-label { display: none; }
-      .brand-handle-full { display: none; }
-    }
-    @media (min-width: 561px) {
-      .brand-handle-short { display: none; }
-    }
-    @media (max-width: 400px) {
-      .swatch { display: none; }
-      .palette-bar { padding: 4px; }
+    .icon-pill-btn.active {
+      background: var(--md-primary);
+      color: var(--md-on-primary);
     }
 
-    /* ==========================================================================
-       5. M3 EXPRESSIVE FLOATING TOOLBAR + DETACHED FAB
-       ========================================================================== */
-    .m3e-dock-group {
-      position: fixed;
-      bottom: 16px;
-      left: 50%;
-      transform: translateX(-50%);
-      z-index: 70;
+    /* Brightness Expressive Pill Slider */
+    .m3e-slider-wrap {
+      position: relative;
+      height: 48px;
+      background: var(--md-surface-container-highest);
+      border-radius: 999px;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+    .m3e-slider-fill {
+      position: absolute;
+      left: 0; top: 0; bottom: 0;
+      background: var(--md-primary);
+      border-radius: 999px;
+      pointer-events: none;
+      transition: width 0.08s linear;
+    }
+    .m3e-slider-icon {
+      position: relative;
+      z-index: 2;
+      margin-left: 14px;
+      color: var(--md-on-primary);
+      pointer-events: none;
+    }
+    .m3e-range-input {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      opacity: 0;
+      cursor: pointer;
+      z-index: 3;
+    }
+
+    /* Resizable QS Grid (4 columns) */
+    .qs-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    .qs-tile {
+      grid-column: span 2;
+      height: 68px;
+      border-radius: 24px;
+      border: none;
+      background: var(--md-surface-container-high);
+      color: var(--md-on-surface);
+      padding: 0 14px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-family: inherit;
+      cursor: pointer;
+      position: relative;
+      transition: all 0.35s var(--spring-spatial);
+    }
+    .qs-tile.compact {
+      grid-column: span 1;
+      justify-content: center;
+      padding: 0;
+      border-radius: 24px;
+    }
+    .qs-tile.compact .qs-text { display: none; }
+    .qs-tile.active {
+      background: var(--md-primary);
+      color: var(--md-on-primary);
+      border-radius: 999px;
+    }
+    .qs-tile:active { transform: scale(0.93); }
+    .qs-text {
+      text-align: left;
+      overflow: hidden;
+    }
+    .qs-title {
+      font-size: 13px;
+      font-weight: 700;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .qs-sub {
+      font-size: 11px;
+      opacity: 0.78;
+    }
+    .qs-resize-badge {
+      display: none;
+      position: absolute;
+      top: -4px; right: -4px;
+      width: 20px; height: 20px;
+      border-radius: 50%;
+      background: var(--md-tertiary);
+      color: #000;
+      font-size: 13px;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.3);
+    }
+    .qs-grid.editing .qs-resize-badge { display: flex; }
+    .qs-grid.editing .qs-tile {
+      outline: 2px dashed var(--md-primary);
+      outline-offset: 1px;
+    }
+
+    .notif-section-title {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--md-on-surface-variant);
+      margin: 4px 4px 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .notif-card {
+      background: var(--md-surface-container);
+      border-radius: 24px;
+      padding: 14px;
+      margin-bottom: 10px;
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+      transition: transform 0.25s var(--spring-spatial), opacity 0.25s ease;
+    }
+    .notif-icon {
+      width: 38px; height: 38px;
+      border-radius: 14px;
+      background: var(--md-primary-container);
+      color: var(--md-on-primary-container);
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+    }
+    .qs-close-handle {
+      margin-top: auto;
+      padding: 10px 0 4px;
+      display: flex;
+      justify-content: center;
+      cursor: pointer;
+    }
+    .handle-pill {
+      width: 44px; height: 5px;
+      border-radius: 999px;
+      background: var(--md-on-surface-variant);
+      opacity: 0.5;
+    }
+
+    /* =========================================================
+       APP WINDOWS (FULLSCREEN EXPRESSIVE APPS)
+    ========================================================= */
+    .app-window {
+      position: absolute;
+      inset: 0;
+      z-index: 45;
+      background: var(--md-surface);
+      display: flex;
+      flex-direction: column;
+      padding-top: 44px;
+      transform: translateY(40px) scale(0.92);
+      opacity: 0;
+      pointer-events: none;
+      transition: transform 0.42s var(--spring-spatial), opacity 0.26s ease;
+    }
+    .app-window.open {
+      transform: translateY(0) scale(1);
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .app-topbar {
+      padding: 8px 18px 14px;
       display: flex;
       align-items: center;
       gap: 10px;
     }
-    .m3e-floating-toolbar {
+    .back-btn {
+      width: 40px; height: 40px;
+      border-radius: 999px;
+      border: none;
+      background: var(--md-surface-container-high);
+      color: var(--md-on-surface);
+      display: flex; align-items: center; justify-content: center;
+      cursor: pointer;
+      transition: transform 0.2s var(--spring-spatial);
+    }
+    .back-btn:active { transform: scale(0.88); }
+    .app-title-large {
+      font-family: var(--font-display);
+      font-size: 26px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+    .app-scroll {
+      flex: 1;
+      overflow-y: auto;
+      padding: 0 18px 80px;
+    }
+    .app-scroll::-webkit-scrollbar { display: none; }
+
+    /* =========================================================
+       SETTINGS APP (M3 EXPRESSIVE SEGMENTED CARDS)
+    ========================================================= */
+    .settings-search {
+      background: var(--md-surface-container-high);
+      border-radius: 999px;
+      padding: 12px 16px;
       display: flex;
       align-items: center;
-      gap: 4px;
-      padding: 6px;
-      border-radius: var(--r-full);
-      background-color: var(--surface-highest);
-      border: 1px solid var(--outline-variant);
-      box-shadow: var(--elev-3);
+      gap: 10px;
+      color: var(--md-on-surface-variant);
+      margin-bottom: 18px;
+      font-size: 14px;
     }
-    .toolbar-tab {
-      height: 44px;
-      padding: 0 16px;
-      border-radius: var(--r-full);
-      border: none;
-      background: transparent;
-      color: var(--on-surface-variant);
-      font-family: var(--font-sans);
-      font-size: 0.84rem;
+    .seg-group-title {
+      font-size: 12.5px;
       font-weight: 700;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
+      color: var(--md-primary);
+      margin: 14px 8px 8px;
     }
-    .toolbar-tab.active { background-color: var(--primary-container); color: var(--on-primary-container); }
-
-    .m3e-fab {
-      height: 56px;
-      padding: 0 20px;
-      border-radius: 18px;
-      border: none;
-      background-color: var(--primary);
-      color: var(--on-primary);
-      font-family: var(--font-sans);
-      font-size: 0.9rem;
-      font-weight: 700;
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      box-shadow: var(--elev-3);
-    }
-    .m3e-fab:hover { border-radius: 28px; transform: translateY(-2px); }
-    .m3e-fab:active { border-radius: 14px; }
-    @media (max-width: 460px) {
-      .tab-txt { display: none; }
-      .toolbar-tab { padding: 0 13px; }
-      .m3e-fab { padding: 0 16px; }
-    }
-
-    /* ==========================================================================
-       6. BENTO GRID & TONAL CARDS
-       ========================================================================== */
-    .bento { display: grid; grid-template-columns: 1fr; gap: 16px; }
-    @media (min-width: 740px) {
-      .bento { grid-template-columns: repeat(12, 1fr); }
-      .col-12 { grid-column: span 12; } .col-7 { grid-column: span 7; }
-      .col-5 { grid-column: span 5; } .col-6 { grid-column: span 6; }
-    }
-
-    .m3-card {
-      background-color: var(--surface-low);
-      border: 1px solid var(--outline-variant);
-      border-radius: var(--r-xl);
-      transition: transform 260ms var(--spring), background-color 260ms var(--ease-m3), box-shadow 260ms var(--ease-m3);
-    }
-
-    .hero-card {
-      background-color: var(--surface-card);
-      border: none;
-      padding: 28px;
+    .seg-list {
       display: flex;
       flex-direction: column;
-      gap: 22px;
-      box-shadow: var(--elev-1);
+      gap: 3px;
     }
-    .hero-main-row { display: flex; flex-direction: column; gap: 22px; }
-    @media (min-width: 680px) { .hero-main-row { flex-direction: row; align-items: center; justify-content: space-between; } }
-    .hero-identity { display: flex; flex-direction: column; gap: 18px; flex: 1; }
-    @media (min-width: 540px) { .hero-identity { flex-direction: row; align-items: center; gap: 24px; } }
-
-    .avatar-rig { position: relative; width: 118px; height: 118px; flex-shrink: 0; }
-    .avatar-frame {
-      position: absolute; inset: -4px;
-      background-color: var(--primary-container);
-      clip-path: url(#m3-flower-shape);
-      transition: transform 600ms var(--spring);
-    }
-    .hero-card:hover .avatar-frame { transform: rotate(22deg) scale(1.05); }
-    .avatar-photo { position: relative; width: 100%; height: 100%; object-fit: cover; clip-path: url(#m3-flower-shape); z-index: 1; }
-    .verified-dot {
-      position: absolute; bottom: 2px; right: 2px; z-index: 2;
-      width: 30px; height: 30px; border-radius: 50%;
-      background: var(--primary); color: var(--on-primary);
-      border: 3px solid var(--surface-card);
-      display: flex; align-items: center; justify-content: center;
-    }
-
-    .role-pill {
-      display: inline-flex; align-items: center; gap: 6px;
-      padding: 5px 12px; border-radius: var(--r-full);
-      background-color: var(--tertiary-container); color: var(--on-tertiary-container);
-      font-size: 0.76rem; font-weight: 700; margin-bottom: 8px;
-    }
-    .hero-title {
-      font-family: var(--font-display);
-      font-size: clamp(1.95rem, 6vw, 2.65rem);
-      font-weight: 800; letter-spacing: -0.03em; line-height: 1.08;
-    }
-    .hero-title .accent { color: var(--primary); }
-    .hero-desc { margin-top: 8px; font-size: 0.96rem; color: var(--on-surface-variant); max-width: 48ch; }
-    .hero-meta-row { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 12px; font-size: 0.83rem; color: var(--on-surface-variant); font-weight: 500; }
-    .meta-tag { display: inline-flex; align-items: center; gap: 5px; }
-    .meta-tag .material-symbols-rounded { font-size: 17px; color: var(--primary); }
-
-    .stats-cluster { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
-    @media (min-width: 680px) { .stats-cluster { display: flex; flex-direction: column; } }
-    .stat-tile {
-      padding: 12px 16px;
-      background-color: var(--surface-high);
-      text-align: center;
-      display: flex; flex-direction: column; align-items: center; justify-content: center;
-      transition: transform 280ms var(--spring), background-color 220ms ease;
-    }
-    .stat-tile:hover { transform: translateY(-2px) scale(1.04); background-color: var(--primary-container); color: var(--on-primary-container); }
-    .stat-pill { border-radius: var(--r-full); }
-    .stat-asym { border-radius: 24px 8px 24px 8px; }
-    .stat-squircle { border-radius: 16px; }
-    .stat-val { font-family: var(--font-display); font-size: 1.2rem; font-weight: 800; line-height: 1.1; }
-    .stat-lbl { font-size: 0.72rem; font-weight: 600; opacity: 0.84; }
-
-    .hero-cta-row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
-    .m3-split-btn { display: inline-flex; align-items: center; gap: 2px; }
-    .split-leading {
-      height: 48px; padding: 0 20px; border: none;
-      border-radius: 9999px 6px 6px 9999px;
-      background-color: var(--primary); color: var(--on-primary);
-      font-family: var(--font-sans); font-size: 0.92rem; font-weight: 700;
-      display: inline-flex; align-items: center; gap: 8px;
-    }
-    .split-trailing {
-      height: 48px; width: 44px; border: none;
-      border-radius: 6px 9999px 9999px 6px;
-      background-color: var(--primary); color: var(--on-primary);
-      display: inline-flex; align-items: center; justify-content: center;
-    }
-    .split-leading:active, .split-trailing:active { border-radius: 14px; }
-
-    .btn-m3 {
-      height: 48px; padding: 0 20px; border-radius: var(--r-full); border: none;
-      font-family: var(--font-sans); font-size: 0.9rem; font-weight: 700;
-      display: inline-flex; align-items: center; justify-content: center; gap: 8px; text-decoration: none;
-    }
-    .btn-m3:active { border-radius: 14px; }
-    .btn-primary { background-color: var(--primary); color: var(--on-primary); }
-    .btn-tonal { background-color: var(--secondary-container); color: var(--on-secondary-container); }
-    .btn-outline { background-color: transparent; color: var(--primary); border: 1px solid var(--outline); }
-
-    .featured-banner {
-      padding: 22px 26px;
-      background-color: var(--primary-container);
-      color: var(--on-primary-container);
+    .seg-item {
+      background: var(--md-surface-container);
+      padding: 14px 16px;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
       border: none;
-      display: flex; align-items: center; justify-content: space-between; gap: 16px;
-      text-decoration: none;
+      color: var(--md-on-surface);
+      font-family: inherit;
+      text-align: left;
+      width: 100%;
+      cursor: pointer;
+      transition: transform 0.2s var(--spring-spatial), background 0.2s ease;
     }
-    .featured-banner:hover { transform: translateY(-2px); box-shadow: var(--elev-2); }
-    .featured-emblem {
-      width: 54px; height: 54px; border-radius: 18px;
-      background-color: var(--primary); color: var(--on-primary);
-      display: flex; align-items: center; justify-content: center; flex-shrink: 0;
-      transition: transform 320ms var(--spring);
-    }
-    .featured-banner:hover .featured-emblem { transform: rotate(-10deg) scale(1.06); }
+    .seg-item:first-child { border-top-left-radius: 26px; border-top-right-radius: 26px; }
+    .seg-item:last-child { border-bottom-left-radius: 26px; border-bottom-right-radius: 26px; }
+    .seg-item:only-child { border-radius: 26px; }
+    .seg-item:active { transform: scale(0.98); background: var(--md-surface-container-high); }
 
-    .section-card { padding: 24px; }
-    .label-cap {
-      font-size: 0.76rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.09em;
-      color: var(--primary); margin-bottom: 14px; display: flex; align-items: center; gap: 6px;
-    }
-    .social-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
-    @media (max-width: 440px) { .social-grid { grid-template-columns: 1fr; } }
-
-    .social-tile {
-      padding: 16px; border-radius: var(--r-lg);
-      background-color: var(--surface-card); color: var(--on-surface);
-      text-decoration: none; display: flex; flex-direction: column; justify-content: space-between; gap: 16px;
-    }
-    .social-tile:hover { background-color: var(--surface-high); border-radius: var(--r-md); transform: translateY(-2px); }
-    .tile-top { display: flex; align-items: center; justify-content: space-between; }
-    .tile-icon {
-      width: 42px; height: 42px; border-radius: 14px;
-      background-color: var(--surface-lowest); color: var(--primary);
+    .seg-icon {
+      width: 42px; height: 42px;
+      border-radius: 16px;
       display: flex; align-items: center; justify-content: center;
-      transition: background-color 220ms ease, color 220ms ease, transform 280ms var(--spring);
+      flex-shrink: 0;
+      color: #fff;
     }
-    .social-tile:hover .tile-icon { background-color: var(--primary); color: var(--on-primary); transform: scale(1.08) rotate(-5deg); }
+    .seg-info { flex: 1; }
+    .seg-title { font-size: 15px; font-weight: 700; }
+    .seg-desc { font-size: 12.5px; color: var(--md-on-surface-variant); margin-top: 2px; }
 
-    .audio-card { padding: 24px; display: flex; flex-direction: column; justify-content: space-between; gap: 16px; }
-    .quote-box {
-      padding: 16px; border-radius: var(--r-md);
-      background-color: var(--surface-card); border-left: 4px solid var(--primary);
-      font-size: 0.89rem; color: var(--on-surface-variant); font-style: italic;
-    }
-    .wave-player {
-      padding: 16px; border-radius: var(--r-lg);
-      background-color: var(--tertiary-container); color: var(--on-tertiary-container);
-      display: flex; flex-direction: column; gap: 10px;
-    }
-    .wave-header { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
-    .play-fab {
-      width: 42px; height: 42px; border-radius: 14px; border: none;
-      background-color: var(--on-tertiary-container); color: var(--tertiary-container);
-      display: flex; align-items: center; justify-content: center; flex-shrink: 0;
-    }
-    .play-fab:active { border-radius: 50%; }
-    #audioWavyCanvas { width: 100%; height: 34px; display: block; }
-
-    .marquee-card { padding: 20px 24px; }
-    .chips-wrap { display: flex; flex-wrap: wrap; gap: 8px; }
-    .m3-chip {
-      height: 36px; padding: 0 14px; border-radius: 12px;
-      background-color: var(--surface-high); border: 1px solid var(--outline-variant);
-      color: var(--on-surface); font-size: 0.83rem; font-weight: 600;
-      display: inline-flex; align-items: center; gap: 6px;
-      transition: transform 220ms var(--spring), background-color 200ms ease;
-    }
-    .m3-chip:hover { transform: translateY(-2px); background-color: var(--secondary-container); color: var(--on-secondary-container); }
-    .m3-chip .material-symbols-rounded { font-size: 16px; color: var(--primary); }
-
-    .project-tile { padding: 20px; display: flex; flex-direction: column; gap: 14px; cursor: pointer; }
-    .project-tile:hover { transform: translateY(-3px); background-color: var(--surface-card); box-shadow: var(--elev-2); }
-    .project-visual {
-      height: 158px; border-radius: var(--r-lg);
-      position: relative; overflow: hidden;
-      display: flex; align-items: flex-end; justify-content: space-between; padding: 14px;
-    }
-    .vis-weather { background-color: var(--primary-container); }
-    .vis-focus { background-color: var(--secondary-container); }
-    .vis-svg { position: absolute; inset: 0; width: 100%; height: 100%; transition: transform 420ms var(--spring-soft); }
-    .project-tile:hover .vis-svg { transform: scale(1.05); }
-    .tonal-tag { position: relative; z-index: 2; padding: 4px 12px; border-radius: var(--r-full); background-color: var(--surface-lowest); color: var(--on-surface); font-size: 0.74rem; font-weight: 700; }
-
-    .is-hidden { display: none !important; }
-
-    /* ==========================================================================
-       7. COOKIE BANNER M3 EXPRESSIVE & M3 SWITCHES
-       ========================================================================== */
-    .cookie-overlay {
-      position: fixed; bottom: 84px; left: 50%;
-      width: calc(100% - 24px); max-width: 480px; z-index: 95;
-      transform: translateX(-50%) translateY(130%) scale(0.92);
-      opacity: 0; pointer-events: none;
-      transition: transform 520ms var(--spring), opacity 320ms ease;
-    }
-    .cookie-overlay.visible { transform: translateX(-50%) translateY(0) scale(1); opacity: 1; pointer-events: auto; }
-    .cookie-m3-card {
-      background-color: var(--surface-highest); color: var(--on-surface);
-      border: 1px solid var(--outline-variant); border-radius: 30px;
-      padding: 20px; box-shadow: var(--elev-3);
-      display: flex; flex-direction: column; gap: 14px;
-    }
-    .cookie-head { display: flex; align-items: center; gap: 14px; }
-    .m3-cookie-emblem {
-      width: 56px; height: 56px; flex-shrink: 0; border-radius: 18px;
-      background-color: var(--tertiary-container);
-      display: flex; align-items: center; justify-content: center;
-    }
-    .m3-cookie-emblem svg { width: 42px; height: 42px; color: var(--on-tertiary-container); animation: cookie-spin 16s linear infinite; }
-    @keyframes cookie-spin { to { transform: rotate(360deg); } }
-
-    .cookie-prefs-panel {
-      display: flex; flex-direction: column; gap: 10px;
-      padding: 12px 14px; border-radius: 20px;
-      background-color: var(--surface-low); border: 1px solid var(--outline-variant);
-    }
-    .cookie-pref-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
-
+    /* M3 Expressive Switch */
     .m3-switch {
-      position: relative; width: 52px; height: 32px; border-radius: 9999px;
-      border: 2px solid var(--outline); background-color: var(--surface-high);
-      cursor: pointer; flex-shrink: 0; transition: background-color 220ms ease, border-color 220ms ease;
+      width: 52px; height: 32px;
+      border-radius: 999px;
+      background: var(--md-surface-container-highest);
+      border: 2px solid var(--md-outline-variant);
+      position: relative;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: all 0.28s var(--spring-spatial);
     }
-    .m3-switch.on { background-color: var(--primary); border-color: var(--primary); }
-    .m3-switch.locked { opacity: 0.68; cursor: not-allowed; }
-    .m3-switch-thumb {
-      position: absolute; top: 50%; left: 6px; width: 16px; height: 16px; border-radius: 50%;
-      background-color: var(--outline); transform: translateY(-50%);
+    .m3-switch::after {
+      content: "";
+      position: absolute;
+      top: 4px; left: 4px;
+      width: 20px; height: 20px;
+      border-radius: 50%;
+      background: var(--md-on-surface-variant);
+      transition: all 0.28s var(--spring-spatial);
+    }
+    .m3-switch.on {
+      background: var(--md-primary);
+      border-color: var(--md-primary);
+    }
+    .m3-switch.on::after {
+      width: 24px; height: 24px;
+      top: 2px; left: 22px;
+      background: var(--md-on-primary);
+    }
+
+    /* =========================================================
+       M3 EXPRESSIVE LAB COMPONENTS
+    ========================================================= */
+    .lab-card {
+      background: var(--md-surface-container);
+      border-radius: 28px;
+      padding: 18px;
+      margin-bottom: 14px;
+    }
+    .lab-card h3 {
+      font-size: 14px;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+    .lab-card p {
+      font-size: 12px;
+      color: var(--md-on-surface-variant);
+      margin-bottom: 14px;
+    }
+
+    /* Split Button */
+    .split-btn-wrap {
+      position: relative;
+      display: inline-flex;
+      gap: 3px;
+    }
+    .split-lead {
+      height: 46px;
+      padding: 0 20px;
+      border: none;
+      border-radius: 999px 10px 10px 999px;
+      background: var(--md-primary);
+      color: var(--md-on-primary);
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 14px;
+      display: flex; align-items: center; gap: 8px;
+      cursor: pointer;
+      transition: transform 0.2s var(--spring-spatial);
+    }
+    .split-trail {
+      height: 46px;
+      width: 44px;
+      border: none;
+      border-radius: 10px 999px 999px 10px;
+      background: var(--md-primary);
+      color: var(--md-on-primary);
       display: flex; align-items: center; justify-content: center;
-      transition: left 260ms var(--spring), width 220ms var(--spring), height 220ms var(--spring), background-color 200ms ease;
+      cursor: pointer;
+      transition: all 0.25s var(--spring-spatial);
     }
-    .m3-switch.on .m3-switch-thumb { left: 22px; width: 24px; height: 24px; background-color: var(--on-primary); }
-    .m3-switch-thumb .material-symbols-rounded { font-size: 15px; color: var(--primary); opacity: 0; transform: scale(0.5); transition: opacity 180ms ease, transform 220ms var(--spring); }
-    .m3-switch.on .m3-switch-thumb .material-symbols-rounded { opacity: 1; transform: scale(1); }
-    .cookie-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+    .split-trail.open { border-radius: 999px; }
+    .split-lead:active, .split-trail:active { transform: scale(0.94); }
+    .split-menu {
+      position: absolute;
+      top: 52px; left: 0;
+      background: var(--md-surface-container-highest);
+      border-radius: 22px;
+      padding: 6px;
+      min-width: 190px;
+      box-shadow: 0 12px 30px rgba(0,0,0,0.35);
+      display: none;
+      z-index: 10;
+    }
+    .split-menu.open { display: block; animation: popIn 0.25s var(--spring-spatial); }
+    .split-menu button {
+      width: 100%;
+      padding: 10px 12px;
+      border: none;
+      background: transparent;
+      color: var(--md-on-surface);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      text-align: left;
+      border-radius: 14px;
+      cursor: pointer;
+    }
+    .split-menu button:hover { background: var(--md-primary-container); }
 
-    /* ==========================================================================
-       8. M3 DIALOGS (LANGUAGE PICKER, QR, CONTACT + RECAPTCHA, PROJECT)
-       ========================================================================== */
-    .modal-backdrop {
-      position: fixed; inset: 0; background: rgba(0, 0, 0, 0.56);
+    /* Connected Button Group */
+    .btn-group {
+      display: flex;
+      gap: 4px;
+    }
+    .grp-btn {
+      flex: 1;
+      height: 44px;
+      border: none;
+      border-radius: 12px;
+      background: var(--md-surface-container-highest);
+      color: var(--md-on-surface);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.3s var(--spring-spatial);
+    }
+    .grp-btn:first-child { border-radius: 999px 12px 12px 999px; }
+    .grp-btn:last-child { border-radius: 12px 999px 999px 12px; }
+    .grp-btn.selected {
+      background: var(--md-primary);
+      color: var(--md-on-primary);
+      border-radius: 999px !important;
+      flex: 1.28;
+    }
+
+    /* FAB Menu */
+    .fab-menu-area {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 8px;
+    }
+    .fab-sub-items {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 8px;
+      max-height: 0;
+      overflow: hidden;
+      opacity: 0;
+      transition: all 0.35s var(--spring-spatial);
+    }
+    .fab-sub-items.open {
+      max-height: 200px;
+      opacity: 1;
+    }
+    .fab-sub-pill {
+      padding: 10px 16px;
+      border-radius: 999px;
+      border: none;
+      background: var(--md-tertiary-container);
+      color: var(--md-on-tertiary-container);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      display: flex; align-items: center; gap: 8px;
+      cursor: pointer;
+    }
+    .fab-main {
+      width: 56px; height: 56px;
+      border-radius: 18px;
+      border: none;
+      background: var(--md-primary);
+      color: var(--md-on-primary);
       display: flex; align-items: center; justify-content: center;
-      padding: 16px; z-index: 120; opacity: 0; pointer-events: none; transition: opacity 240ms ease;
+      cursor: pointer;
+      transition: all 0.3s var(--spring-spatial);
     }
-    .modal-backdrop.open { opacity: 1; pointer-events: auto; }
-    .modal-sheet {
-      width: 100%; max-width: 450px; max-height: 90vh; overflow-y: auto;
-      background-color: var(--surface-high); border: 1px solid var(--outline-variant);
-      border-radius: var(--r-xl); padding: 24px; box-shadow: var(--elev-3);
-      transform: scale(0.92) translateY(16px); transition: transform 320ms var(--spring);
-    }
-    .modal-backdrop.open .modal-sheet { transform: scale(1) translateY(0); }
-
-    /* Language List Items */
-    .lang-list { display: flex; flex-direction: column; gap: 8px; margin: 16px 0; }
-    .lang-option {
-      width: 100%; padding: 14px 16px; border-radius: 18px;
-      border: 1px solid var(--outline-variant); background-color: var(--surface-low);
-      color: var(--on-surface); font-family: var(--font-sans);
-      display: flex; align-items: center; justify-content: space-between; text-align: left;
-    }
-    .lang-option.selected {
-      background-color: var(--primary-container);
-      color: var(--on-primary-container);
-      border-color: var(--primary);
-    }
-    .lang-option-left { display: flex; align-items: center; gap: 12px; }
-    .lang-code-badge {
-      width: 36px; height: 36px; border-radius: 12px;
-      background-color: var(--surface-high); color: var(--primary);
-      font-family: var(--font-mono); font-size: 0.78rem; font-weight: 700;
-      display: flex; align-items: center; justify-content: center;
-    }
-    .lang-option.selected .lang-code-badge {
-      background-color: var(--primary);
-      color: var(--on-primary);
+    .fab-main.open {
+      border-radius: 999px;
+      transform: rotate(45deg);
     }
 
-    .topic-chips { display: flex; flex-wrap: wrap; gap: 7px; margin: 12px 0 14px; }
-    .topic-chip {
-      padding: 7px 12px; border-radius: var(--r-full);
-      border: 1px solid var(--outline-variant); background-color: var(--surface-low);
-      color: var(--on-surface); font-family: var(--font-sans); font-size: 0.8rem; font-weight: 600; cursor: pointer;
+    /* =========================================================
+       VOLUME PANEL OVERLAY (HARDWARE BUTTON TRIGGERED)
+    ========================================================= */
+    .volume-panel {
+      position: absolute;
+      right: 14px;
+      top: 190px;
+      z-index: 80;
+      background: var(--md-surface-container-high);
+      padding: 12px 10px;
+      border-radius: 32px;
+      box-shadow: 0 16px 40px rgba(0,0,0,0.4);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      transform: translateX(130%);
+      transition: transform 0.35s var(--spring-spatial);
     }
-    .topic-chip.selected { background-color: var(--primary-container); color: var(--on-primary-container); border-color: var(--primary); }
-
-    .m3-form { display: flex; flex-direction: column; gap: 10px; }
-    .m3-field-label { font-size: 0.76rem; font-weight: 700; color: var(--on-surface-variant); margin-bottom: 4px; display: block; }
-    .m3-input, .m3-textarea {
-      width: 100%; padding: 12px 14px; border-radius: 14px;
-      border: 1.5px solid var(--outline-variant); background-color: var(--surface-low);
-      color: var(--on-surface); font-family: var(--font-sans); font-size: 0.9rem; outline: none;
+    .volume-panel.show { transform: translateX(0); }
+    .vol-track {
+      width: 36px;
+      height: 150px;
+      border-radius: 999px;
+      background: var(--md-surface-container-highest);
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      align-items: flex-end;
     }
-    .m3-input:focus, .m3-textarea:focus { border-color: var(--primary); }
-    .m3-textarea { resize: vertical; min-height: 76px; }
-
-    .recaptcha-shell {
-      margin: 4px 0; padding: 10px; border-radius: 16px;
-      background-color: var(--surface-low); border: 1px solid var(--outline-variant);
-      display: flex; align-items: center; justify-content: center; min-height: 92px;
+    .vol-fill {
+      width: 100%;
+      background: var(--md-primary);
+      border-radius: 999px;
+      transition: height 0.15s ease;
     }
-    .recaptcha-shell.error-shake { border-color: var(--error); animation: shake 400ms ease; }
-    @keyframes shake { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-6px); } 75% { transform: translateX(6px); } }
-    .recaptcha-scale-wrap { display: flex; justify-content: center; transform-origin: center; }
-    @media (max-width: 390px) { .recaptcha-scale-wrap { transform: scale(0.84); } }
-    .file-notice { font-size: 0.78rem; color: var(--on-surface-variant); text-align: center; line-height: 1.45; }
+    .vol-pct {
+      font-size: 11px;
+      font-weight: 800;
+    }
 
-    .qr-card { width: 186px; height: 186px; margin: 16px auto; padding: 14px; border-radius: var(--r-lg); background: #fff; display: flex; align-items: center; justify-content: center; }
-
+    /* =========================================================
+       TOAST / SNACKBAR & GESTURE BAR
+    ========================================================= */
     .snackbar {
-      position: fixed; bottom: 86px; left: 50%;
-      transform: translateX(-50%) translateY(110px);
-      background-color: var(--inverse-surface); color: var(--inverse-on-surface);
-      padding: 12px 20px; border-radius: var(--r-sm); font-size: 0.86rem; font-weight: 600;
-      display: flex; align-items: center; gap: 10px; z-index: 200;
-      box-shadow: var(--elev-3); transition: transform 340ms var(--spring); white-space: nowrap;
+      position: absolute;
+      bottom: 36px;
+      left: 18px; right: 18px;
+      z-index: 85;
+      background: var(--md-on-surface);
+      color: var(--md-surface);
+      padding: 12px 16px;
+      border-radius: 20px;
+      font-size: 13px;
+      font-weight: 600;
+      transform: translateY(100px);
+      opacity: 0;
+      transition: all 0.35s var(--spring-spatial);
+      pointer-events: none;
     }
-    .snackbar.show { transform: translateX(-50%) translateY(0); }
+    .snackbar.show { transform: translateY(0); opacity: 1; }
 
-    #confetti { position: fixed; inset: 0; pointer-events: none; z-index: 350; }
-    .footer { text-align: center; margin-top: 26px; font-size: 0.82rem; color: var(--on-surface-variant); }
-    .footer-pills { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 10px; }
-    .engine-pill {
-      display: inline-flex; align-items: center; gap: 6px; padding: 6px 14px; border-radius: var(--r-full);
-      background: var(--surface-high); border: 1px solid var(--outline-variant);
-      color: var(--on-surface); font-family: var(--font-sans); font-size: 0.76rem; font-weight: 600;
+    .gesture-bar-wrap {
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      height: 26px;
+      z-index: 75;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
     }
+    .gesture-bar {
+      width: 114px;
+      height: 4.5px;
+      border-radius: 999px;
+      background: var(--md-on-surface);
+      opacity: 0.45;
+      transition: width 0.2s ease, opacity 0.2s ease;
+    }
+    .gesture-bar-wrap:hover .gesture-bar { width: 132px; opacity: 0.85; }
 
-    @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+    /* Boot Overlay */
+    .boot-overlay {
+      position: absolute;
+      inset: 0;
+      z-index: 95;
+      background: #09080c;
+      color: #fff;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 20px;
+    }
+    .boot-overlay.show { display: flex; }
+
+    @keyframes popIn {
+      from { transform: scale(0.85); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
     }
   </style>
 </head>
 <body>
-  <canvas id="confetti"></canvas>
 
-  <!-- MÀN HÌNH LOAD 8 GIÂY COOKIE MATERIAL 3 EXPRESSIVE (1% -> 100% LƯỢN SÓNG) -->
-  <div id="cookieSplash" class="cookie-splash" role="progressbar" aria-valuemin="1" aria-valuemax="100" aria-valuenow="1">
-    <div class="splash-card">
-      <div class="m3e-contained-loader">
-        <svg class="m3e-morph-svg" viewBox="0 0 100 100">
-          <g id="morphGroup" transform="rotate(0 50 50)">
-            <path id="morphShapePath" fill="currentColor" d="" />
-          </g>
-        </svg>
-      </div>
-
-      <div>
-        <div class="splash-percent" id="splashPercent">1%</div>
-        <div style="font-family:var(--font-display); font-size:1.25rem; font-weight:800; margin-top:6px;">
-          Material 3 Expressive
-        </div>
-        <div class="splash-status" id="splashStatus"></div>
-      </div>
-
-      <div class="m3e-wavy-wrap">
-        <canvas id="wavyProgressCanvas"></canvas>
-        <div class="m3-progress-meta">
-          <span id="splashElapsed">0.0s / 8.0s</span>
-          <span>1% → 100%</span>
-        </div>
-      </div>
-
-      <button type="button" id="skipSplashBtn" class="splash-skip-btn m3-tap" data-i18n="skipBtn"></button>
+  <!-- HƯỚNG DẪN NHANH TRÊN DESKTOP -->
+  <aside class="side-guide">
+    <div class="brand-badge">
+      <span class="brand-dot"></span>
+      <span>SomethingOS 2.5 • Android 16</span>
     </div>
-  </div>
-
-  <!-- SVG ClipPath: Hoa 12 cánh Material 3 Expressive cho Avatar -->
-  <svg width="0" height="0" style="position:absolute">
-    <defs>
-      <clipPath id="m3-flower-shape" clipPathUnits="objectBoundingBox">
-        <path d="M0.5,0.02 C0.58,0.02,0.62,0.08,0.69,0.09 C0.76,0.1,0.82,0.06,0.87,0.13 C0.94,0.18,0.9,0.24,0.91,0.31 C0.92,0.38,0.98,0.42,0.98,0.5 C0.98,0.58,0.92,0.62,0.91,0.69 C0.9,0.76,0.94,0.82,0.87,0.87 C0.82,0.94,0.76,0.9,0.69,0.91 C0.62,0.92,0.58,0.98,0.5,0.98 C0.42,0.98,0.38,0.92,0.31,0.91 C0.24,0.9,0.18,0.94,0.13,0.87 C0.06,0.82,0.1,0.76,0.09,0.69 C0.08,0.62,0.02,0.58,0.02,0.5 C0.02,0.42,0.08,0.38,0.09,0.31 C0.1,0.24,0.06,0.18,0.13,0.13 C0.18,0.06,0.24,0.1,0.31,0.09 C0.38,0.08,0.42,0.02,0.5,0.02 Z" />
-      </clipPath>
-    </defs>
-  </svg>
-
-  <!-- COOKIE CONSENT BANNER MATERIAL 3 EXPRESSIVE -->
-  <aside id="cookieBanner" class="cookie-overlay" role="dialog" aria-label="Cookie Preferences">
-    <div class="cookie-m3-card">
-      <div class="cookie-head">
-        <div class="m3-cookie-emblem" aria-hidden="true">
-          <svg viewBox="0 0 100 100" fill="currentColor">
-            <path id="cookieEmblemPath" d="" />
-            <circle cx="40" cy="40" r="4.5" fill="var(--tertiary-container)" />
-            <circle cx="62" cy="44" r="3.5" fill="var(--tertiary-container)" />
-            <circle cx="48" cy="62" r="4" fill="var(--tertiary-container)" />
-          </svg>
-        </div>
-
-        <div style="flex:1;">
-          <div style="font-family:var(--font-display); font-size:1.08rem; font-weight:800;" data-i18n="cookieTitle"></div>
-          <p style="font-size:0.8rem; color:var(--on-surface-variant); margin-top:2px;" data-i18n="cookieDesc"></p>
-        </div>
+    <h1>Material 3<br/>Expressive UI</h1>
+    <p>Mô phỏng tương tác hệ điều hành SomethingOS với ngôn ngữ thiết kế Material 3 Expressive: chuyển động lò xo, biến hình thành phần, Dynamic Color và Quick Settings co giãn.</p>
+    <div class="guide-tips">
+      <div class="tip-item">
+        <span class="material-symbols-rounded">touch_app</span>
+        <span>Chạm <b>Thanh trạng thái</b> hoặc nút <b>QS</b> để mở Quick Settings & đổi kích thước ô Tile (1x1 ↔ 2x1).</span>
       </div>
-
-      <div id="cookiePrefsPanel" class="cookie-prefs-panel is-hidden">
-        <div class="cookie-pref-row">
-          <div>
-            <div style="font-size:0.84rem; font-weight:700;" data-i18n="ckEssTitle"></div>
-            <div style="font-size:0.74rem; color:var(--on-surface-variant);" data-i18n="ckEssSub"></div>
-          </div>
-          <button type="button" class="m3-switch on locked" aria-checked="true">
-            <span class="m3-switch-thumb"><span class="material-symbols-rounded">check</span></span>
-          </button>
-        </div>
-
-        <div class="cookie-pref-row">
-          <div>
-            <div style="font-size:0.84rem; font-weight:700;" data-i18n="ckThemeTitle"></div>
-            <div style="font-size:0.74rem; color:var(--on-surface-variant);" data-i18n="ckThemeSub"></div>
-          </div>
-          <button type="button" id="swThemePref" class="m3-switch on" role="switch" aria-checked="true">
-            <span class="m3-switch-thumb"><span class="material-symbols-rounded">check</span></span>
-          </button>
-        </div>
-
-        <div class="cookie-pref-row">
-          <div>
-            <div style="font-size:0.84rem; font-weight:700;" data-i18n="ckStatTitle"></div>
-            <div style="font-size:0.74rem; color:var(--on-surface-variant);" data-i18n="ckStatSub"></div>
-          </div>
-          <button type="button" id="swAnalyticsPref" class="m3-switch on" role="switch" aria-checked="true">
-            <span class="m3-switch-thumb"><span class="material-symbols-rounded">check</span></span>
-          </button>
-        </div>
+      <div class="tip-item">
+        <span class="material-symbols-rounded">palette</span>
+        <span>Đổi 5 bảng màu Dynamic Color & Dark/Light ngay trên màn hình chính.</span>
       </div>
-
-      <div class="cookie-actions">
-        <button type="button" id="cookieAcceptBtn" class="btn-m3 btn-primary m3-tap" style="flex:1; height:42px; padding:0 16px; font-size:0.84rem;">
-          <span class="material-symbols-rounded" style="font-size:17px;">done_all</span>
-          <span id="cookieAcceptLabel"></span>
-        </button>
-        <button type="button" id="cookieEssentialBtn" class="btn-m3 btn-tonal m3-tap" style="height:42px; padding:0 14px; font-size:0.82rem;" data-i18n="ckEssential"></button>
-        <button type="button" id="cookieTogglePrefsBtn" class="btn-m3 btn-outline m3-tap" style="height:42px; padding:0 14px; font-size:0.82rem;"></button>
+      <div class="tip-item">
+        <span class="material-symbols-rounded">smartphone</span>
+        <span>Nhấn <b>nút Nguồn / Âm lượng</b> bên cạnh phải vỏ máy để khóa máy hoặc bật Volume Panel.</span>
+      </div>
+      <div class="tip-item">
+        <span class="material-symbols-rounded">science</span>
+        <span>Mở ứng dụng <b>M3E Lab</b> để thử Morphing Loader, Split Button & Button Group.</span>
       </div>
     </div>
   </aside>
 
-  <!-- FLOATING TOOLBAR + DETACHED FAB -->
-  <div class="m3e-dock-group">
-    <nav class="m3e-floating-toolbar" aria-label="Navigation">
-      <button type="button" class="toolbar-tab active m3-tap" data-filter="all">
-        <span class="material-symbols-rounded" style="font-size:20px;">grid_view</span>
-        <span class="tab-txt" data-i18n="navAll"></span>
-      </button>
-      <button type="button" class="toolbar-tab m3-tap" data-filter="links">
-        <span class="material-symbols-rounded" style="font-size:20px;">hub</span>
-        <span class="tab-txt" data-i18n="navLinks"></span>
-      </button>
-      <button type="button" class="toolbar-tab m3-tap" data-filter="projects">
-        <span class="material-symbols-rounded" style="font-size:20px;">deployed_code</span>
-        <span class="tab-txt" data-i18n="navProjects"></span>
-      </button>
-    </nav>
+  <!-- KHUNG ĐIỆN THOẠI -->
+  <div class="phone-wrapper">
+    <!-- Nút phần cứng -->
+    <div class="hw-buttons">
+      <button class="hw-btn hw-vol-up" title="Tăng âm lượng" onclick="adjustVolume(12)"></button>
+      <button class="hw-btn hw-vol-down" title="Giảm âm lượng" onclick="adjustVolume(-12)"></button>
+      <button class="hw-btn hw-power" title="Nút nguồn (Khóa / Mở màn hình)" onclick="toggleLockscreen()"></button>
+    </div>
 
-    <button type="button" id="fabContactBtn" class="m3e-fab m3-tap">
-      <span class="material-symbols-rounded" style="font-size:20px;">edit_square</span>
-      <span data-i18n="navContact"></span>
-    </button>
-  </div>
+    <div class="phone-frame" id="phoneFrame">
+      <div class="punch-hole"></div>
+      <div class="wallpaper"></div>
 
-  <!-- NỘI DUNG CHÍNH -->
-  <main class="shell">
-    <!-- TOP APP BAR -->
-    <header class="top-app-bar reveal" style="--d:0">
-      <div class="brand-status">
-        <span class="live-dot"></span>
-        <span class="brand-handle-full">@minhanh.dev</span>
-        <span class="brand-handle-short">@minhanh</span>
-      </div>
-
-      <div class="top-controls">
-        <div class="palette-bar" role="group" aria-label="Material You Palette">
-          <button type="button" class="swatch active" data-hex="#6750A4" style="background:#6750A4" title="Violet"></button>
-          <button type="button" class="swatch" data-hex="#0B57D0" style="background:#0B57D0" title="Cobalt"></button>
-          <button type="button" class="swatch" data-hex="#146C2E" style="background:#146C2E" title="Emerald"></button>
-          <button type="button" class="swatch hide-sm" data-hex="#B5411D" style="background:#B5411D" title="Terracotta"></button>
-          <label class="custom-color-label" title="Custom Color">
-            <input type="color" id="customColorPicker" class="custom-color-input" value="#6750A4" />
-          </label>
+      <!-- STATUS BAR -->
+      <header class="status-bar" onclick="toggleQS()">
+        <div class="status-left">
+          <span id="statusClock">15:31</span>
+          <span class="live-pill-mini" id="statusLivePill">
+            <span class="material-symbols-rounded" style="font-size:12px;">graphic_eq</span>
+            <span>Lofi</span>
+          </span>
         </div>
+        <div class="status-right">
+          <span class="material-symbols-rounded">wifi</span>
+          <span class="material-symbols-rounded">signal_cellular_alt</span>
+          <span style="font-size:11.5px;">94%</span>
+          <span class="material-symbols-rounded">battery_full</span>
+        </div>
+      </header>
 
-        <!-- Nút Ngôn Ngữ -->
-        <button type="button" id="langBtn" class="lang-pill m3-tap" aria-label="Change Language">
-          <span class="material-symbols-rounded" style="font-size:16px; color:var(--primary);">translate</span>
-          <span id="langCodeBadge">VI</span>
-        </button>
-
-        <button type="button" id="waveBtn" class="wave-chip m3-tap">
-          <span>👋</span>
-          <span class="wave-label">Hi</span>
-          <span id="waveCount">142</span>
-        </button>
-
-        <button type="button" id="themeBtn" class="icon-btn m3-tap" aria-label="Toggle Theme">
-          <span class="material-symbols-rounded" id="themeIcon">light_mode</span>
-        </button>
-
-        <button type="button" id="qrBtn" class="icon-btn m3-tap" aria-label="QR Code">
-          <span class="material-symbols-rounded">qr_code_2</span>
-        </button>
-      </div>
-    </header>
-
-    <!-- BENTO GRID -->
-    <div class="bento">
-      <!-- 1. HERO CARD -->
-      <section class="m3-card hero-card col-12 reveal" style="--d:1">
-        <div class="hero-main-row">
-          <div class="hero-identity">
-            <div class="avatar-rig">
-              <div class="avatar-frame"></div>
-              <img
-                class="avatar-photo"
-                src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=420&q=85"
-                alt="Nguyễn Minh Anh"
-              />
-              <div class="verified-dot">
-                <span class="material-symbols-rounded filled" style="font-size:16px;">verified</span>
-              </div>
-            </div>
-
-            <div>
-              <div class="role-pill">
-                <span class="material-symbols-rounded" style="font-size:14px;">auto_awesome</span>
-                <span data-i18n="heroBadge"></span>
-              </div>
-              <h1 class="hero-title" id="heroName"></h1>
-              <p class="hero-desc" data-i18n="heroBio"></p>
-              <div class="hero-meta-row">
-                <span class="meta-tag"><span class="material-symbols-rounded">location_on</span><span data-i18n="heroLoc"></span></span>
-                <span class="meta-tag"><span class="material-symbols-rounded">schedule</span><span id="clock">17:06</span> (GMT+7)</span>
-                <span class="meta-tag"><span class="material-symbols-rounded">verified_user</span>reCAPTCHA</span>
-              </div>
-            </div>
-          </div>
-
-          <div class="stats-cluster">
-            <div class="stat-tile stat-pill">
-              <span class="stat-val">5+</span>
-              <span class="stat-lbl" data-i18n="statExp"></span>
-            </div>
-            <div class="stat-tile stat-asym">
-              <span class="stat-val">42</span>
-              <span class="stat-lbl" data-i18n="statProj"></span>
-            </div>
-            <div class="stat-tile stat-squircle">
-              <span class="stat-val">18k</span>
-              <span class="stat-lbl" data-i18n="statUsers"></span>
-            </div>
+      <!-- LOCKSCREEN -->
+      <section class="lockscreen" id="lockscreen">
+        <div class="lock-top">
+          <div class="lock-date" id="lockDate">Thứ Năm, 3 Tháng 12</div>
+          <div class="lock-clock" id="lockClock">15:31</div>
+          <div class="lock-weather-chip">
+            <span class="material-symbols-rounded" style="font-size:16px;">partly_cloudy_day</span>
+            <span>27°C • TP. Hồ Chí Minh</span>
           </div>
         </div>
 
-        <div class="hero-cta-row">
-          <div class="m3-split-btn">
-            <button type="button" id="openContactBtn" class="split-leading m3-tap">
-              <span class="material-symbols-rounded" style="font-size:19px;">send</span>
-              <span data-i18n="ctaContact"></span>
-            </button>
-            <button type="button" id="copyEmailQuickBtn" class="split-trailing m3-tap">
-              <span class="material-symbols-rounded" style="font-size:19px;">content_copy</span>
-            </button>
+        <div class="lock-live-card">
+          <div class="live-badge-icon">
+            <span class="material-symbols-rounded">local_shipping</span>
           </div>
+          <div style="flex:1;">
+            <div style="font-size:11px;font-weight:800;color:var(--md-primary);text-transform:uppercase;">Live Update</div>
+            <div style="font-size:14px;font-weight:700;">Đơn hàng đang đến • 4 phút</div>
+            <div style="font-size:12px;color:var(--md-on-surface-variant);">SomethingExpress đang cách 450m</div>
+          </div>
+        </div>
 
-          <button type="button" id="copyEmailBtn" class="btn-m3 btn-tonal m3-tap">
-            <span class="material-symbols-rounded" style="font-size:19px;">mail</span>
-            hello@minhanh.dev
+        <div class="lock-unlock-area">
+          <button class="fp-btn" onclick="unlockPhone()" aria-label="Mở khóa">
+            <span class="material-symbols-rounded">fingerprint</span>
           </button>
-
-          <button type="button" id="shareBtn" class="btn-m3 btn-outline m3-tap">
-            <span class="material-symbols-rounded" style="font-size:19px;">share</span>
-            <span data-i18n="ctaShare"></span>
-          </button>
+          <span class="unlock-hint">Chạm vân tay để mở SomethingOS</span>
         </div>
       </section>
 
-      <!-- 2. FEATURED BANNER -->
-      <a href="#" data-cat="links" class="m3-card featured-banner col-12 m3-tap reveal" style="--d:2" onclick="openProject('portfolio'); return false;">
-        <div style="display:flex; align-items:center; gap:16px;">
-          <div class="featured-emblem">
-            <span class="material-symbols-rounded filled" style="font-size:26px;">rocket_launch</span>
+      <!-- HOME SCREEN -->
+      <main class="homescreen">
+        <div class="at-a-glance">
+          <div>
+            <div class="glance-date" id="homeDate">Thứ 5, 3 Tháng 12</div>
+            <div class="glance-sub">
+              <span class="material-symbols-rounded" style="font-size:15px;">sunny</span>
+              <span>27°C • SomethingOS 2.5 M3E</span>
+            </div>
+          </div>
+          <button class="qs-shortcut-pill" onclick="toggleQS(true)">
+            <span class="material-symbols-rounded" style="font-size:16px;">tune</span>
+            <span>QS</span>
+          </button>
+        </div>
+
+        <!-- EXPRESSIVE WIDGETS -->
+        <div class="widgets-stack">
+          <div class="widget-row">
+            <div class="expressive-card tinted clock-widget" onclick="openApp('clockApp')">
+              <div class="cw-label">
+                <span>ĐỒNG HỒ</span>
+                <span class="material-symbols-rounded" style="font-size:16px;">schedule</span>
+              </div>
+              <div class="cw-time" id="widgetClock">15:31</div>
+              <div style="font-size:11.5px;opacity:0.85;">Chạm để bấm giờ</div>
+            </div>
+
+            <div class="expressive-card tertiary morph-widget" onclick="openApp('labApp')">
+              <svg width="52" height="52" viewBox="0 0 100 100">
+                <path id="homeMorphShape" fill="currentColor" d="M50,6 L88,28 L88,72 L50,94 L12,72 L12,28 Z"></path>
+              </svg>
+              <div style="font-size:12px;font-weight:800;">M3E Morph</div>
+            </div>
+          </div>
+
+          <!-- MEDIA WIDGET WITH WAVY LINE -->
+          <div class="expressive-card media-widget">
+            <div class="media-top">
+              <div class="album-art">
+                <span class="material-symbols-rounded">music_note</span>
+              </div>
+              <div class="media-info">
+                <div class="media-title" id="homeTrackTitle">Expressive Daydream</div>
+                <div class="media-artist">Something Beats • Hi-Res</div>
+              </div>
+              <button class="play-morph-btn playing" id="homePlayBtn" onclick="togglePlay()">
+                <span class="material-symbols-rounded" id="homePlayIcon">pause</span>
+              </button>
+            </div>
+            <svg width="100%" height="18" viewBox="0 0 300 18" preserveAspectRatio="none">
+              <path id="homeWavePath" fill="none" stroke="var(--md-primary)" stroke-width="3.5" stroke-linecap="round" d="M0,9 L300,9" />
+            </svg>
+          </div>
+        </div>
+
+        <!-- DYNAMIC COLOR BAR -->
+        <div class="palette-bar">
+          <div class="palette-dots">
+            <button class="p-dot active" style="background:#8b5cf6;" title="Electric Violet" onclick="setTheme('violet', this)"></button>
+            <button class="p-dot" style="background:#f43f5e;" title="Coral Sunset" onclick="setTheme('coral', this)"></button>
+            <button class="p-dot" style="background:#10b981;" title="Emerald Mint" onclick="setTheme('mint', this)"></button>
+            <button class="p-dot" style="background:#06b6d4;" title="Cyan Pulse" onclick="setTheme('cyan', this)"></button>
+            <button class="p-dot" style="background:linear-gradient(135deg,#fff 50%,#ef4444 50%);" title="Something Mono" onclick="setTheme('mono', this)"></button>
+          </div>
+          <button class="mode-toggle-chip" onclick="toggleDarkMode()">
+            <span class="material-symbols-rounded" style="font-size:15px;" id="modeIcon">dark_mode</span>
+            <span id="modeLabel">Tối</span>
+          </button>
+        </div>
+
+        <!-- APP GRID -->
+        <div class="app-grid">
+          <button class="app-item" onclick="openApp('settingsApp')">
+            <div class="app-icon primary"><span class="material-symbols-rounded">settings</span></div>
+            <span class="app-label">Cài đặt</span>
+          </button>
+          <button class="app-item" onclick="openApp('labApp')">
+            <div class="app-icon tertiary cookie"><span class="material-symbols-rounded">science</span></div>
+            <span class="app-label">M3E Lab</span>
+          </button>
+          <button class="app-item" onclick="openApp('musicApp')">
+            <div class="app-icon"><span class="material-symbols-rounded">headphones</span></div>
+            <span class="app-label">Âm nhạc</span>
+          </button>
+          <button class="app-item" onclick="openApp('clockApp')">
+            <div class="app-icon"><span class="material-symbols-rounded">timer</span></div>
+            <span class="app-label">Đồng hồ</span>
+          </button>
+        </div>
+
+        <!-- FLOATING DOCK -->
+        <div class="floating-dock">
+          <button class="dock-btn" title="Something Tweaks" onclick="openSettingsSub('tweaks')">
+            <span class="material-symbols-rounded">auto_awesome</span>
+          </button>
+          <button class="dock-btn" title="M3E Lab" onclick="openApp('labApp')">
+            <span class="material-symbols-rounded">widgets</span>
+          </button>
+          <button class="dock-btn" title="Âm nhạc" onclick="openApp('musicApp')">
+            <span class="material-symbols-rounded">music_note</span>
+          </button>
+          <button class="dock-btn" title="Cài đặt" onclick="openApp('settingsApp')">
+            <span class="material-symbols-rounded">tune</span>
+          </button>
+        </div>
+      </main>
+
+      <!-- =========================================================
+           QUICK SETTINGS & NOTIFICATION SHADE
+      ========================================================= -->
+      <section class="qs-shade" id="qsShade">
+        <div class="qs-header">
+          <div>
+            <div style="font-size:15px;font-weight:800;">Quick Settings</div>
+            <div style="font-size:11.5px;color:var(--md-on-surface-variant);">SomethingOS 2.5 • Android 16</div>
+          </div>
+          <div class="qs-header-actions">
+            <button class="icon-pill-btn" id="qsEditBtn" onclick="toggleQSEdit()">
+              <span class="material-symbols-rounded" style="font-size:16px;">edit</span>
+              <span>Cỡ Tile</span>
+            </button>
+            <button class="icon-pill-btn" onclick="openApp('settingsApp'); toggleQS(false);">
+              <span class="material-symbols-rounded" style="font-size:16px;">settings</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Brightness Slider -->
+        <div class="m3e-slider-wrap">
+          <div class="m3e-slider-fill" id="brightFill" style="width:78%;"></div>
+          <span class="material-symbols-rounded m3e-slider-icon">brightness_high</span>
+          <input type="range" min="25" max="100" value="78" class="m3e-range-input" oninput="setBrightness(this.value)" />
+        </div>
+
+        <!-- Resizable QS Tiles -->
+        <div class="qs-grid" id="qsGrid">
+          <button class="qs-tile active" onclick="handleQSTile(this)">
+            <span class="material-symbols-rounded">wifi</span>
+            <div class="qs-text"><div class="qs-title">Wi-Fi</div><div class="qs-sub">Something_5G</div></div>
+            <span class="qs-resize-badge material-symbols-rounded">open_in_full</span>
+          </button>
+          <button class="qs-tile active" onclick="handleQSTile(this)">
+            <span class="material-symbols-rounded">bluetooth</span>
+            <div class="qs-text"><div class="qs-title">Bluetooth</div><div class="qs-sub">Ear (3)</div></div>
+            <span class="qs-resize-badge material-symbols-rounded">open_in_full</span>
+          </button>
+          <button class="qs-tile compact" onclick="handleQSTile(this)">
+            <span class="material-symbols-rounded">flashlight_on</span>
+            <div class="qs-text"><div class="qs-title">Đèn pin</div><div class="qs-sub">Bật</div></div>
+            <span class="qs-resize-badge material-symbols-rounded">open_in_full</span>
+          </button>
+          <button class="qs-tile compact active" onclick="handleQSTile(this)">
+            <span class="material-symbols-rounded">do_not_disturb_on</span>
+            <div class="qs-text"><div class="qs-title">Không làm phiền</div><div class="qs-sub">Bật</div></div>
+            <span class="qs-resize-badge material-symbols-rounded">open_in_full</span>
+          </button>
+          <button class="qs-tile compact" onclick="handleQSTile(this); toggleDarkMode();">
+            <span class="material-symbols-rounded">dark_mode</span>
+            <div class="qs-text"><div class="qs-title">Giao diện tối</div><div class="qs-sub">Bật/Tắt</div></div>
+            <span class="qs-resize-badge material-symbols-rounded">open_in_full</span>
+          </button>
+          <button class="qs-tile compact active" onclick="handleQSTile(this)">
+            <span class="material-symbols-rounded">shield</span>
+            <div class="qs-text"><div class="qs-title">AdBlock</div><div class="qs-sub">Đang lọc</div></div>
+            <span class="qs-resize-badge material-symbols-rounded">open_in_full</span>
+          </button>
+          <button class="qs-tile" onclick="handleQSTile(this)">
+            <span class="material-symbols-rounded">wifi_tethering</span>
+            <div class="qs-text"><div class="qs-title">Điểm phát sóng</div><div class="qs-sub">Tắt</div></div>
+            <span class="qs-resize-badge material-symbols-rounded">open_in_full</span>
+          </button>
+        </div>
+
+        <div class="notif-section-title">
+          <span>THÔNG BÁO & LIVE UPDATES</span>
+          <span style="color:var(--md-primary);cursor:pointer;" onclick="showToast('Đã dọn thông báo cũ')">Xóa tất cả</span>
+        </div>
+
+        <div class="notif-card">
+          <div class="notif-icon"><span class="material-symbols-rounded">local_shipping</span></div>
+          <div>
+            <div style="font-size:13.5px;font-weight:700;">Live Update • Giao hàng nhanh</div>
+            <div style="font-size:12px;color:var(--md-on-surface-variant);margin-top:2px;">Tài xế đang đến điểm giao (còn 4 phút)</div>
+          </div>
+        </div>
+        <div class="notif-card">
+          <div class="notif-icon" style="background:var(--md-tertiary-container);color:var(--md-on-tertiary-container);">
+            <span class="material-symbols-rounded">system_update</span>
           </div>
           <div>
-            <div style="font-family:var(--font-display); font-size:1.15rem; font-weight:800;" data-i18n="featTitle"></div>
-            <div style="font-size:0.85rem; opacity:0.86;" data-i18n="featSub"></div>
+            <div style="font-size:13.5px;font-weight:700;">SomethingOS 2.5 Expressive</div>
+            <div style="font-size:12px;color:var(--md-on-surface-variant);margin-top:2px;">Bản vá bảo mật tháng 12 đã được áp dụng.</div>
           </div>
         </div>
-        <span class="material-symbols-rounded">arrow_forward</span>
-      </a>
 
-      <!-- 3. SOCIAL GRID -->
-      <section data-cat="links" class="m3-card section-card col-7 reveal" style="--d:3">
-        <div class="label-cap">
-          <span class="material-symbols-rounded" style="font-size:16px;">hub</span>
-          <span data-i18n="secConnect"></span>
-        </div>
-        <div class="social-grid">
-          <a href="https://github.com" target="_blank" rel="noopener" class="social-tile m3-tap">
-            <div class="tile-top">
-              <div class="tile-icon"><span class="material-symbols-rounded">code</span></div>
-              <span class="material-symbols-rounded" style="font-size:18px; opacity:0.6;">north_east</span>
-            </div>
-            <div>
-              <div style="font-weight:700; font-size:0.95rem;">GitHub</div>
-              <div style="font-size:0.78rem; color:var(--on-surface-variant);" data-i18n="socGithub"></div>
-            </div>
-          </a>
-
-          <a href="https://linkedin.com" target="_blank" rel="noopener" class="social-tile m3-tap">
-            <div class="tile-top">
-              <div class="tile-icon"><span class="material-symbols-rounded">work</span></div>
-              <span class="material-symbols-rounded" style="font-size:18px; opacity:0.6;">north_east</span>
-            </div>
-            <div>
-              <div style="font-weight:700; font-size:0.95rem;">LinkedIn</div>
-              <div style="font-size:0.78rem; color:var(--on-surface-variant);" data-i18n="socLinkedin"></div>
-            </div>
-          </a>
-
-          <a href="https://instagram.com" target="_blank" rel="noopener" class="social-tile m3-tap">
-            <div class="tile-top">
-              <div class="tile-icon"><span class="material-symbols-rounded">photo_camera</span></div>
-              <span class="material-symbols-rounded" style="font-size:18px; opacity:0.6;">north_east</span>
-            </div>
-            <div>
-              <div style="font-weight:700; font-size:0.95rem;">Instagram</div>
-              <div style="font-size:0.78rem; color:var(--on-surface-variant);" data-i18n="socInsta"></div>
-            </div>
-          </a>
-
-          <a href="https://youtube.com" target="_blank" rel="noopener" class="social-tile m3-tap">
-            <div class="tile-top">
-              <div class="tile-icon"><span class="material-symbols-rounded">play_circle</span></div>
-              <span class="material-symbols-rounded" style="font-size:18px; opacity:0.6;">north_east</span>
-            </div>
-            <div>
-              <div style="font-weight:700; font-size:0.95rem;">YouTube</div>
-              <div style="font-size:0.78rem; color:var(--on-surface-variant);" data-i18n="socYt"></div>
-            </div>
-          </a>
+        <div class="qs-close-handle" onclick="toggleQS(false)">
+          <div class="handle-pill"></div>
         </div>
       </section>
 
-      <!-- 4. QUOTE & M3 WAVY AUDIO PLAYER -->
-      <section data-cat="links" class="m3-card audio-card col-5 reveal" style="--d:4">
-        <div>
-          <div class="label-cap">
-            <span class="material-symbols-rounded" style="font-size:16px;">format_quote</span>
-            <span data-i18n="secQuote"></span>
-          </div>
-          <div class="quote-box" data-i18n="quoteText"></div>
+      <!-- =========================================================
+           APP 1: SETTINGS (CÀI ĐẶT SOMETHINGOS)
+      ========================================================= -->
+      <section class="app-window" id="settingsApp">
+        <div class="app-topbar">
+          <button class="back-btn" onclick="settingsBack()"><span class="material-symbols-rounded">arrow_back</span></button>
+          <div class="app-title-large" id="settingsTitle">Cài đặt</div>
         </div>
 
-        <div class="wave-player">
-          <div class="wave-header">
-            <div>
-              <div style="font-weight:800; font-size:0.92rem;">Ambient Coding Synth</div>
-              <div style="font-size:0.76rem; opacity:0.86;" id="audioLabel"></div>
-            </div>
-            <button type="button" id="audioToggleBtn" class="play-fab m3-tap" aria-label="Play/Pause">
-              <span class="material-symbols-rounded filled" id="audioIcon">play_arrow</span>
+        <!-- MAIN SETTINGS VIEW -->
+        <div class="app-scroll" id="settingsMain">
+          <div class="settings-search">
+            <span class="material-symbols-rounded">search</span>
+            <span>Tìm kiếm trong SomethingOS...</span>
+          </div>
+
+          <div class="seg-group-title">ĐẶC QUYỀN SOMETHINGOS</div>
+          <div class="seg-list">
+            <button class="seg-item" onclick="openSettingsSub('tweaks')">
+              <div class="seg-icon" style="background:#7c3aed;"><span class="material-symbols-rounded">auto_awesome</span></div>
+              <div class="seg-info">
+                <div class="seg-title">SomethingOS Tweaks</div>
+                <div class="seg-desc">Boot animation, Play Integrity, AdBlock, Đèn pin</div>
+              </div>
+              <span class="material-symbols-rounded">chevron_right</span>
+            </button>
+            <button class="seg-item" onclick="openSettingsSub('style')">
+              <div class="seg-icon" style="background:#ec4899;"><span class="material-symbols-rounded">palette</span></div>
+              <div class="seg-info">
+                <div class="seg-title">Hình nền & Material 3 Expressive</div>
+                <div class="seg-desc">Dynamic Color, chế độ sáng/tối</div>
+              </div>
+              <span class="material-symbols-rounded">chevron_right</span>
             </button>
           </div>
-          <canvas id="audioWavyCanvas"></canvas>
+
+          <div class="seg-group-title">HỆ THỐNG & KẾT NỐI</div>
+          <div class="seg-list">
+            <div class="seg-item">
+              <div class="seg-icon" style="background:#0ea5e9;"><span class="material-symbols-rounded">wifi</span></div>
+              <div class="seg-info"><div class="seg-title">Mạng & Internet</div><div class="seg-desc">Something_5G • DNS Bảo mật</div></div>
+              <div class="m3-switch on" onclick="this.classList.toggle('on')"></div>
+            </div>
+            <div class="seg-item">
+              <div class="seg-icon" style="background:#10b981;"><span class="material-symbols-rounded">battery_charging_full</span></div>
+              <div class="seg-info"><div class="seg-title">Pin thích ứng</div><div class="seg-desc">94% • Còn khoảng 1 ngày 4 giờ</div></div>
+            </div>
+            <button class="seg-item" onclick="openSettingsSub('about')">
+              <div class="seg-icon" style="background:#f59e0b;"><span class="material-symbols-rounded">info</span></div>
+              <div class="seg-info">
+                <div class="seg-title">Giới thiệu điện thoại</div>
+                <div class="seg-desc">SomethingOS 2.5 • Android 16 QPR1</div>
+              </div>
+              <span class="material-symbols-rounded">chevron_right</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- SUBVIEW: SOMETHINGOS TWEAKS -->
+        <div class="app-scroll" id="settingsTweaks" style="display:none;">
+          <div class="seg-group-title">TÙY CHỈNH HỆ THỐNG</div>
+          <div class="seg-list">
+            <button class="seg-item" onclick="playBootAnimation()">
+              <div class="seg-icon" style="background:#8b5cf6;"><span class="material-symbols-rounded">animation</span></div>
+              <div class="seg-info">
+                <div class="seg-title">Xem trước Boot Animation</div>
+                <div class="seg-desc">Hiệu ứng biến hình đa giác SomethingOS Fox</div>
+              </div>
+              <span class="material-symbols-rounded">play_arrow</span>
+            </button>
+            <div class="seg-item">
+              <div class="seg-icon" style="background:#22c55e;"><span class="material-symbols-rounded">verified_user</span></div>
+              <div class="seg-info"><div class="seg-title">Play Integrity Spoof</div><div class="seg-desc">Vượt qua Strong Integrity tự động</div></div>
+              <div class="m3-switch on" onclick="this.classList.toggle('on'); showToast('Đã cập nhật Play Integrity');"></div>
+            </div>
+            <div class="seg-item">
+              <div class="seg-icon" style="background:#ef4444;"><span class="material-symbols-rounded">block</span></div>
+              <div class="seg-info"><div class="seg-title">Chặn quảng cáo hệ thống</div><div class="seg-desc">Lọc host quảng cáo qua nhân AOSPA</div></div>
+              <div class="m3-switch on" onclick="this.classList.toggle('on')"></div>
+            </div>
+            <div class="seg-item">
+              <div class="seg-icon" style="background:#06b6d4;"><span class="material-symbols-rounded">gesture</span></div>
+              <div class="seg-info"><div class="seg-title">Predictive Back Gesture</div><div class="seg-desc">Hoạt ảnh lò xo khi vuốt quay lại</div></div>
+              <div class="m3-switch on" onclick="this.classList.toggle('on')"></div>
+            </div>
+          </div>
+
+          <div class="seg-group-title">CƯỜNG ĐỘ ĐÈN PIN (FLASHLIGHT)</div>
+          <div class="lab-card">
+            <div class="m3e-slider-wrap" style="margin-bottom:0;">
+              <div class="m3e-slider-fill" id="flashFill" style="width:60%;"></div>
+              <span class="material-symbols-rounded m3e-slider-icon">flashlight_on</span>
+              <input type="range" min="10" max="100" value="60" class="m3e-range-input" oninput="document.getElementById('flashFill').style.width=this.value+'%'" />
+            </div>
+          </div>
+        </div>
+
+        <!-- SUBVIEW: WALLPAPER & STYLE -->
+        <div class="app-scroll" id="settingsStyle" style="display:none;">
+          <div class="lab-card">
+            <h3>Dynamic Color Seed</h3>
+            <p>Chọn tông màu chủ đạo theo chuẩn Material 3 Expressive</p>
+            <div class="btn-group">
+              <button class="grp-btn" onclick="setTheme('violet')">Tím</button>
+              <button class="grp-btn" onclick="setTheme('coral')">San hô</button>
+              <button class="grp-btn" onclick="setTheme('mint')">Bạc hà</button>
+              <button class="grp-btn" onclick="setTheme('cyan')">Xanh</button>
+              <button class="grp-btn" onclick="setTheme('mono')">Mono</button>
+            </div>
+          </div>
+          <div class="seg-list">
+            <div class="seg-item">
+              <div class="seg-icon" style="background:#6366f1;"><span class="material-symbols-rounded">contrast</span></div>
+              <div class="seg-info"><div class="seg-title">Chế độ tối (Dark Mode)</div><div class="seg-desc">Chuyển đổi nền tương phản Expressive</div></div>
+              <div class="m3-switch on" id="settingsDarkSwitch" onclick="toggleDarkMode()"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- SUBVIEW: ABOUT -->
+        <div class="app-scroll" id="settingsAbout" style="display:none;">
+          <div class="lab-card" style="text-align:center;padding:24px 18px;">
+            <div style="font-family:var(--font-display);font-size:28px;font-weight:700;color:var(--md-primary);">SomethingOS 2.5</div>
+            <div style="font-size:13px;color:var(--md-on-surface-variant);margin-top:4px;">Phiên bản Material 3 Expressive • Android 16 QPR1</div>
+          </div>
+          <div class="seg-list">
+            <div class="seg-item"><div class="seg-info"><div class="seg-title">Cơ sở mã nguồn</div><div class="seg-desc">AOSPA / Android 16 Expressive UI</div></div></div>
+            <div class="seg-item"><div class="seg-info"><div class="seg-title">Trạng thái SELinux</div><div class="seg-desc">Enforcing • Play Integrity Pass</div></div></div>
+            <div class="seg-item"><div class="seg-info"><div class="seg-title">Phiên bản Kernel</div><div class="seg-desc">6.1.99-Something-Expressive+</div></div></div>
+          </div>
         </div>
       </section>
 
-      <!-- 5. SKILLS CHIPS -->
-      <section data-cat="links" class="m3-card marquee-card col-12 reveal" style="--d:5">
-        <div class="label-cap">
-          <span class="material-symbols-rounded" style="font-size:16px;">palette</span>
-          <span data-i18n="secSkills"></span>
+      <!-- =========================================================
+           APP 2: MATERIAL 3 EXPRESSIVE LAB
+      ========================================================= -->
+      <section class="app-window" id="labApp">
+        <div class="app-topbar">
+          <button class="back-btn" onclick="closeAllApps()"><span class="material-symbols-rounded">arrow_back</span></button>
+          <div class="app-title-large">M3 Expressive Lab</div>
         </div>
-        <div class="chips-wrap">
-          <span class="m3-chip"><span class="material-symbols-rounded">design_services</span>Figma</span>
-          <span class="m3-chip"><span class="material-symbols-rounded">layers</span>Material 3 Expressive</span>
-          <span class="m3-chip"><span class="material-symbols-rounded">animation</span>Motion UI</span>
-          <span class="m3-chip"><span class="material-symbols-rounded">code_blocks</span>React / Next.js</span>
-          <span class="m3-chip"><span class="material-symbols-rounded">bolt</span>TypeScript</span>
-          <span class="m3-chip"><span class="material-symbols-rounded">smartphone</span>Flutter</span>
-          <span class="m3-chip"><span class="material-symbols-rounded">brush</span>CSS Architecture</span>
+        <div class="app-scroll">
+          <!-- 1. Morphing Loading Indicator -->
+          <div class="lab-card" style="display:flex;align-items:center;justify-content:space-between;">
+            <div>
+              <h3>Morphing Loading Indicator</h3>
+              <p style="margin-bottom:0;">Thay thế vòng xoay cũ bằng đa giác biến hình</p>
+            </div>
+            <div style="width:58px;height:58px;border-radius:999px;background:var(--md-primary-container);color:var(--md-on-primary-container);display:flex;align-items:center;justify-content:center;">
+              <svg width="36" height="36" viewBox="0 0 100 100">
+                <path id="labMorphShape" fill="currentColor" d="M50,6 L88,28 L88,72 L50,94 L12,72 L12,28 Z"></path>
+              </svg>
+            </div>
+          </div>
+
+          <!-- 2. Split Button -->
+          <div class="lab-card">
+            <h3>Split Button</h3>
+            <p>Hành động chính kết hợp menu phụ tách rời mềm mại</p>
+            <div class="split-btn-wrap">
+              <button class="split-lead" onclick="showToast('Đã thực hiện: Xuất bản ngay!')">
+                <span class="material-symbols-rounded" style="font-size:18px;">rocket_launch</span>
+                <span>Xuất bản</span>
+              </button>
+              <button class="split-trail" id="splitTrailBtn" onclick="toggleSplitMenu()">
+                <span class="material-symbols-rounded">keyboard_arrow_down</span>
+              </button>
+              <div class="split-menu" id="splitMenu">
+                <button onclick="showToast('Đã lưu bản nháp'); toggleSplitMenu(false);">Lưu bản nháp</button>
+                <button onclick="showToast('Đã hẹn giờ đăng'); toggleSplitMenu(false);">Hẹn giờ đăng</button>
+                <button onclick="showToast('Đã sao chép liên kết'); toggleSplitMenu(false);">Chia sẻ liên kết</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- 3. Connected Button Group -->
+          <div class="lab-card">
+            <h3>Connected Button Group</h3>
+            <p>Nút được chọn tự động giãn nở và bo tròn (Shape Morphing)</p>
+            <div class="btn-group" id="labBtnGroup">
+              <button class="grp-btn" onclick="selectGroupBtn(this)">Ngày</button>
+              <button class="grp-btn selected" onclick="selectGroupBtn(this)">Tuần</button>
+              <button class="grp-btn" onclick="selectGroupBtn(this)">Tháng</button>
+            </div>
+          </div>
+
+          <!-- 4. Wavy Progress -->
+          <div class="lab-card">
+            <h3>Wavy Progress Indicator</h3>
+            <p>Thanh tiến trình gợn sóng Expressive</p>
+            <svg width="100%" height="22" viewBox="0 0 300 22" preserveAspectRatio="none">
+              <path id="labWavePath" fill="none" stroke="var(--md-primary)" stroke-width="4" stroke-linecap="round" d="M0,11 L300,11" />
+            </svg>
+          </div>
+
+          <!-- 5. FAB Menu -->
+          <div class="lab-card" style="display:flex;justify-content:space-between;align-items:flex-end;">
+            <div>
+              <h3>Expressive FAB Menu</h3>
+              <p style="margin-bottom:0;">Chạm nút (+) để bung menu hành động nhanh</p>
+            </div>
+            <div class="fab-menu-area">
+              <div class="fab-sub-items" id="fabSubItems">
+                <button class="fab-sub-pill" onclick="showToast('Tạo ghi chú mới')"><span class="material-symbols-rounded" style="font-size:16px;">edit</span>Ghi chú</button>
+                <button class="fab-sub-pill" onclick="showToast('Quét mã QR')"><span class="material-symbols-rounded" style="font-size:16px;">qr_code_scanner</span>Quét QR</button>
+              </div>
+              <button class="fab-main" id="fabMainBtn" onclick="toggleFabMenu()">
+                <span class="material-symbols-rounded">add</span>
+              </button>
+            </div>
+          </div>
         </div>
       </section>
 
-      <!-- 6. PROJECTS -->
-      <article data-cat="projects" class="m3-card project-tile col-6 m3-tap reveal" style="--d:6" onclick="openProject('weather')">
-        <div class="project-visual vis-weather">
-          <svg class="vis-svg" viewBox="0 0 400 200" preserveAspectRatio="xMidYMid slice">
-            <circle cx="315" cy="56" r="46" fill="var(--primary)" opacity="0.35"/>
-            <path d="M125 162 Q140 112 185 118 Q215 84 255 106 Q292 108 296 162 Z" fill="#fff" opacity="0.5"/>
-            <rect x="26" y="24" width="124" height="78" rx="20" fill="var(--surface-lowest)" opacity="0.92"/>
-            <circle cx="52" cy="50" r="10" fill="var(--primary)"/>
-            <rect x="70" y="44" width="58" height="7" rx="3.5" fill="var(--on-surface)" opacity="0.6"/>
+      <!-- =========================================================
+           APP 3: SOMETHING MUSIC
+      ========================================================= -->
+      <section class="app-window" id="musicApp">
+        <div class="app-topbar">
+          <button class="back-btn" onclick="closeAllApps()"><span class="material-symbols-rounded">arrow_back</span></button>
+          <div class="app-title-large">Something Music</div>
+        </div>
+        <div class="app-scroll" style="display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;padding-top:16px;">
+          <div style="width:220px;height:220px;border-radius:42px;background:linear-gradient(135deg,var(--md-primary),var(--md-tertiary));display:flex;align-items:center;justify-content:center;color:var(--md-on-primary);box-shadow:0 20px 50px rgba(0,0,0,0.3);">
+            <span class="material-symbols-rounded" style="font-size:84px;">album</span>
+          </div>
+          <div style="text-align:center;">
+            <div style="font-size:22px;font-weight:800;" id="appTrackTitle">Expressive Daydream</div>
+            <div style="font-size:14px;color:var(--md-on-surface-variant);margin-top:4px;">Something Beats • Spatial Audio</div>
+          </div>
+          <svg width="100%" height="24" viewBox="0 0 300 24" preserveAspectRatio="none">
+            <path id="appWavePath" fill="none" stroke="var(--md-primary)" stroke-width="4.5" stroke-linecap="round" d="M0,12 L300,12" />
           </svg>
-          <span class="tonal-tag">UI Kit • Open Source</span>
-          <span class="tonal-tag" data-i18n="projDetailBtn"></span>
+          <div style="display:flex;align-items:center;gap:18px;">
+            <button class="back-btn" style="width:52px;height:52px;" onclick="switchTrack(-1)"><span class="material-symbols-rounded">skip_previous</span></button>
+            <button class="play-morph-btn playing" id="appPlayBtn" style="width:68px;height:68px;" onclick="togglePlay()">
+              <span class="material-symbols-rounded" style="font-size:32px;" id="appPlayIcon">pause</span>
+            </button>
+            <button class="back-btn" style="width:52px;height:52px;" onclick="switchTrack(1)"><span class="material-symbols-rounded">skip_next</span></button>
+          </div>
         </div>
-        <div>
-          <h3 style="font-family:var(--font-display); font-size:1.12rem; font-weight:800;">Material Weather App</h3>
-          <p style="font-size:0.86rem; color:var(--on-surface-variant); margin-top:4px;" data-i18n="proj1Desc"></p>
-        </div>
-      </article>
+      </section>
 
-      <article data-cat="projects" class="m3-card project-tile col-6 m3-tap reveal" style="--d:7" onclick="openProject('focus')">
-        <div class="project-visual vis-focus">
-          <svg class="vis-svg" viewBox="0 0 400 200" preserveAspectRatio="xMidYMid slice">
-            <circle cx="295" cy="96" r="64" fill="none" stroke="var(--primary)" stroke-width="11" opacity="0.22"/>
-            <circle cx="295" cy="96" r="64" fill="none" stroke="var(--primary)" stroke-width="11" stroke-dasharray="260 420" stroke-linecap="round" opacity="0.88"/>
-            <text x="295" y="104" text-anchor="middle" font-family="JetBrains Mono, monospace" font-weight="700" font-size="22" fill="var(--on-secondary-container)">25:00</text>
-            <rect x="28" y="36" width="136" height="22" rx="11" fill="var(--surface-lowest)" opacity="0.9"/>
-            <rect x="28" y="68" width="102" height="22" rx="11" fill="var(--primary)" opacity="0.38"/>
-          </svg>
-          <span class="tonal-tag">Web App • 15k+ Users</span>
-          <span class="tonal-tag" data-i18n="projDetailBtn"></span>
+      <!-- =========================================================
+           APP 4: CLOCK & STOPWATCH
+      ========================================================= -->
+      <section class="app-window" id="clockApp">
+        <div class="app-topbar">
+          <button class="back-btn" onclick="closeAllApps()"><span class="material-symbols-rounded">arrow_back</span></button>
+          <div class="app-title-large">Đồng hồ</div>
         </div>
-        <div>
-          <h3 style="font-family:var(--font-display); font-size:1.12rem; font-weight:800;">FocusFlow Pomodoro</h3>
-          <p style="font-size:0.86rem; color:var(--on-surface-variant); margin-top:4px;" data-i18n="proj2Desc"></p>
+        <div class="app-scroll" style="display:flex;flex-direction:column;align-items:center;gap:22px;padding-top:24px;">
+          <div style="width:230px;height:230px;border-radius:64px;background:var(--md-primary-container);color:var(--md-on-primary-container);display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:0 16px 40px rgba(0,0,0,0.2);">
+            <span style="font-size:12px;font-weight:700;opacity:0.75;">BẤM GIỜ</span>
+            <div id="stopwatchDisplay" style="font-family:var(--font-display);font-size:44px;font-weight:700;">00:00.0</div>
+          </div>
+          <div style="display:flex;gap:12px;">
+            <button class="split-lead" style="border-radius:999px;padding:0 26px;" id="swToggleBtn" onclick="toggleStopwatch()">Bắt đầu</button>
+            <button class="back-btn" style="width:46px;height:46px;" onclick="resetStopwatch()"><span class="material-symbols-rounded">refresh</span></button>
+          </div>
         </div>
-      </article>
-    </div>
+      </section>
 
-    <footer class="footer reveal" style="--d:8">
-      <div data-i18n="footerCredit"></div>
-      <div class="footer-pills">
-        <button type="button" id="footerLangBtn" class="engine-pill m3-tap">
-          <span class="material-symbols-rounded" style="font-size:15px; color:var(--primary);">translate</span>
-          <span data-i18n="footerLangBtn"></span>
-        </button>
-        <button type="button" id="reopenCookieBtn" class="engine-pill m3-tap">
-          <span class="material-symbols-rounded filled" style="font-size:15px; color:var(--primary);">cookie</span>
-          <span data-i18n="footerCookie"></span>
-        </button>
-        <button type="button" id="replaySplashBtn" class="engine-pill m3-tap">
-          <span class="material-symbols-rounded" style="font-size:15px; color:var(--primary);">replay</span>
-          <span data-i18n="footerReplay"></span>
-        </button>
-      </div>
-    </footer>
-  </main>
-
-  <!-- MODAL 0: LANGUAGE PICKER (CHUẨN MATERIAL DESIGN 3) -->
-  <div class="modal-backdrop" id="langModal" role="dialog" aria-modal="true">
-    <div class="modal-sheet">
-      <div style="display:flex; justify-content:space-between; align-items:center;">
-        <div>
-          <h2 style="font-family:var(--font-display); font-size:1.3rem; font-weight:800;" data-i18n="langModalTitle"></h2>
-          <p style="font-size:0.8rem; color:var(--on-surface-variant);" data-i18n="langModalSub"></p>
+      <!-- VOLUME PANEL -->
+      <div class="volume-panel" id="volumePanel">
+        <span class="material-symbols-rounded" style="color:var(--md-primary);font-size:20px;">volume_up</span>
+        <div class="vol-track">
+          <div class="vol-fill" id="volFill" style="height:68%;"></div>
         </div>
-        <button type="button" class="icon-btn m3-tap" onclick="closeModal('langModal')" aria-label="Close">
-          <span class="material-symbols-rounded">close</span>
-        </button>
+        <span class="vol-pct" id="volPct">68%</span>
       </div>
 
-      <div class="lang-list" id="langList">
-        <button type="button" class="lang-option m3-tap" data-lang="vi">
-          <div class="lang-option-left">
-            <span class="lang-code-badge">VI</span>
-            <div>
-              <div style="font-weight:700; font-size:0.95rem;">Tiếng Việt</div>
-              <div style="font-size:0.76rem; opacity:0.78;">Việt Nam • ?lang=vi</div>
-            </div>
-          </div>
-          <span class="material-symbols-rounded lang-check">check_circle</span>
-        </button>
-
-        <button type="button" class="lang-option m3-tap" data-lang="en">
-          <div class="lang-option-left">
-            <span class="lang-code-badge">EN</span>
-            <div>
-              <div style="font-weight:700; font-size:0.95rem;">English</div>
-              <div style="font-size:0.76rem; opacity:0.78;">International • ?lang=en</div>
-            </div>
-          </div>
-          <span class="material-symbols-rounded lang-check">check_circle</span>
-        </button>
-
-        <button type="button" class="lang-option m3-tap" data-lang="ja">
-          <div class="lang-option-left">
-            <span class="lang-code-badge">JA</span>
-            <div>
-              <div style="font-weight:700; font-size:0.95rem;">日本語</div>
-              <div style="font-size:0.76rem; opacity:0.78;">Japanese • ?lang=ja</div>
-            </div>
-          </div>
-          <span class="material-symbols-rounded lang-check">check_circle</span>
-        </button>
-
-        <button type="button" class="lang-option m3-tap" data-lang="ko">
-          <div class="lang-option-left">
-            <span class="lang-code-badge">KO</span>
-            <div>
-              <div style="font-weight:700; font-size:0.95rem;">한국어</div>
-              <div style="font-size:0.76rem; opacity:0.78;">Korean • ?lang=ko</div>
-            </div>
-          </div>
-          <span class="material-symbols-rounded lang-check">check_circle</span>
-        </button>
-      </div>
-
-      <button type="button" id="copyLangUrlBtn" class="btn-m3 btn-tonal m3-tap" style="width:100%;">
-        <span class="material-symbols-rounded" style="font-size:18px;">link</span>
-        <span data-i18n="copyLangUrl"></span>
-      </button>
-    </div>
-  </div>
-
-  <!-- MODAL 1: QR -->
-  <div class="modal-backdrop" id="qrModal" role="dialog" aria-modal="true">
-    <div class="modal-sheet" style="max-width:340px; text-align:center;">
-      <span class="material-symbols-rounded filled" style="font-size:30px; color:var(--primary)">qr_code_scanner</span>
-      <h2 style="font-family:var(--font-display); font-size:1.25rem; font-weight:800; margin-top:6px;" data-i18n="qrTitle"></h2>
-      <div class="qr-card">
-        <svg viewBox="0 0 100 100" width="146" height="146" fill="#1B1822">
-          <path d="M10,10 h26 v26 h-26 z M16,16 v14 h14 v-14 z M20,20 h6 v6 h-6 z"/>
-          <path d="M64,10 h26 v26 h-26 z M70,16 v14 h14 v-14 z M74,20 h6 v6 h-6 z"/>
-          <path d="M10,64 h26 v26 h-26 z M16,70 v14 h14 v-14 z M20,74 h6 v6 h-6 z"/>
-          <rect x="42" y="10" width="6" height="6" rx="2"/><rect x="52" y="10" width="6" height="6" rx="2"/>
-          <rect x="42" y="22" width="16" height="6" rx="2"/><rect x="42" y="34" width="6" height="12" rx="2"/>
-          <rect x="10" y="44" width="14" height="6" rx="2"/><rect x="30" y="44" width="8" height="12" rx="2"/>
-          <rect x="52" y="42" width="12" height="12" rx="3"/><rect x="70" y="42" width="8" height="6" rx="2"/>
-          <rect x="84" y="44" width="6" height="16" rx="2"/><rect x="44" y="60" width="10" height="6" rx="2"/>
-          <rect x="64" y="64" width="10" height="10" rx="3"/><rect x="80" y="66" width="10" height="6" rx="2"/>
-          <rect x="42" y="74" width="16" height="6" rx="2"/><rect x="64" y="80" width="8" height="10" rx="2"/>
-          <rect x="78" y="80" width="12" height="10" rx="2"/><rect x="46" y="84" width="10" height="6" rx="2"/>
+      <!-- BOOT ANIMATION OVERLAY -->
+      <div class="boot-overlay" id="bootOverlay">
+        <svg width="72" height="72" viewBox="0 0 100 100">
+          <path id="bootMorphShape" fill="var(--md-primary)" d="M50,6 L88,28 L88,72 L50,94 L12,72 L12,28 Z"></path>
         </svg>
+        <div style="font-family:var(--font-display);font-size:22px;font-weight:700;letter-spacing:0.06em;">SomethingOS</div>
+        <div style="font-size:12px;opacity:0.65;">Powered by Material 3 Expressive</div>
       </div>
-      <button type="button" class="btn-m3 btn-primary m3-tap" style="width:100%" onclick="closeModal('qrModal')" data-i18n="closeBtn"></button>
+
+      <!-- SNACKBAR -->
+      <div class="snackbar" id="snackbar">Thông báo</div>
+
+      <!-- GESTURE HOME BAR -->
+      <div class="gesture-bar-wrap" onclick="goHome()" title="Vuốt/Chạm để về Màn hình chính">
+        <div class="gesture-bar"></div>
+      </div>
     </div>
-  </div>
-
-  <!-- MODAL 2: CONTACT + GOOGLE RECAPTCHA -->
-  <div class="modal-backdrop" id="contactModal" role="dialog" aria-modal="true">
-    <div class="modal-sheet">
-      <div style="display:flex; justify-content:space-between; align-items:center;">
-        <div>
-          <h2 style="font-family:var(--font-display); font-size:1.3rem; font-weight:800;" data-i18n="contactTitle"></h2>
-          <p style="font-size:0.8rem; color:var(--on-surface-variant);" data-i18n="contactSub"></p>
-        </div>
-        <button type="button" class="icon-btn m3-tap" onclick="closeModal('contactModal')" aria-label="Close">
-          <span class="material-symbols-rounded">close</span>
-        </button>
-      </div>
-
-      <div class="topic-chips" id="topicChips">
-        <button type="button" class="topic-chip selected" data-topic-idx="0"></button>
-        <button type="button" class="topic-chip" data-topic-idx="1"></button>
-        <button type="button" class="topic-chip" data-topic-idx="2"></button>
-      </div>
-
-      <form id="contactForm" class="m3-form">
-        <div>
-          <label class="m3-field-label" for="senderName" data-i18n="lblName"></label>
-          <input class="m3-input" id="senderName" type="text" required />
-        </div>
-        <div>
-          <label class="m3-field-label" for="senderEmail" data-i18n="lblEmail"></label>
-          <input class="m3-input" id="senderEmail" type="email" placeholder="name@example.com" required />
-        </div>
-        <div>
-          <label class="m3-field-label" for="senderMsg" data-i18n="lblMsg"></label>
-          <textarea class="m3-textarea" id="senderMsg" required></textarea>
-        </div>
-
-        <div class="recaptcha-shell" id="recaptchaShell">
-          <div class="recaptcha-scale-wrap" id="recaptchaMount"></div>
-        </div>
-
-        <div style="display:flex; gap:8px; margin-top:4px;">
-          <button type="submit" class="btn-m3 btn-primary m3-tap" style="flex:1">
-            <span class="material-symbols-rounded">send</span>
-            <span data-i18n="submitContact"></span>
-          </button>
-          <button type="button" class="btn-m3 btn-tonal m3-tap" onclick="copyEmailAndClose()">
-            <span class="material-symbols-rounded">content_copy</span>
-          </button>
-        </div>
-      </form>
-    </div>
-  </div>
-
-  <!-- MODAL 3: PROJECT DETAIL -->
-  <div class="modal-backdrop" id="projectModal" role="dialog" aria-modal="true">
-    <div class="modal-sheet">
-      <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:12px;">
-        <div>
-          <span id="projTag" style="font-size:0.74rem; font-weight:700; color:var(--primary); text-transform:uppercase;">Case Study</span>
-          <h2 id="projTitle" style="font-family:var(--font-display); font-size:1.35rem; font-weight:800; margin-top:2px;">Project</h2>
-        </div>
-        <button type="button" class="icon-btn m3-tap" onclick="closeModal('projectModal')" aria-label="Close">
-          <span class="material-symbols-rounded">close</span>
-        </button>
-      </div>
-      <p id="projDesc" style="font-size:0.9rem; color:var(--on-surface-variant); margin-top:10px;"></p>
-      <div id="projHighlights" style="margin:14px 0; padding:12px; border-radius:var(--r-md); background:var(--surface-low); font-size:0.84rem; display:flex; flex-direction:column; gap:5px;"></div>
-      <button type="button" class="btn-m3 btn-primary m3-tap" style="width:100%" onclick="closeModal('projectModal')" data-i18n="closeBtn"></button>
-    </div>
-  </div>
-
-  <!-- SNACKBAR -->
-  <div id="snackbar" class="snackbar" role="status" aria-live="polite">
-    <span class="material-symbols-rounded filled" style="font-size:18px;">check_circle</span>
-    <span id="snackbarText"></span>
   </div>
 
   <script>
-    /* ========================================================================
-       1. TỪ ĐIỂN ĐA NGÔN NGỮ (TỰ ÁP DỤNG KHI TRUY CẬP ?lang=vi|en|ja|ko)
-       ======================================================================== */
-    const I18N = {
-      vi: {
-        locale: 'vi-VN',
-        pageTitle: 'Nguyễn Minh Anh — Material Design 3 Expressive',
-        heroNameHTML: 'Nguyễn <span class="accent">Minh Anh</span>',
-        heroBadge: 'Material Design 3 Expressive',
-        heroBio: 'Product Designer & Creative Developer. Thiết kế giao diện mượt mà theo hệ thống Material Design 3 và chuyển động vật lý tự nhiên.',
-        heroLoc: 'TP. Hồ Chí Minh, VN',
-        statExp: 'Năm KN',
-        statProj: 'Dự án',
-        statUsers: 'Users',
-        ctaContact: 'Liên hệ hợp tác',
-        ctaShare: 'Chia sẻ',
-        navAll: 'Tất cả',
-        navLinks: 'Kết nối',
-        navProjects: 'Dự án',
-        navContact: 'Liên hệ',
-        featTitle: 'Portfolio & Design System 2026',
-        featSub: 'Bộ sưu tập giao diện, Component Material 3 Expressive & Motion UI',
-        secConnect: 'Kênh kết nối',
-        socGithub: '@minhanh-dev • Open Source',
-        socLinkedin: 'Hồ sơ năng lực & CV',
-        socInsta: 'Desk Setup & UI Shots',
-        socYt: 'Chia sẻ Figma & Motion',
-        secQuote: 'Triết lý thiết kế',
-        quoteText: '“Một giao diện xuất sắc phải mang lại cảm giác sống động, phản hồi tự nhiên và rõ ràng trong từng cú chạm.”',
-        audioIdle: 'Nhấn Play để nghe nhạc nền',
-        audioPlay: 'Đang phát hợp âm thư giãn...',
-        audioPause: 'Đã tạm dừng âm thanh',
-        secSkills: 'Chuyên môn & Công cụ',
-        projDetailBtn: 'Chi tiết ↗',
-        proj1Desc: 'Ứng dụng thời tiết thiết kế thuần Material You với bảng màu biến thiên theo nhiệt độ.',
-        proj2Desc: 'Không gian làm việc tập trung tối giản tích hợp âm thanh tự nhiên.',
-        footerCredit: 'Thiết kế thuần chuẩn <strong>Material Design 3 Expressive</strong>',
-        footerLangBtn: 'Ngôn ngữ (VI)',
-        footerCookie: 'Cài đặt Cookie',
-        footerReplay: 'Chạy lại 8s Cookie',
-        skipBtn: 'Bỏ qua →',
-        splashStages: [
-          'Đang chuẩn bị Cookie Material 3 Expressive...',
-          'Đang pha bảng màu động Material You...',
-          'Đang dựng các khối hình học M3...',
-          'Đang hoàn tất bảo mật Google reCAPTCHA...'
-        ],
-        splashDone: 'Hoàn tất 100%! Chào mừng bạn 🍪',
-        cookieTitle: 'Cookie & Trải nghiệm Material You',
-        cookieDesc: 'Trang dùng Cookie để lưu bảng màu, ngôn ngữ bạn chọn và bảo mật reCAPTCHA.',
-        ckEssTitle: 'Thiết yếu & Bảo mật',
-        ckEssSub: 'Google reCAPTCHA chống spam',
-        ckThemeTitle: 'Giao diện & Ngôn ngữ',
-        ckThemeSub: 'Nhớ màu sắc, Sáng/Tối & Ngôn ngữ',
-        ckStatTitle: 'Hiệu ứng & Tương tác',
-        ckStatSub: 'Lưu bộ đếm lượt Say Hi 👋',
-        ckAcceptAll: 'Chấp nhận tất cả',
-        ckSavePrefs: 'Lưu tùy chọn',
-        ckEssential: 'Chỉ cần thiết',
-        ckCustomize: 'Tùy chỉnh',
-        ckCollapse: 'Thu gọn',
-        toastCkAll: 'Đã chấp nhận Cookie Material Design 3 🍪',
-        toastCkEss: 'Đã chỉ lưu Cookie thiết yếu 🍪',
-        langModalTitle: 'Chọn ngôn ngữ',
-        langModalSub: 'Áp dụng tức thì hoặc sao chép link kèm ?lang=',
-        copyLangUrl: 'Sao chép link kèm ngôn ngữ này',
-        toastLangCopied: 'Đã sao chép link ngôn ngữ: ',
-        toastLangChanged: 'Đã chuyển sang Tiếng Việt',
-        qrTitle: 'Quét mã mở Bio',
-        closeBtn: 'Đóng',
-        contactTitle: 'Gửi tin nhắn',
-        contactSub: 'Xác thực Google reCAPTCHA trước khi gửi',
-        topics: ['Thiết kế UI/UX', 'Web App', 'Design System'],
-        lblName: 'Tên của bạn',
-        phName: 'Ví dụ: Hoàng Nam',
-        lblEmail: 'Email liên hệ',
-        lblMsg: 'Nội dung tin nhắn',
-        phMsg: 'Mô tả yêu cầu của bạn...',
-        submitContact: 'Xác nhận & Gửi',
-        fileNotice: '<strong>Google reCAPTCHA v2</strong> đã sẵn sàng.<br/>Khi mở qua GitHub Pages (<code>https://</code>), widget sẽ tự động hiện lên.',
-        toastRecaptchaLoading: 'reCAPTCHA đang tải, vui lòng đợi chút.',
-        toastRecaptchaCheck: 'Vui lòng tích vào ô "Tôi không phải là người máy"!',
-        toastSent: 'Đã xác thực & gửi tin nhắn về ',
-        toastWave: 'Xin chào! Rất vui được kết nối 👋',
-        toastCopiedEmail: 'Đã sao chép: hello@minhanh.dev',
-        toastCopiedLink: 'Đã sao chép liên kết Bio!',
-        projects: {
-          portfolio: {
-            tag: 'Featured Showcase • 2026',
-            title: 'Portfolio & Design System 2026',
-            desc: 'Hệ thống thiết kế toàn diện xây dựng thuần chuẩn Material 3 Expressive.',
-            points: ['✓ Dynamic Color tự động theo màu chủ đạo', '✓ Bộ tải biến hình M3 & đường load lượn sóng', '✓ Hỗ trợ đa ngôn ngữ tự động qua URL']
-          },
-          weather: {
-            tag: 'UI Kit • Open Source',
-            title: 'Material Weather App',
-            desc: 'Ứng dụng thời tiết với bảng màu biến thiên theo nhiệt độ và thời gian trong ngày.',
-            points: ['✓ Hơn 2.400 lượt sao trên GitHub', '✓ Biểu đồ nhiệt độ trực quan', '✓ Hỗ trợ Widget màn hình chính']
-          },
-          focus: {
-            tag: 'Web App • 15k+ Users',
-            title: 'FocusFlow Pomodoro',
-            desc: 'Công cụ làm việc sâu tối giản tích hợp âm thanh nền tập trung.',
-            points: ['✓ 15.000+ người dùng hàng tháng', '✓ Thống kê hiệu suất làm việc', '✓ Hoạt động ngoại tuyến (PWA)']
-          }
-        }
-      },
-      en: {
-        locale: 'en-US',
-        pageTitle: 'Minh Anh Nguyen — Material Design 3 Expressive',
-        heroNameHTML: 'Minh Anh <span class="accent">Nguyen</span>',
-        heroBadge: 'Material Design 3 Expressive',
-        heroBio: 'Product Designer & Creative Developer. Crafting tactile interfaces with Material Design 3 and natural spring motion.',
-        heroLoc: 'Ho Chi Minh City, VN',
-        statExp: 'Years Exp',
-        statProj: 'Projects',
-        statUsers: 'Users',
-        ctaContact: 'Work with me',
-        ctaShare: 'Share',
-        navAll: 'All',
-        navLinks: 'Links',
-        navProjects: 'Projects',
-        navContact: 'Contact',
-        featTitle: 'Portfolio & Design System 2026',
-        featSub: 'Curated UI/UX Case Studies, Material 3 Expressive Kit & Motion UI',
-        secConnect: 'Connect',
-        socGithub: '@minhanh-dev • Open Source',
-        socLinkedin: 'Experience & Resume',
-        socInsta: 'Desk Setup & UI Shots',
-        socYt: 'Figma & Motion Tips',
-        secQuote: 'Design Philosophy',
-        quoteText: '“Great interfaces don’t just look refined—they feel alive, responsive, and effortless at every touch.”',
-        audioIdle: 'Tap Play for ambient synth',
-        audioPlay: 'Playing relaxing chords...',
-        audioPause: 'Audio paused',
-        secSkills: 'Skills & Stack',
-        projDetailBtn: 'Details ↗',
-        proj1Desc: 'Pure Material You weather app with temperature-adaptive dynamic palettes.',
-        proj2Desc: 'Minimalist deep-focus workspace with ambient soundscapes.',
-        footerCredit: 'Built with <strong>Material Design 3 Expressive</strong>',
-        footerLangBtn: 'Language (EN)',
-        footerCookie: 'Cookie Settings',
-        footerReplay: 'Replay 8s Cookie',
-        skipBtn: 'Skip →',
-        splashStages: [
-          'Baking Material 3 Expressive Cookie...',
-          'Generating Material You Dynamic Colors...',
-          'Shaping M3 Expressive Geometry...',
-          'Finalizing Google reCAPTCHA Security...'
-        ],
-        splashDone: '100% Ready! Welcome 🍪',
-        cookieTitle: 'Cookies & Material You Experience',
-        cookieDesc: 'We use cookies to save your color palette, language preference, and reCAPTCHA protection.',
-        ckEssTitle: 'Essential & Security',
-        ckEssSub: 'Google reCAPTCHA anti-spam',
-        ckThemeTitle: 'Theme & Language',
-        ckThemeSub: 'Remember colors, Dark/Light & Language',
-        ckStatTitle: 'Effects & Interactions',
-        ckStatSub: 'Save Say Hi 👋 counter',
-        ckAcceptAll: 'Accept all',
-        ckSavePrefs: 'Save preferences',
-        ckEssential: 'Essential only',
-        ckCustomize: 'Customize',
-        ckCollapse: 'Collapse',
-        toastCkAll: 'Accepted Material Design 3 Cookies 🍪',
-        toastCkEss: 'Saved essential cookies only 🍪',
-        langModalTitle: 'Choose Language',
-        langModalSub: 'Applies instantly or copy a direct ?lang= link',
-        copyLangUrl: 'Copy link with this language',
-        toastLangCopied: 'Copied language URL: ',
-        toastLangChanged: 'Switched to English',
-        qrTitle: 'Scan to open Bio',
-        closeBtn: 'Close',
-        contactTitle: 'Send a Message',
-        contactSub: 'Verify Google reCAPTCHA before sending',
-        topics: ['UI/UX Design', 'Web App', 'Design System'],
-        lblName: 'Your Name',
-        phName: 'e.g. Alex Taylor',
-        lblEmail: 'Your Email',
-        lblMsg: 'Message',
-        phMsg: 'Tell me briefly about your project...',
-        submitContact: 'Verify & Send',
-        fileNotice: '<strong>Google reCAPTCHA v2</strong> is ready.<br/>Open via GitHub Pages (<code>https://</code>) to display the live widget.',
-        toastRecaptchaLoading: 'reCAPTCHA is loading, please wait.',
-        toastRecaptchaCheck: 'Please check "I\'m not a robot" first!',
-        toastSent: 'Verified & sent inquiry about ',
-        toastWave: 'Hey there! Thanks for stopping by 👋',
-        toastCopiedEmail: 'Copied: hello@minhanh.dev',
-        toastCopiedLink: 'Bio link copied!',
-        projects: {
-          portfolio: {
-            tag: 'Featured Showcase • 2026',
-            title: 'Portfolio & Design System 2026',
-            desc: 'End-to-end design system built strictly on Material 3 Expressive guidelines.',
-            points: ['✓ Live Material You Dynamic Color Engine', '✓ M3 Shape-Morphing & Wavy Progress Bar', '✓ Instant Multi-Language URL Access']
-          },
-          weather: {
-            tag: 'UI Kit • Open Source',
-            title: 'Material Weather App',
-            desc: 'Weather companion adapting its tonal palette to real-time climate & daylight.',
-            points: ['✓ 2,400+ Stars on GitHub', '✓ Smooth hourly temperature charts', '✓ Adaptive home screen widgets']
-          },
-          focus: {
-            tag: 'Web App • 15k+ Users',
-            title: 'FocusFlow Pomodoro',
-            desc: 'Distraction-free focus timer paired with procedural ambient audio.',
-            points: ['✓ 15,000+ monthly active users', '✓ Weekly productivity insights', '✓ Offline-ready PWA support']
-          }
-        }
-      },
-      ja: {
-        locale: 'ja-JP',
-        pageTitle: 'ミン・アン — Material Design 3 Expressive',
-        heroNameHTML: 'グエン <span class="accent">ミン・アン</span>',
-        heroBadge: 'Material Design 3 Expressive',
-        heroBio: 'Product Designer & Creative Developer。Material Design 3 と自然なスプリングモーションで心地よいWeb体験を創ります。',
-        heroLoc: 'ホーチミン市, ベトナム',
-        statExp: '経験年数',
-        statProj: '制作実績',
-        statUsers: '利用者',
-        ctaContact: 'お問い合わせ',
-        ctaShare: '共有',
-        navAll: 'すべて',
-        navLinks: 'リンク',
-        navProjects: '実績',
-        navContact: '連絡',
-        featTitle: 'Portfolio & Design System 2026',
-        featSub: 'UI/UXケーススタディ、Material 3 Expressive コンポーネント集',
-        secConnect: 'SNS・リンク',
-        socGithub: '@minhanh-dev • OSS',
-        socLinkedin: '職務経歴・CV',
-        socInsta: 'デスク環境・UI',
-        socYt: 'Figma・モーション解説',
-        secQuote: 'デザイン哲学',
-        quoteText: '「優れたUIは美しいだけでなく、触れるたびに生き生きと自然に反応するものです。」',
-        audioIdle: '再生してアンビエント音を聴く',
-        audioPlay: 'リラックスBGMを再生中...',
-        audioPause: '一時停止中',
-        secSkills: 'スキル・ツール',
-        projDetailBtn: '詳細 ↗',
-        proj1Desc: '気温に合わせて配色がダイナミックに変化するMaterial You天気アプリ。',
-        proj2Desc: '環境音とともに集中できるミニマルなポモドーロ作業スペース。',
-        footerCredit: '<strong>Material Design 3 Expressive</strong> 準拠デザイン',
-        footerLangBtn: '言語 (JA)',
-        footerCookie: 'Cookie 設定',
-        footerReplay: '8秒ロード再生',
-        skipBtn: 'スキップ →',
-        splashStages: [
-          'Material 3 Expressive Cookie を準備中...',
-          'Material You ダイナミックカラー生成中...',
-          'M3 ジオメトリを構築中...',
-          'Google reCAPTCHA セキュリティ確認中...'
-        ],
-        splashDone: '100% 完了！ようこそ 🍪',
-        cookieTitle: 'Cookie と Material You 設定',
-        cookieDesc: 'カラーテーマ・言語設定の保存および reCAPTCHA セキュリティに Cookie を使用します。',
-        ckEssTitle: '必須・セキュリティ',
-        ckEssSub: 'Google reCAPTCHA スパム対策',
-        ckThemeTitle: 'テーマ・言語設定',
-        ckThemeSub: 'カラー・ダークモード・言語を記憶',
-        ckStatTitle: 'エフェクト・反応',
-        ckStatSub: 'Say Hi 👋 カウンターを保存',
-        ckAcceptAll: 'すべて許可',
-        ckSavePrefs: '設定を保存',
-        ckEssential: '必須のみ',
-        ckCustomize: 'カスタマイズ',
-        ckCollapse: '閉じる',
-        toastCkAll: 'Cookie設定を保存しました 🍪',
-        toastCkEss: '必須Cookieのみ許可しました 🍪',
-        langModalTitle: '言語を選択',
-        langModalSub: '即時切り替え、または ?lang= 付きリンクをコピー',
-        copyLangUrl: 'この言語のURLをコピー',
-        toastLangCopied: 'URLをコピーしました: ',
-        toastLangChanged: '日本語に切り替えました',
-        qrTitle: 'QRコードで開く',
-        closeBtn: '閉じる',
-        contactTitle: 'メッセージを送る',
-        contactSub: '送信前に Google reCAPTCHA を認証してください',
-        topics: ['UI/UX デザイン', 'Web アプリ開発', 'Design System'],
-        lblName: 'お名前',
-        phName: '例：田中 太郎',
-        lblEmail: 'メールアドレス',
-        lblMsg: 'メッセージ内容',
-        phMsg: 'プロジェクトについて簡単にお知らせください...',
-        submitContact: '認証して送信',
-        fileNotice: '<strong>Google reCAPTCHA v2</strong> の準備が完了しています。<br/>GitHub Pages (<code>https://</code>) で開くと表示されます。',
-        toastRecaptchaLoading: 'reCAPTCHA を読み込み中です。',
-        toastRecaptchaCheck: '「私はロボットではありません」にチェックを入れてください！',
-        toastSent: '認証完了・送信しました：',
-        toastWave: 'こんにちは！ご訪問ありがとうございます 👋',
-        toastCopiedEmail: 'コピーしました: hello@minhanh.dev',
-        toastCopiedLink: 'BioのURLをコピーしました！',
-        projects: {
-          portfolio: {
-            tag: 'Featured Showcase • 2026',
-            title: 'Portfolio & Design System 2026',
-            desc: 'Material 3 Expressive ガイドラインに完全準拠したデザインシステム。',
-            points: ['✓ Material You 動的カラー生成エンジン', '✓ M3 シェイプ変形＆波形プログレスバー', '✓ URLパラメータによる多言語対応']
-          },
-          weather: {
-            tag: 'UI Kit • Open Source',
-            title: 'Material Weather App',
-            desc: '天気や時間帯に応じてカラーが変化するオープンソース天気UI。',
-            points: ['✓ GitHub スター 2,400以上', '✓ 直感的な気温グラフ', '✓ ホーム画面ウィジェット対応']
-          },
-          focus: {
-            tag: 'Web App • 15k+ Users',
-            title: 'FocusFlow Pomodoro',
-            desc: '環境音付きのシンプルな集中作業タイマーアプリ。',
-            points: ['✓ 月間ユーザー 15,000人以上', '✓ 週間集中レポート機能', '✓ オフラインPWA対応']
-          }
-        }
-      },
-      ko: {
-        locale: 'ko-KR',
-        pageTitle: '응우옌 민안 — Material Design 3 Expressive',
-        heroNameHTML: '응우옌 <span class="accent">민안</span>',
-        heroBadge: 'Material Design 3 Expressive',
-        heroBio: 'Product Designer & Creative Developer. Material Design 3와 자연스러운 스프링 모션으로 생동감 있는 웹 경험을 만듭니다.',
-        heroLoc: '호치민시, 베트남',
-        statExp: '경력',
-        statProj: '프로젝트',
-        statUsers: '사용자',
-        ctaContact: '협업 문의',
-        ctaShare: '공유',
-        navAll: '전체',
-        navLinks: '링크',
-        navProjects: '프로젝트',
-        navContact: '문의',
-        featTitle: 'Portfolio & Design System 2026',
-        featSub: 'UI/UX 케이스 스터디 및 Material 3 Expressive 컴포넌트',
-        secConnect: '소셜 & 채널',
-        socGithub: '@minhanh-dev • 오픈소스',
-        socLinkedin: '경력 & 이력서',
-        socInsta: '데스크 셋업 & UI',
-        socYt: 'Figma & 모션 팁',
-        secQuote: '디자인 철학',
-        quoteText: '“훌륭한 인터페이스는 보기 좋을 뿐만 아니라 매 터치마다 자연스럽고 생동감 있게 반응해야 합니다.”',
-        audioIdle: '재생하여 앰비언트 사운드 듣기',
-        audioPlay: '편안한 코드 진행 재생 중...',
-        audioPause: '일시 정지됨',
-        secSkills: '기술 & 도구',
-        projDetailBtn: '자세히 ↗',
-        proj1Desc: '기온에 따라 색상이 실시간으로 변하는 Material You 날씨 앱.',
-        proj2Desc: '자연의 소리와 함께하는 미니멀 포모도로 집중 작업 공간.',
-        footerCredit: '<strong>Material Design 3 Expressive</strong> 디자인 시스템 적용',
-        footerLangBtn: '언어 (KO)',
-        footerCookie: '쿠키 설정',
-        footerReplay: '8초 쿠키 다시보기',
-        skipBtn: '건너뛰기 →',
-        splashStages: [
-          'Material 3 Expressive 쿠키 준비 중...',
-          'Material You 다이나믹 컬러 생성 중...',
-          'M3 지오메트리 구성 중...',
-          'Google reCAPTCHA 보안 확인 중...'
-        ],
-        splashDone: '100% 완료! 환영합니다 🍪',
-        cookieTitle: '쿠키 및 Material You 설정',
-        cookieDesc: '테마 색상, 언어 설정 저장 및 reCAPTCHA 스팸 방지를 위해 쿠키를 사용합니다.',
-        ckEssTitle: '필수 및 보안',
-        ckEssSub: 'Google reCAPTCHA 스팸 방지',
-        ckThemeTitle: '테마 및 언어',
-        ckThemeSub: '색상, 다크 모드 및 언어 기억',
-        ckStatTitle: '효과 및 상호작용',
-        ckStatSub: 'Say Hi 👋 카운터 저장',
-        ckAcceptAll: '모두 허용',
-        ckSavePrefs: '설정 저장',
-        ckEssential: '필수만 허용',
-        ckCustomize: '맞춤 설정',
-        ckCollapse: '접기',
-        toastCkAll: 'Material Design 3 쿠키가 저장되었습니다 🍪',
-        toastCkEss: '필수 쿠키만 저장되었습니다 🍪',
-        langModalTitle: '언어 선택',
-        langModalSub: '즉시 적용하거나 ?lang= 링크를 복사하세요',
-        copyLangUrl: '이 언어가 적용된 링크 복사',
-        toastLangCopied: '언어 링크 복사됨: ',
-        toastLangChanged: '한국어로 변경되었습니다',
-        qrTitle: 'QR 코드로 열기',
-        closeBtn: '닫기',
-        contactTitle: '메시지 보내기',
-        contactSub: '전송 전 Google reCAPTCHA를 인증해 주세요',
-        topics: ['UI/UX 디자인', '웹 앱 개발', 'Design System'],
-        lblName: '이름',
-        phName: '예: 김민수',
-        lblEmail: '이메일',
-        lblMsg: '메시지 내용',
-        phMsg: '프로젝트에 대해 간단히 알려주세요...',
-        submitContact: '인증 후 전송',
-        fileNotice: '<strong>Google reCAPTCHA v2</strong>가 준비되었습니다.<br/>GitHub Pages (<code>https://</code>)에서 실행하면 표시됩니다.',
-        toastRecaptchaLoading: 'reCAPTCHA를 불러오는 중입니다.',
-        toastRecaptchaCheck: '"로봇이 아닙니다"를 먼저 체크해 주세요!',
-        toastSent: '인증 완료 및 전송됨: ',
-        toastWave: '안녕하세요! 방문해 주셔서 감사합니다 👋',
-        toastCopiedEmail: '복사됨: hello@minhanh.dev',
-        toastCopiedLink: '바이오 링크가 복사되었습니다!',
-        projects: {
-          portfolio: {
-            tag: 'Featured Showcase • 2026',
-            title: 'Portfolio & Design System 2026',
-            desc: 'Material 3 Expressive 가이드라인으로 구축된 통합 디자인 시스템.',
-            points: ['✓ 실시간 Material You 다이나믹 컬러', '✓ M3 셰이프 모핑 & 웨이브 로딩 바', '✓ URL 파라미터 기반 다국어 자동 적용']
-          },
-          weather: {
-            tag: 'UI Kit • Open Source',
-            title: 'Material Weather App',
-            desc: '날씨와 시간대에 맞춰 컬러가 변하는 오픈소스 날씨 UI.',
-            points: ['✓ GitHub 스타 2,400+ 달성', '✓ 직관적인 기온 그래프', '✓ 홈 화면 위젯 지원']
-          },
-          focus: {
-            tag: 'Web App • 15k+ Users',
-            title: 'FocusFlow Pomodoro',
-            desc: '앰비언트 사운드가 내장된 미니멀 포모도로 타이머.',
-            points: ['✓ 월간 활성 사용자 15,000명+', '✓ 주간 집중 통계 제공', '✓ 오프라인 PWA 지원']
-          }
-        }
+    /* =========================================================
+       CLOCK & DATE SYNC
+    ========================================================= */
+    function updateClocks() {
+      const now = new Date();
+      const hh = String(now.getHours()).padStart(2, '0');
+      const mm = String(now.getMinutes()).padStart(2, '0');
+      const timeStr = `${hh}:${mm}`;
+      document.getElementById('statusClock').textContent = timeStr;
+      document.getElementById('lockClock').textContent = timeStr;
+      document.getElementById('widgetClock').textContent = timeStr;
+
+      const days = ['Chủ Nhật', 'Thứ Hai', 'Thứ Ba', 'Thứ Tư', 'Thứ Năm', 'Thứ Sáu', 'Thứ Bảy'];
+      const shortDays = ['CN', 'Thứ 2', 'Thứ 3', 'Thứ 4', 'Thứ 5', 'Thứ 6', 'Thứ 7'];
+      const d = now.getDate();
+      const m = now.getMonth() + 1;
+      document.getElementById('lockDate').textContent = `${days[now.getDay()]}, ${d} Tháng ${m}`;
+      document.getElementById('homeDate').textContent = `${shortDays[now.getDay()]}, ${d} Tháng ${m}`;
+    }
+    updateClocks();
+    setInterval(updateClocks, 15000);
+
+    /* =========================================================
+       THEME & DARK MODE
+    ========================================================= */
+    function setTheme(themeName, dotEl) {
+      document.documentElement.setAttribute('data-theme', themeName);
+      if (dotEl) {
+        document.querySelectorAll('.p-dot').forEach(d => d.classList.remove('active'));
+        dotEl.classList.add('active');
       }
-    };
-
-    const SUPPORTED_LANGS = ['vi', 'en', 'ja', 'ko'];
-
-    function detectInitialLang() {
-      const urlLang = new URLSearchParams(window.location.search).get('lang');
-      if (urlLang && SUPPORTED_LANGS.includes(urlLang.toLowerCase())) {
-        return urlLang.toLowerCase();
-      }
-      const saved = localStorage.getItem('m3_pure_lang');
-      if (saved && SUPPORTED_LANGS.includes(saved)) return saved;
-
-      const browserLang = (navigator.language || 'vi').slice(0, 2).toLowerCase();
-      return SUPPORTED_LANGS.includes(browserLang) ? browserLang : 'vi';
+      showToast(`Dynamic Color: ${themeName.toUpperCase()}`);
     }
 
-    let currentLang = detectInitialLang();
-    const t = () => I18N[currentLang] || I18N.vi;
-
-    // Nạp Google reCAPTCHA đúng ngôn ngữ khi truy cập web
-    (function loadRecaptchaScript() {
-      const s = document.createElement('script');
-      s.src = `https://www.google.com/recaptcha/api.js?onload=onRecaptchaLoad&render=explicit&hl=${currentLang}`;
-      s.async = true;
-      s.defer = true;
-      document.head.appendChild(s);
-    })();
-
-    /* ========================================================================
-       2. MATERIAL YOU LIVE COLOR ENGINE
-       ======================================================================== */
-    const rootEl = document.documentElement;
-    const swatches = document.querySelectorAll('.swatch');
-    const customPicker = document.getElementById('customColorPicker');
-    const themeBtn = document.getElementById('themeBtn');
-    const themeIcon = document.getElementById('themeIcon');
-
-    const RECAPTCHA_SITE_KEY = '6LeIxAcTAAAAAJcZVRqyHh71UMIEGNQ_MXjiZKhI';
-    let recaptchaWidgetId = null;
-    let recaptchaReady = false;
-    const isFileProtocol = window.location.protocol === 'file:';
-
-    function hexToHSL(hex) {
-      let r = parseInt(hex.slice(1, 3), 16) / 255;
-      let g = parseInt(hex.slice(3, 5), 16) / 255;
-      let b = parseInt(hex.slice(5, 7), 16) / 255;
-      let max = Math.max(r, g, b), min = Math.min(r, g, b);
-      let h = 0, s = 0, l = (max + min) / 2;
-      if (max !== min) {
-        let d = max - min;
-        s = l > 0.5 ? d / (2 - max - min) : d / (max + min);
-        switch (max) {
-          case r: h = (g - b) / d + (g < b ? 6 : 0); break;
-          case g: h = (b - r) / d + 2; break;
-          case b: h = (r - g) / d + 4; break;
-        }
-        h *= 60;
-      }
-      return { h: Math.round(h), s: Math.round(s * 100) };
+    function toggleDarkMode() {
+      const html = document.documentElement;
+      const isDark = html.getAttribute('data-mode') === 'dark';
+      const next = isDark ? 'light' : 'dark';
+      html.setAttribute('data-mode', next);
+      document.getElementById('modeIcon').textContent = next === 'dark' ? 'dark_mode' : 'light_mode';
+      document.getElementById('modeLabel').textContent = next === 'dark' ? 'Tối' : 'Sáng';
+      const sw = document.getElementById('settingsDarkSwitch');
+      if (sw) sw.classList.toggle('on', next === 'dark');
     }
-    const clamp = (v, min, max) => Math.min(Math.max(v, min), max);
 
-    function applyMaterialPalette(hex, theme) {
-      const { h, s } = hexToHSL(hex);
-      const h3 = (h + 48) % 360;
-      const sat = clamp(s, 42, 84);
-      const vars = {};
+    /* =========================================================
+       LOCKSCREEN & NAVIGATION
+    ========================================================= */
+    function unlockPhone() {
+      document.getElementById('lockscreen').classList.add('unlocked');
+    }
+    function toggleLockscreen() {
+      const ls = document.getElementById('lockscreen');
+      ls.classList.toggle('unlocked');
+    }
 
-      if (theme === 'dark') {
-        vars['--primary'] = `hsl(${h}, ${clamp(sat + 10, 62, 92)}%, 82%)`;
-        vars['--on-primary'] = `hsl(${h}, 65%, 18%)`;
-        vars['--primary-container'] = `hsl(${h}, ${clamp(sat * 0.72, 36, 58)}%, 27%)`;
-        vars['--on-primary-container'] = `hsl(${h}, 85%, 92%)`;
-        vars['--secondary-container'] = `hsl(${h}, 20%, 24%)`;
-        vars['--on-secondary-container'] = `hsl(${h}, 28%, 90%)`;
-        vars['--tertiary'] = `hsl(${h3}, 72%, 82%)`;
-        vars['--tertiary-container'] = `hsl(${h3}, 42%, 26%)`;
-        vars['--on-tertiary-container'] = `hsl(${h3}, 82%, 92%)`;
-        vars['--surface'] = `hsl(${h}, 18%, 7%)`;
-        vars['--surface-lowest'] = `hsl(${h}, 20%, 5%)`;
-        vars['--surface-low'] = `hsl(${h}, 18%, 11%)`;
-        vars['--surface-card'] = `hsl(${h}, 18%, 13.5%)`;
-        vars['--surface-high'] = `hsl(${h}, 16%, 17.5%)`;
-        vars['--surface-highest'] = `hsl(${h}, 15%, 22%)`;
-        vars['--on-surface'] = `hsl(${h}, 18%, 93%)`;
-        vars['--on-surface-variant'] = `hsl(${h}, 12%, 75%)`;
-        vars['--outline'] = `hsl(${h}, 14%, 58%)`;
-        vars['--outline-variant'] = `hsl(${h}, 14%, 27%)`;
-        vars['--inverse-surface'] = `hsl(${h}, 18%, 92%)`;
-        vars['--inverse-on-surface'] = `hsl(${h}, 18%, 12%)`;
-        vars['--error'] = `#F2B8B5`;
+    function openApp(appId) {
+      closeAllApps();
+      document.getElementById(appId).classList.add('open');
+      toggleQS(false);
+    }
+    function closeAllApps() {
+      document.querySelectorAll('.app-window').forEach(w => w.classList.remove('open'));
+    }
+    function goHome() {
+      toggleQS(false);
+      closeAllApps();
+    }
+
+    /* =========================================================
+       QUICK SETTINGS & RESIZABLE TILES
+    ========================================================= */
+    let qsEditing = false;
+    function toggleQS(force) {
+      const shade = document.getElementById('qsShade');
+      if (typeof force === 'boolean') {
+        shade.classList.toggle('open', force);
       } else {
-        const safeL = (h > 44 && h < 192) ? 31 : 41;
-        vars['--primary'] = `hsl(${h}, ${sat}%, ${safeL}%)`;
-        vars['--on-primary'] = `#FFFFFF`;
-        vars['--primary-container'] = `hsl(${h}, ${clamp(sat + 8, 52, 88)}%, 90%)`;
-        vars['--on-primary-container'] = `hsl(${h}, 75%, 14%)`;
-        vars['--secondary-container'] = `hsl(${h}, 28%, 90%)`;
-        vars['--on-secondary-container'] = `hsl(${h}, 28%, 16%)`;
-        vars['--tertiary'] = `hsl(${h3}, 48%, 36%)`;
-        vars['--tertiary-container'] = `hsl(${h3}, 68%, 90%)`;
-        vars['--on-tertiary-container'] = `hsl(${h3}, 70%, 15%)`;
-        vars['--surface'] = `hsl(${h}, 28%, 98%)`;
-        vars['--surface-lowest'] = `#FFFFFF`;
-        vars['--surface-low'] = `hsl(${h}, 28%, 95.5%)`;
-        vars['--surface-card'] = `hsl(${h}, 26%, 93.5%)`;
-        vars['--surface-high'] = `hsl(${h}, 24%, 90.5%)`;
-        vars['--surface-highest'] = `hsl(${h}, 22%, 87.5%)`;
-        vars['--on-surface'] = `hsl(${h}, 14%, 11%)`;
-        vars['--on-surface-variant'] = `hsl(${h}, 12%, 34%)`;
-        vars['--outline'] = `hsl(${h}, 14%, 48%)`;
-        vars['--outline-variant'] = `hsl(${h}, 18%, 80%)`;
-        vars['--inverse-surface'] = `hsl(${h}, 15%, 18%)`;
-        vars['--inverse-on-surface'] = `hsl(${h}, 24%, 95%)`;
-        vars['--error'] = `#B3261E`;
+        shade.classList.toggle('open');
       }
-
-      Object.entries(vars).forEach(([k, v]) => rootEl.style.setProperty(k, v));
-      rootEl.setAttribute('data-theme', theme);
-      themeIcon.textContent = theme === 'dark' ? 'light_mode' : 'dark_mode';
-      localStorage.setItem('m3_pure_hex', hex);
-      localStorage.setItem('m3_pure_theme', theme);
     }
-
-    let currentHex = localStorage.getItem('m3_pure_hex') || '#6750A4';
-    let currentTheme = localStorage.getItem('m3_pure_theme') || 'dark';
-    customPicker.value = currentHex;
-
-    function syncSwatches(hex) {
-      swatches.forEach(s => s.classList.toggle('active', s.dataset.hex.toLowerCase() === hex.toLowerCase()));
+    function toggleQSEdit() {
+      qsEditing = !qsEditing;
+      document.getElementById('qsGrid').classList.toggle('editing', qsEditing);
+      document.getElementById('qsEditBtn').classList.toggle('active', qsEditing);
+      if (qsEditing) showToast('Chạm vào ô Tile để đổi cỡ 1x1 ↔ 2x1');
     }
-    applyMaterialPalette(currentHex, currentTheme);
-    syncSwatches(currentHex);
-
-    swatches.forEach(s => s.addEventListener('click', () => {
-      currentHex = s.dataset.hex;
-      customPicker.value = currentHex;
-      syncSwatches(currentHex);
-      applyMaterialPalette(currentHex, currentTheme);
-    }));
-    customPicker.addEventListener('input', e => {
-      currentHex = e.target.value;
-      syncSwatches(currentHex);
-      applyMaterialPalette(currentHex, currentTheme);
-    });
-    themeBtn.addEventListener('click', () => {
-      currentTheme = currentTheme === 'dark' ? 'light' : 'dark';
-      applyMaterialPalette(currentHex, currentTheme);
-      renderRecaptchaWidget();
-    });
-
-    /* ========================================================================
-       3. HÀM ÁP DỤNG NGÔN NGỮ TOÀN TRANG
-       ======================================================================== */
-    let prefsOpen = false;
-    let audioPlaying = false;
-    let selectedTopicIdx = 0;
-
-    function applyLanguage(lang, updateUrl = true) {
-      if (!I18N[lang]) lang = 'vi';
-      currentLang = lang;
-      localStorage.setItem('m3_pure_lang', lang);
-      rootEl.setAttribute('lang', lang);
-
-      const dict = t();
-      document.title = dict.pageTitle;
-      document.getElementById('langCodeBadge').textContent = lang.toUpperCase();
-      document.getElementById('heroName').innerHTML = dict.heroNameHTML;
-
-      document.querySelectorAll('[data-i18n]').forEach(el => {
-        const key = el.dataset.i18n;
-        if (dict[key] !== undefined) {
-          if (key === 'footerCredit') el.innerHTML = dict[key];
-          else el.textContent = dict[key];
-        }
-      });
-
-      // Cookie dynamic texts
-      document.getElementById('cookieTogglePrefsBtn').textContent = prefsOpen ? dict.ckCollapse : dict.ckCustomize;
-      document.getElementById('cookieAcceptLabel').textContent = prefsOpen ? dict.ckSavePrefs : dict.ckAcceptAll;
-
-      // Audio label
-      document.getElementById('audioLabel').textContent = audioPlaying ? dict.audioPlay : dict.audioIdle;
-
-      // Contact form placeholders & topics
-      document.getElementById('senderName').placeholder = dict.phName;
-      document.getElementById('senderMsg').placeholder = dict.phMsg;
-      document.querySelectorAll('#topicChips .topic-chip').forEach((chip, i) => {
-        chip.textContent = dict.topics[i] || '';
-      });
-
-      // Language modal active highlight
-      document.querySelectorAll('.lang-option').forEach(opt => {
-        const isSel = opt.dataset.lang === lang;
-        opt.classList.toggle('selected', isSel);
-        opt.querySelector('.lang-check').style.opacity = isSel ? '1' : '0.2';
-      });
-
-      // Cập nhật ?lang= trên thanh địa chỉ (không reload trang)
-      if (updateUrl && !isFileProtocol) {
-        try {
-          const url = new URL(window.location.href);
-          url.searchParams.set('lang', lang);
-          window.history.replaceState({}, '', url.toString());
-        } catch {}
+    function handleQSTile(tile) {
+      if (qsEditing) {
+        tile.classList.toggle('compact');
+      } else {
+        tile.classList.toggle('active');
       }
-
-      if (isFileProtocol) renderRecaptchaWidget();
-      updateClock();
+    }
+    function setBrightness(val) {
+      document.getElementById('brightFill').style.width = val + '%';
+      const frame = document.getElementById('phoneFrame');
+      frame.style.filter = `brightness(${0.55 + (val / 100) * 0.45})`;
     }
 
-    /* ========================================================================
-       4. M3 EXPRESSIVE SHAPE-MORPHING COOKIE & WAVY PROGRESS BAR (8 GIÂY)
-       ======================================================================== */
-    const N_PTS = 120;
-    const R_BASE = 41;
-
-    function sampleShape(fn) {
-      const pts = [];
-      for (let i = 0; i < N_PTS; i++) {
-        const a = (i / N_PTS) * Math.PI * 2 - Math.PI / 2;
-        pts.push(fn(a));
-      }
-      return pts;
-    }
-
-    function sampleRoundedPolygon(sides, radius, roundness) {
-      return sampleShape(a => {
-        const step = (Math.PI * 2) / sides;
-        const local = ((a + Math.PI / 2) % step + step) % step - step / 2;
-        const polyR = (radius * Math.cos(Math.PI / sides)) / Math.cos(local);
-        const r = polyR * (1 - roundness) + radius * 0.92 * roundness;
-        return [50 + r * Math.cos(a), 50 + r * Math.sin(a)];
+    /* =========================================================
+       SETTINGS SUB-NAVIGATION
+    ========================================================= */
+    let currentSettingsSub = 'main';
+    function openSettingsSub(sub) {
+      openApp('settingsApp');
+      currentSettingsSub = sub;
+      ['settingsMain', 'settingsTweaks', 'settingsStyle', 'settingsAbout'].forEach(id => {
+        document.getElementById(id).style.display = 'none';
       });
+      const map = {
+        main: ['settingsMain', 'Cài đặt'],
+        tweaks: ['settingsTweaks', 'SomethingOS Tweaks'],
+        style: ['settingsStyle', 'Phong cách M3E'],
+        about: ['settingsAbout', 'Giới thiệu']
+      };
+      document.getElementById(map[sub][0]).style.display = 'block';
+      document.getElementById('settingsTitle').textContent = map[sub][1];
+    }
+    function settingsBack() {
+      if (currentSettingsSub !== 'main') {
+        openSettingsSub('main');
+      } else {
+        closeAllApps();
+      }
     }
 
-    const M3E_SHAPES = [
-      sampleShape(a => {
-        const r = R_BASE * (0.78 + 0.22 * Math.pow(0.5 + 0.5 * Math.cos(9 * (a + Math.PI / 2)), 0.6));
-        return [50 + r * Math.cos(a), 50 + r * Math.sin(a)];
-      }),
-      sampleShape(a => {
-        const r = R_BASE * (0.68 + 0.32 * Math.pow(0.5 + 0.5 * Math.cos(10 * (a + Math.PI / 2)), 1.35));
-        return [50 + r * Math.cos(a), 50 + r * Math.sin(a)];
-      }),
-      sampleShape(a => {
-        const r = R_BASE * (0.70 + 0.30 * Math.pow(0.5 + 0.5 * Math.cos(4 * (a + Math.PI / 2)), 0.55));
-        return [50 + r * Math.cos(a), 50 + r * Math.sin(a)];
-      }),
-      sampleShape(a => {
-        const r = R_BASE * (0.76 + 0.24 * Math.pow(0.5 + 0.5 * Math.cos(8 * (a + Math.PI / 2)), 1.1));
-        return [50 + r * Math.cos(a), 50 + r * Math.sin(a)];
-      }),
-      sampleRoundedPolygon(5, R_BASE * 1.04, 0.38),
-      sampleShape(a => [50 + R_BASE * 1.08 * Math.cos(a), 50 + R_BASE * 0.72 * Math.sin(a)])
+    /* =========================================================
+       VOLUME PANEL
+    ========================================================= */
+    let vol = 68;
+    let volTimer = null;
+    function adjustVolume(delta) {
+      vol = Math.max(0, Math.min(100, vol + delta));
+      document.getElementById('volFill').style.height = vol + '%';
+      document.getElementById('volPct').textContent = vol + '%';
+      const panel = document.getElementById('volumePanel');
+      panel.classList.add('show');
+      clearTimeout(volTimer);
+      volTimer = setTimeout(() => panel.classList.remove('show'), 2200);
+    }
+
+    /* =========================================================
+       M3E LAB INTERACTIONS
+    ========================================================= */
+    function toggleSplitMenu(force) {
+      const menu = document.getElementById('splitMenu');
+      const btn = document.getElementById('splitTrailBtn');
+      const next = typeof force === 'boolean' ? force : !menu.classList.contains('open');
+      menu.classList.toggle('open', next);
+      btn.classList.toggle('open', next);
+    }
+    function selectGroupBtn(btn) {
+      btn.parentElement.querySelectorAll('.grp-btn').forEach(b => b.classList.remove('selected'));
+      btn.classList.add('selected');
+    }
+    function toggleFabMenu() {
+      document.getElementById('fabSubItems').classList.toggle('open');
+      document.getElementById('fabMainBtn').classList.toggle('open');
+    }
+
+    /* =========================================================
+       MEDIA PLAYER & WAVY WAVEFORM + POLYGON MORPHING ANIMATION
+    ========================================================= */
+    let isPlaying = true;
+    const tracks = ['Expressive Daydream', 'Material Spring 16', 'Midnight in Saigon'];
+    let trackIdx = 0;
+
+    function togglePlay() {
+      isPlaying = !isPlaying;
+      ['homePlayBtn', 'appPlayBtn'].forEach(id => {
+        document.getElementById(id).classList.toggle('playing', isPlaying);
+      });
+      const iconName = isPlaying ? 'pause' : 'play_arrow';
+      document.getElementById('homePlayIcon').textContent = iconName;
+      document.getElementById('appPlayIcon').textContent = iconName;
+      document.getElementById('statusLivePill').style.opacity = isPlaying ? '1' : '0.45';
+    }
+
+    function switchTrack(dir) {
+      trackIdx = (trackIdx + dir + tracks.length) % tracks.length;
+      document.getElementById('homeTrackTitle').textContent = tracks[trackIdx];
+      document.getElementById('appTrackTitle').textContent = tracks[trackIdx];
+    }
+
+    // Smooth SVG Wave + Morphing Polygons loop
+    let phase = 0;
+    const morphShapes = [
+      // Rounded Hexagon
+      [50,8, 86,28, 86,72, 50,92, 14,72, 14,28],
+      // Soft Star / Flower
+      [50,4, 70,22, 94,30, 78,54, 88,82, 50,90, 12,82, 22,54, 6,30, 30,22],
+      // Diamond Pill
+      [50,10, 90,50, 50,90, 10,50]
     ];
 
-    document.getElementById('cookieEmblemPath').setAttribute(
-      'd',
-      M3E_SHAPES[0].map((p, i) => `${i === 0 ? 'M' : 'L'}${p[0].toFixed(2)},${p[1].toFixed(2)}`).join(' ') + ' Z'
-    );
-
-    function interpolatePath(shapeA, shapeB, t) {
-      let d = '';
-      for (let i = 0; i < N_PTS; i++) {
-        const x = shapeA[i][0] + (shapeB[i][0] - shapeA[i][0]) * t;
-        const y = shapeA[i][1] + (shapeB[i][1] - shapeA[i][1]) * t;
-        d += (i === 0 ? 'M' : 'L') + x.toFixed(2) + ',' + y.toFixed(2);
+    function buildWavePath(width, midY, amp, freq, phaseShift) {
+      let d = `M 0 ${midY}`;
+      for (let x = 0; x <= width; x += 6) {
+        const y = midY + Math.sin((x / width) * Math.PI * freq + phaseShift) * amp;
+        d += ` L ${x} ${y.toFixed(1)}`;
       }
-      return d + ' Z';
+      return d;
     }
 
-    const splashEl = document.getElementById('cookieSplash');
-    const splashPercent = document.getElementById('splashPercent');
-    const splashStatus = document.getElementById('splashStatus');
-    const splashElapsed = document.getElementById('splashElapsed');
-    const morphPathEl = document.getElementById('morphShapePath');
-    const morphGroupEl = document.getElementById('morphGroup');
-    const wavyCanvas = document.getElementById('wavyProgressCanvas');
-    const wavyCtx = wavyCanvas.getContext('2d');
+    function animateExpressive() {
+      phase += 0.08;
+      const amp = isPlaying ? 4.2 : 0.4;
+      document.getElementById('homeWavePath').setAttribute('d', buildWavePath(300, 9, amp, 9, phase));
+      document.getElementById('appWavePath').setAttribute('d', buildWavePath(300, 12, amp * 1.3, 8, phase));
+      document.getElementById('labWavePath').setAttribute('d', buildWavePath(300, 11, 5.2, 10, phase * 1.2));
 
-    let splashRaf = null;
-    let splashFinished = false;
+      // Morphing Polygon rotation + scale pulse
+      const rot = (phase * 28) % 360;
+      const pulse = 0.9 + Math.sin(phase * 1.6) * 0.1;
+      const t = `translate(50 50) rotate(${rot.toFixed(1)}) scale(${pulse.toFixed(2)}) translate(-50 -50)`;
+      ['homeMorphShape', 'labMorphShape', 'bootMorphShape'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.setAttribute('transform', t);
+      });
 
-    function fitWavyCanvas() {
-      const dpr = window.devicePixelRatio || 1;
-      wavyCanvas.width = Math.max(1, wavyCanvas.offsetWidth) * dpr;
-      wavyCanvas.height = Math.max(1, wavyCanvas.offsetHeight) * dpr;
+      requestAnimationFrame(animateExpressive);
     }
-    fitWavyCanvas();
-    window.addEventListener('resize', fitWavyCanvas);
+    requestAnimationFrame(animateExpressive);
 
-    function drawM3ExpressiveWavyBar(ratio, timeSec) {
-      const dpr = window.devicePixelRatio || 1;
-      const w = wavyCanvas.width, h = wavyCanvas.height;
-      wavyCtx.clearRect(0, 0, w, h);
-
-      const cs = getComputedStyle(rootEl);
-      const primaryColor = cs.getPropertyValue('--primary').trim() || '#D0BCFF';
-      const trackColor = cs.getPropertyValue('--surface-highest').trim() || '#36343B';
-
-      const pad = 6 * dpr;
-      const usableW = w - pad * 2;
-      const cy = h / 2;
-      const strokeW = 5 * dpr;
-      const gap = 8 * dpr;
-
-      const activeEndX = pad + usableW * ratio;
-      const ampMax = 4.6 * dpr;
-      const edgeFade = Math.min(1, ratio * 12) * Math.min(1, (1 - ratio) * 18 + 0.15);
-      const amp = ampMax * edgeFade;
-      const wavelength = 28 * dpr;
-      const wavePhase = timeSec * 5.2;
-
-      const trackStartX = Math.min(pad + usableW, activeEndX + gap);
-      if (trackStartX < pad + usableW - 2 * dpr) {
-        wavyCtx.beginPath();
-        wavyCtx.strokeStyle = trackColor;
-        wavyCtx.lineWidth = strokeW;
-        wavyCtx.lineCap = 'round';
-        wavyCtx.moveTo(trackStartX, cy);
-        wavyCtx.lineTo(pad + usableW, cy);
-        wavyCtx.stroke();
-      }
-
-      if (ratio < 0.985) {
-        wavyCtx.beginPath();
-        wavyCtx.fillStyle = primaryColor;
-        wavyCtx.arc(pad + usableW, cy, strokeW * 0.52, 0, Math.PI * 2);
-        wavyCtx.fill();
-      }
-
-      if (activeEndX > pad + 1) {
-        wavyCtx.beginPath();
-        wavyCtx.strokeStyle = primaryColor;
-        wavyCtx.lineWidth = strokeW;
-        wavyCtx.lineCap = 'round';
-        wavyCtx.lineJoin = 'round';
-
-        const stepPx = 2 * dpr;
-        for (let x = pad; x <= activeEndX; x += stepPx) {
-          const distFromEnd = activeEndX - x;
-          const tipTaper = Math.min(1, distFromEnd / (10 * dpr));
-          const y = cy + Math.sin(((x - pad) / wavelength) * Math.PI * 2 - wavePhase) * amp * tipTaper;
-          x === pad ? wavyCtx.moveTo(x, y) : wavyCtx.lineTo(x, y);
-        }
-        wavyCtx.lineTo(activeEndX, cy);
-        wavyCtx.stroke();
+    /* =========================================================
+       STOPWATCH
+    ========================================================= */
+    let swRunning = false, swTime = 0, swInterval = null;
+    function toggleStopwatch() {
+      swRunning = !swRunning;
+      document.getElementById('swToggleBtn').textContent = swRunning ? 'Tạm dừng' : 'Tiếp tục';
+      if (swRunning) {
+        swInterval = setInterval(() => {
+          swTime += 0.1;
+          const mins = String(Math.floor(swTime / 60)).padStart(2, '0');
+          const secs = (swTime % 60).toFixed(1).padStart(4, '0');
+          document.getElementById('stopwatchDisplay').textContent = `${mins}:${secs}`;
+        }, 100);
+      } else {
+        clearInterval(swInterval);
       }
     }
+    function resetStopwatch() {
+      swRunning = false;
+      clearInterval(swInterval);
+      swTime = 0;
+      document.getElementById('stopwatchDisplay').textContent = '00:00.0';
+      document.getElementById('swToggleBtn').textContent = 'Bắt đầu';
+    }
 
-    const cookieBanner = document.getElementById('cookieBanner');
-
-    function finishCookieSplash(withConfetti) {
-      if (splashFinished) return;
-      splashFinished = true;
-      cancelAnimationFrame(splashRaf);
-      splashPercent.textContent = '100%';
-      splashElapsed.textContent = '8.0s / 8.0s';
-      splashStatus.textContent = t().splashDone;
-      splashEl.setAttribute('aria-valuenow', '100');
-      drawM3ExpressiveWavyBar(1, 8);
-
-      if (withConfetti) burstConfetti(window.innerWidth / 2, window.innerHeight / 2);
-
+    /* =========================================================
+       BOOT ANIMATION & TOAST
+    ========================================================= */
+    function playBootAnimation() {
+      const boot = document.getElementById('bootOverlay');
+      boot.classList.add('show');
       setTimeout(() => {
-        splashEl.classList.add('done');
-        if (!localStorage.getItem('m3_cookie_consent')) {
-          setTimeout(() => cookieBanner.classList.add('visible'), 220);
-        }
-      }, 280);
+        boot.classList.remove('show');
+        showToast('SomethingOS đã khởi động xong!');
+      }, 2400);
     }
 
-    function startCookieSplash() {
-      splashFinished = false;
-      splashEl.classList.remove('done');
-      fitWavyCanvas();
-      const DURATION = 8000;
-      const startTime = performance.now();
-
-      function step(now) {
-        if (splashFinished) return;
-        const elapsed = now - startTime;
-        const timeSec = elapsed / 1000;
-        const ratio = Math.min(1, elapsed / DURATION);
-        const pct = Math.max(1, Math.min(100, Math.floor(ratio * 99) + 1));
-
-        const morphPeriod = 1100;
-        const morphTotal = elapsed / morphPeriod;
-        const idxA = Math.floor(morphTotal) % M3E_SHAPES.length;
-        const idxB = (idxA + 1) % M3E_SHAPES.length;
-        const rawT = morphTotal - Math.floor(morphTotal);
-        const morphWin = Math.min(1, rawT / 0.52);
-        const springT = morphWin < 1 ? 1 - Math.pow(1 - morphWin, 3) * Math.cos(morphWin * Math.PI * 0.5) : 1;
-
-        morphPathEl.setAttribute('d', interpolatePath(M3E_SHAPES[idxA], M3E_SHAPES[idxB], springT));
-        const rot = (Math.floor(morphTotal) * 45) + springT * 45 + timeSec * 14;
-        morphGroupEl.setAttribute('transform', `rotate(${rot.toFixed(1)} 50 50)`);
-
-        drawM3ExpressiveWavyBar(ratio, timeSec);
-        splashPercent.textContent = pct + '%';
-        splashElapsed.textContent = `${Math.min(8, timeSec).toFixed(1)}s / 8.0s`;
-        splashEl.setAttribute('aria-valuenow', String(pct));
-
-        const stages = t().splashStages;
-        if (pct < 28) splashStatus.textContent = stages[0];
-        else if (pct < 58) splashStatus.textContent = stages[1];
-        else if (pct < 86) splashStatus.textContent = stages[2];
-        else splashStatus.textContent = stages[3];
-
-        if (ratio < 1) splashRaf = requestAnimationFrame(step);
-        else finishCookieSplash(true);
-      }
-      splashRaf = requestAnimationFrame(step);
-    }
-
-    document.getElementById('skipSplashBtn').addEventListener('click', () => finishCookieSplash(false));
-    document.getElementById('replaySplashBtn').addEventListener('click', startCookieSplash);
-
-    /* ========================================================================
-       5. COOKIE BANNER & M3 SWITCHES
-       ======================================================================== */
-    const cookiePrefsPanel = document.getElementById('cookiePrefsPanel');
-    const cookieTogglePrefsBtn = document.getElementById('cookieTogglePrefsBtn');
-    const cookieAcceptLabel = document.getElementById('cookieAcceptLabel');
-    const swThemePref = document.getElementById('swThemePref');
-    const swAnalyticsPref = document.getElementById('swAnalyticsPref');
-
-    function toggleSwitch(el) {
-      const next = !el.classList.contains('on');
-      el.classList.toggle('on', next);
-      el.setAttribute('aria-checked', String(next));
-    }
-    swThemePref.addEventListener('click', () => toggleSwitch(swThemePref));
-    swAnalyticsPref.addEventListener('click', () => toggleSwitch(swAnalyticsPref));
-
-    cookieTogglePrefsBtn.addEventListener('click', () => {
-      prefsOpen = !prefsOpen;
-      cookiePrefsPanel.classList.toggle('is-hidden', !prefsOpen);
-      cookieTogglePrefsBtn.textContent = prefsOpen ? t().ckCollapse : t().ckCustomize;
-      cookieAcceptLabel.textContent = prefsOpen ? t().ckSavePrefs : t().ckAcceptAll;
-    });
-
-    function saveCookieConsent(mode, btn) {
-      const payload = mode === 'all'
-        ? { essential: true, themePref: true, analytics: true }
-        : mode === 'essential'
-          ? { essential: true, themePref: false, analytics: false }
-          : { essential: true, themePref: swThemePref.classList.contains('on'), analytics: swAnalyticsPref.classList.contains('on') };
-
-      localStorage.setItem('m3_cookie_consent', JSON.stringify(payload));
-      cookieBanner.classList.remove('visible');
-      prefsOpen = false;
-      cookiePrefsPanel.classList.add('is-hidden');
-      cookieTogglePrefsBtn.textContent = t().ckCustomize;
-      cookieAcceptLabel.textContent = t().ckAcceptAll;
-
-      const r = btn.getBoundingClientRect();
-      burstConfetti(r.left + r.width / 2, r.top);
-      showToast(mode === 'essential' ? t().toastCkEss : t().toastCkAll);
-    }
-
-    document.getElementById('cookieAcceptBtn').addEventListener('click', function () {
-      saveCookieConsent(prefsOpen ? 'custom' : 'all', this);
-    });
-    document.getElementById('cookieEssentialBtn').addEventListener('click', function () {
-      saveCookieConsent('essential', this);
-    });
-    document.getElementById('reopenCookieBtn').addEventListener('click', () => {
-      cookieBanner.classList.add('visible');
-    });
-
-    /* ========================================================================
-       6. LANGUAGE PICKER MODAL & URL ACCESS SHARING
-       ======================================================================== */
-    document.getElementById('langBtn').addEventListener('click', () => openModal('langModal'));
-    document.getElementById('footerLangBtn').addEventListener('click', () => openModal('langModal'));
-
-    document.querySelectorAll('.lang-option').forEach(opt => {
-      opt.addEventListener('click', () => {
-        const nextLang = opt.dataset.lang;
-        applyLanguage(nextLang, true);
-        closeModal('langModal');
-        showToast(t().toastLangChanged);
-      });
-    });
-
-    document.getElementById('copyLangUrlBtn').addEventListener('click', async () => {
-      let shareUrl = window.location.href;
-      try {
-        const u = new URL(window.location.href);
-        u.searchParams.set('lang', currentLang);
-        shareUrl = u.toString();
-      } catch {}
-      await navigator.clipboard.writeText(shareUrl).catch(() => {});
-      closeModal('langModal');
-      showToast(t().toastLangCopied + `?lang=${currentLang}`);
-    });
-
-    /* ========================================================================
-       7. FLOATING TOOLBAR TABS & RIPPLE
-       ======================================================================== */
-    const toolbarTabs = document.querySelectorAll('.toolbar-tab');
-    const catItems = document.querySelectorAll('[data-cat]');
-
-    toolbarTabs.forEach(tab => tab.addEventListener('click', () => {
-      toolbarTabs.forEach(t => t.classList.remove('active'));
-      tab.classList.add('active');
-      const f = tab.dataset.filter;
-      catItems.forEach(item => item.classList.toggle('is-hidden', f !== 'all' && item.dataset.cat !== f));
-    }));
-
-    document.querySelectorAll('.m3-tap').forEach(el => {
-      el.addEventListener('pointerdown', function (e) {
-        const r = this.getBoundingClientRect();
-        const sz = Math.max(r.width, r.height);
-        const rip = document.createElement('span');
-        rip.className = 'm3-ripple';
-        rip.style.width = rip.style.height = `${sz}px`;
-        rip.style.left = `${e.clientX - r.left - sz / 2}px`;
-        rip.style.top = `${e.clientY - r.top - sz / 2}px`;
-        this.appendChild(rip);
-        rip.addEventListener('animationend', () => rip.remove());
-      });
-    });
-
-    /* ========================================================================
-       8. M3 WAVY AUDIO PLAYER + AMBIENT SYNTH
-       ======================================================================== */
-    const audioCanvas = document.getElementById('audioWavyCanvas');
-    const aCtx = audioCanvas.getContext('2d');
-    const audioBtn = document.getElementById('audioToggleBtn');
-    const audioIcon = document.getElementById('audioIcon');
-    const audioLabel = document.getElementById('audioLabel');
-
-    let audioPhase = 0, webAudio = null, masterGain = null, chordTimer = null;
-
-    function fitAudioCanvas() {
-      const dpr = window.devicePixelRatio || 1;
-      audioCanvas.width = Math.max(1, audioCanvas.offsetWidth) * dpr;
-      audioCanvas.height = Math.max(1, audioCanvas.offsetHeight) * dpr;
-    }
-    fitAudioCanvas();
-    window.addEventListener('resize', fitAudioCanvas);
-
-    function drawAudioWavy() {
-      const dpr = window.devicePixelRatio || 1;
-      const w = audioCanvas.width, h = audioCanvas.height;
-      aCtx.clearRect(0, 0, w, h);
-      const color = getComputedStyle(document.querySelector('.wave-player')).color;
-      const amp = (audioPlaying ? 6 : 1.5) * dpr;
-      audioPhase += audioPlaying ? 0.09 : 0.025;
-
-      aCtx.beginPath();
-      aCtx.strokeStyle = color;
-      aCtx.lineWidth = 3.5 * dpr;
-      aCtx.lineCap = 'round';
-      const pad = 4 * dpr;
-      for (let x = pad; x <= w - pad; x += 3 * dpr) {
-        const env = Math.sin(((x - pad) / (w - pad * 2)) * Math.PI);
-        const y = h / 2 + Math.sin(x * 0.035 / dpr - audioPhase) * amp * env;
-        x === pad ? aCtx.moveTo(x, y) : aCtx.lineTo(x, y);
-      }
-      aCtx.stroke();
-      requestAnimationFrame(drawAudioWavy);
-    }
-    requestAnimationFrame(drawAudioWavy);
-
-    function playWarmChord(freqs) {
-      if (!webAudio) return;
-      const now = webAudio.currentTime;
-      freqs.forEach(f => {
-        const osc = webAudio.createOscillator();
-        const g = webAudio.createGain();
-        osc.type = 'sine';
-        osc.frequency.setValueAtTime(f, now);
-        g.gain.setValueAtTime(0.0001, now);
-        g.gain.exponentialRampToValueAtTime(0.035, now + 0.8);
-        g.gain.exponentialRampToValueAtTime(0.0001, now + 3.4);
-        osc.connect(g);
-        g.connect(masterGain);
-        osc.start(now);
-        osc.stop(now + 3.5);
-      });
-    }
-
-    audioBtn.addEventListener('click', () => {
-      audioPlaying = !audioPlaying;
-      audioIcon.textContent = audioPlaying ? 'pause' : 'play_arrow';
-      audioLabel.textContent = audioPlaying ? t().audioPlay : t().audioPause;
-
-      if (audioPlaying) {
-        if (!webAudio) {
-          webAudio = new (window.AudioContext || window.webkitAudioContext)();
-          masterGain = webAudio.createGain();
-          masterGain.connect(webAudio.destination);
-        }
-        if (webAudio.state === 'suspended') webAudio.resume();
-        const chords = [
-          [261.63, 329.63, 392.00, 493.88],
-          [220.00, 261.63, 329.63, 392.00],
-          [174.61, 220.00, 261.63, 329.63],
-          [196.00, 246.94, 293.66, 349.23]
-        ];
-        let step = 0;
-        playWarmChord(chords[step]);
-        chordTimer = setInterval(() => { step = (step + 1) % chords.length; playWarmChord(chords[step]); }, 3200);
-      } else {
-        clearInterval(chordTimer);
-      }
-    });
-
-    /* ========================================================================
-       9. RECAPTCHA, CONFETTI, MODALS, SNACKBAR & CLOCK
-       ======================================================================== */
-    function renderRecaptchaWidget() {
-      const mount = document.getElementById('recaptchaMount');
-      if (!mount) return;
-      if (isFileProtocol) {
-        mount.innerHTML = `<div class="file-notice">${t().fileNotice}</div>`;
-        return;
-      }
-      if (!recaptchaReady || typeof grecaptcha === 'undefined') return;
-      mount.innerHTML = '';
-      const box = document.createElement('div');
-      mount.appendChild(box);
-      try {
-        recaptchaWidgetId = grecaptcha.render(box, {
-          sitekey: RECAPTCHA_SITE_KEY,
-          theme: currentTheme === 'dark' ? 'dark' : 'light'
-        });
-      } catch (err) { console.warn(err); }
-    }
-
-    window.onRecaptchaLoad = function () {
-      recaptchaReady = true;
-      renderRecaptchaWidget();
-    };
-
-    document.querySelectorAll('#topicChips .topic-chip').forEach((chip, idx) => {
-      chip.addEventListener('click', () => {
-        document.querySelectorAll('#topicChips .topic-chip').forEach(c => c.classList.remove('selected'));
-        chip.classList.add('selected');
-        selectedTopicIdx = idx;
-      });
-    });
-
-    const contactForm = document.getElementById('contactForm');
-    const recaptchaShell = document.getElementById('recaptchaShell');
-    contactForm.addEventListener('submit', function (e) {
-      e.preventDefault();
-      if (!isFileProtocol) {
-        if (typeof grecaptcha === 'undefined' || recaptchaWidgetId === null) {
-          showToast(t().toastRecaptchaLoading);
-          return;
-        }
-        const token = grecaptcha.getResponse(recaptchaWidgetId);
-        if (!token) {
-          recaptchaShell.classList.remove('error-shake');
-          void recaptchaShell.offsetWidth;
-          recaptchaShell.classList.add('error-shake');
-          showToast(t().toastRecaptchaCheck);
-          return;
-        }
-      }
-      const r = this.querySelector('button[type="submit"]').getBoundingClientRect();
-      burstConfetti(r.left + r.width / 2, r.top);
-      const topicName = t().topics[selectedTopicIdx] || '';
-      showToast(`${t().toastSent}"${topicName}"!`);
-      this.reset();
-      if (!isFileProtocol && typeof grecaptcha !== 'undefined' && recaptchaWidgetId !== null) {
-        grecaptcha.reset(recaptchaWidgetId);
-      }
-      closeModal('contactModal');
-    });
-
-    const cCanvas = document.getElementById('confetti');
-    const cCtx = cCanvas.getContext('2d');
-    let parts = [];
-    function fitConfetti() { cCanvas.width = window.innerWidth; cCanvas.height = window.innerHeight; }
-    fitConfetti();
-    window.addEventListener('resize', fitConfetti);
-
-    function burstConfetti(ox, oy) {
-      const cs = getComputedStyle(rootEl);
-      const cols = [cs.getPropertyValue('--primary').trim(), cs.getPropertyValue('--primary-container').trim(), cs.getPropertyValue('--tertiary').trim(), '#22C55E', '#F59E0B'];
-      for (let i = 0; i < 36; i++) {
-        const a = Math.random() * Math.PI * 2, v = 4 + Math.random() * 8;
-        parts.push({ x: ox, y: oy, vx: Math.cos(a) * v, vy: Math.sin(a) * v - 4.5, s: 5 + Math.random() * 6, r: Math.random() * 6, vr: (Math.random() - 0.5) * 0.2, c: cols[i % cols.length], t: i % 3, life: 1 });
-      }
-      if (parts.length <= 36) requestAnimationFrame(tickConfetti);
-    }
-    function tickConfetti() {
-      cCtx.clearRect(0, 0, cCanvas.width, cCanvas.height);
-      parts.forEach(p => {
-        p.x += p.vx; p.y += p.vy; p.vy += 0.26; p.vx *= 0.985; p.r += p.vr; p.life -= 0.016;
-        cCtx.save(); cCtx.translate(p.x, p.y); cCtx.rotate(p.r);
-        cCtx.globalAlpha = Math.max(0, p.life); cCtx.fillStyle = p.c;
-        if (p.t === 0) { cCtx.beginPath(); cCtx.arc(0, 0, p.s / 2, 0, Math.PI * 2); cCtx.fill(); }
-        else if (p.t === 1) { cCtx.beginPath(); cCtx.roundRect(-p.s, -p.s / 3, p.s * 2, p.s * 0.66, 4); cCtx.fill(); }
-        else { cCtx.fillRect(-p.s / 2, -p.s / 2, p.s, p.s); }
-        cCtx.restore();
-      });
-      parts = parts.filter(p => p.life > 0);
-      if (parts.length > 0) requestAnimationFrame(tickConfetti);
-    }
-
-    let waves = parseInt(localStorage.getItem('m3_pure_waves') || '142', 10);
-    const waveCountEl = document.getElementById('waveCount');
-    waveCountEl.textContent = waves;
-    document.getElementById('waveBtn').addEventListener('click', function () {
-      waves += 1;
-      waveCountEl.textContent = waves;
-      localStorage.setItem('m3_pure_waves', String(waves));
-      const r = this.getBoundingClientRect();
-      burstConfetti(r.left + r.width / 2, r.top + r.height / 2);
-      showToast(t().toastWave);
-    });
-
-    let toastTimer;
+    let toastTimer = null;
     function showToast(msg) {
-      const sb = document.getElementById('snackbar');
-      document.getElementById('snackbarText').textContent = msg;
-      sb.classList.add('show');
+      const el = document.getElementById('snackbar');
+      el.textContent = msg;
+      el.classList.add('show');
       clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => sb.classList.remove('show'), 2800);
+      toastTimer = setTimeout(() => el.classList.remove('show'), 2200);
     }
-    function openModal(id) { document.getElementById(id).classList.add('open'); }
-    function closeModal(id) { document.getElementById(id).classList.remove('open'); }
-    document.querySelectorAll('.modal-backdrop').forEach(bd => {
-      bd.addEventListener('click', e => { if (e.target === bd) bd.classList.remove('open'); });
-    });
-
-    document.getElementById('qrBtn').addEventListener('click', () => openModal('qrModal'));
-    document.getElementById('openContactBtn').addEventListener('click', () => openModal('contactModal'));
-    document.getElementById('fabContactBtn').addEventListener('click', () => openModal('contactModal'));
-
-    function copyEmail(el) {
-      navigator.clipboard.writeText('hello@minhanh.dev').catch(() => {});
-      const r = el.getBoundingClientRect();
-      burstConfetti(r.left + r.width / 2, r.top);
-      showToast(t().toastCopiedEmail);
-    }
-    document.getElementById('copyEmailBtn').addEventListener('click', function () { copyEmail(this); });
-    document.getElementById('copyEmailQuickBtn').addEventListener('click', function () { copyEmail(this); });
-    function copyEmailAndClose() {
-      navigator.clipboard.writeText('hello@minhanh.dev').catch(() => {});
-      closeModal('contactModal');
-      showToast(t().toastCopiedEmail);
-    }
-
-    document.getElementById('shareBtn').addEventListener('click', async () => {
-      if (navigator.share) {
-        try { await navigator.share({ title: document.title, url: location.href }); } catch {}
-      } else {
-        await navigator.clipboard.writeText(location.href).catch(() => {});
-        showToast(t().toastCopiedLink);
-      }
-    });
-
-    function openProject(key) {
-      const data = t().projects[key];
-      if (!data) return;
-      document.getElementById('projTag').textContent = data.tag;
-      document.getElementById('projTitle').textContent = data.title;
-      document.getElementById('projDesc').textContent = data.desc;
-      document.getElementById('projHighlights').innerHTML = data.points.map(p => `<div>${p}</div>`).join('');
-      openModal('projectModal');
-    }
-
-    function updateClock() {
-      document.getElementById('clock').textContent = new Date().toLocaleTimeString(t().locale, { hour: '2-digit', minute: '2-digit' });
-    }
-    setInterval(updateClock, 15000);
-
-    // Áp dụng ngôn ngữ ngay khi vào web rồi chạy màn hình 8s Cookie
-    applyLanguage(currentLang, false);
-    startCookieSplash();
   </script>
 </body>
 </html>
