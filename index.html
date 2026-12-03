@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>SomethingOS 3.0 — Material 3 Expressive</title>
+  <title>SomethingOS 3.5 — Material 3 Expressive + Store</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet" />
@@ -22,7 +22,7 @@
     [data-icon-shape="cookie"]   { --icon-radius: 26px 11px 26px 11px; }
     [data-icon-shape="teardrop"] { --icon-radius: 26px 26px 7px 26px; }
 
-    /* 5 DYNAMIC COLOR THEMES (DARK & LIGHT) */
+    /* 6 DYNAMIC COLOR THEMES (DARK & LIGHT) */
     [data-theme="violet"][data-mode="dark"] {
       --md-primary:#D0BCFF; --md-on-primary:#381E72; --md-primary-container:#4F378B; --md-on-primary-container:#EADDFF;
       --md-secondary-container:#4A4458; --md-on-secondary-container:#E8DEF8;
@@ -113,6 +113,25 @@
       --md-on-surface:#111; --md-on-surface-variant:#525252; --md-outline-variant:#C6C6C6;
       --wall-1:#e4e4e7; --wall-2:#d4d4d8; --wall-3:#fecaca;
     }
+    /* BONUS STORE THEME: SUNSET GOLD */
+    [data-theme="gold"][data-mode="dark"] {
+      --md-primary:#F6C445; --md-on-primary:#3F2E00; --md-primary-container:#5A4300; --md-on-primary-container:#FFE08E;
+      --md-secondary-container:#4D4632; --md-on-secondary-container:#EDE2C7;
+      --md-tertiary:#FFB4A1; --md-tertiary-container:#6B2A1B; --md-on-tertiary-container:#FFDAD1;
+      --md-surface:#16130C; --md-surface-dim:#0F0D07; --md-surface-container-low:#1E1B13;
+      --md-surface-container:#231F17; --md-surface-container-high:#2E2920; --md-surface-container-highest:#39342A;
+      --md-on-surface:#EAE1D3; --md-on-surface-variant:#CEC6B4; --md-outline-variant:#4C4639;
+      --wall-1:#78350f; --wall-2:#d97706; --wall-3:#be123c;
+    }
+    [data-theme="gold"][data-mode="light"] {
+      --md-primary:#7A5900; --md-on-primary:#FFF; --md-primary-container:#FFE08E; --md-on-primary-container:#261A00;
+      --md-secondary-container:#EDE2C7; --md-on-secondary-container:#221B0B;
+      --md-tertiary:#8F402E; --md-tertiary-container:#FFDAD1; --md-on-tertiary-container:#3B0902;
+      --md-surface:#FFFBF2; --md-surface-dim:#E2D9C9; --md-surface-container-low:#FBF3E5;
+      --md-surface-container:#F6EDDF; --md-surface-container-high:#EFE7D9; --md-surface-container-highest:#EAE1D3;
+      --md-on-surface:#1E1B13; --md-on-surface-variant:#4C4639; --md-outline-variant:#CEC6B4;
+      --wall-1:#fde68a; --wall-2:#fbbf24; --wall-3:#fecdd3;
+    }
 
     * { box-sizing:border-box; margin:0; padding:0; -webkit-tap-highlight-color:transparent; user-select:none; }
     body {
@@ -160,11 +179,7 @@
     .status-left { display:flex; align-items:center; gap:6px; cursor:pointer; }
     .status-right { display:flex; align-items:center; gap:5px; cursor:pointer; }
     .status-right .material-symbols-rounded { font-size:15px; }
-    .live-capsule {
-      display:inline-flex; align-items:center; gap:4px; background:var(--md-primary); color:var(--md-on-primary);
-      padding:3px 9px; border-radius:999px; font-size:10.5px; font-weight:800; border:none; font-family:inherit; cursor:pointer;
-      transition:transform .25s var(--spring-spatial);
-    }
+    .live-capsule { display:inline-flex; align-items:center; gap:4px; background:var(--md-primary); color:var(--md-on-primary); padding:3px 9px; border-radius:999px; font-size:10.5px; font-weight:800; border:none; font-family:inherit; cursor:pointer; transition:transform .25s var(--spring-spatial); }
     .live-capsule:active { transform:scale(0.9); }
 
     .capsule-expanded {
@@ -175,19 +190,11 @@
     .capsule-expanded.open { transform:translateY(0) scale(1); opacity:1; pointer-events:auto; }
 
     /* AOD & LOCKSCREEN */
-    .aod-screen {
-      position:absolute; inset:0; z-index:68; background:#000; color:#fff;
-      display:flex; flex-direction:column; align-items:center; justify-content:space-between; padding:96px 24px 60px;
-      opacity:0; pointer-events:none; transition:opacity .4s; cursor:pointer;
-    }
+    .aod-screen { position:absolute; inset:0; z-index:68; background:#000; color:#fff; display:flex; flex-direction:column; align-items:center; justify-content:space-between; padding:96px 24px 60px; opacity:0; pointer-events:none; transition:opacity .4s; cursor:pointer; }
     .aod-screen.active { opacity:1; pointer-events:auto; }
     .aod-clock { font-family:var(--font-display); font-size:76px; font-weight:700; letter-spacing:-0.04em; color:var(--md-primary); }
 
-    .lockscreen {
-      position:absolute; inset:0; z-index:65; display:flex; flex-direction:column; justify-content:space-between;
-      padding:62px 24px 36px; backdrop-filter:blur(18px); background:linear-gradient(180deg, rgba(0,0,0,0.18), rgba(0,0,0,0.46));
-      transition:transform .52s var(--spring-spatial), opacity .38s;
-    }
+    .lockscreen { position:absolute; inset:0; z-index:65; display:flex; flex-direction:column; justify-content:space-between; padding:62px 24px 36px; backdrop-filter:blur(18px); background:linear-gradient(180deg, rgba(0,0,0,0.18), rgba(0,0,0,0.46)); transition:transform .52s var(--spring-spatial), opacity .38s; }
     .lockscreen.unlocked { transform:translateY(-104%) scale(0.96); opacity:0; pointer-events:none; }
     .lock-date { font-size:14.5px; font-weight:600; color:#fff; opacity:.9; }
     .lock-clock { font-family:var(--font-display); font-size:82px; font-weight:700; line-height:.92; letter-spacing:-0.04em; color:var(--md-primary-container); }
@@ -195,75 +202,67 @@
     .lock-weather-chip { margin-top:8px; display:inline-flex; align-items:center; gap:6px; background:rgba(255,255,255,0.16); backdrop-filter:blur(12px); color:#fff; padding:7px 13px; border-radius:999px; font-size:12.5px; font-weight:600; }
     .lock-live-card { background:var(--md-surface-container-high); color:var(--md-on-surface); border-radius:28px; padding:15px; display:flex; align-items:center; gap:13px; box-shadow:0 12px 32px rgba(0,0,0,0.28); }
     .live-badge-icon { width:42px; height:42px; border-radius:15px; background:var(--md-primary); color:var(--md-on-primary); display:flex; align-items:center; justify-content:center; flex-shrink:0; }
-    .fp-btn {
-      width:66px; height:66px; border-radius:24px; border:none; background:var(--md-primary-container); color:var(--md-on-primary-container);
-      display:flex; align-items:center; justify-content:center; cursor:pointer; box-shadow:0 10px 26px rgba(0,0,0,0.3);
-      transition:transform .25s var(--spring-spatial), border-radius .25s;
-    }
+    .fp-btn { width:66px; height:66px; border-radius:24px; border:none; background:var(--md-primary-container); color:var(--md-on-primary-container); display:flex; align-items:center; justify-content:center; cursor:pointer; box-shadow:0 10px 26px rgba(0,0,0,0.3); transition:transform .25s var(--spring-spatial), border-radius .25s; }
     .fp-btn:active { transform:scale(0.9); border-radius:999px; }
 
     /* HOME SCREEN */
     .homescreen { position:relative; z-index:10; flex:1; display:flex; flex-direction:column; padding:4px 18px 40px; overflow:hidden; }
-    .at-a-glance { padding:4px 2px 10px; display:flex; justify-content:space-between; align-items:center; }
-    .glance-date { font-size:17px; font-weight:700; letter-spacing:-0.02em; }
-    .glance-sub { font-size:12px; color:var(--md-on-surface-variant); display:flex; align-items:center; gap:4px; margin-top:2px; }
+    .at-a-glance { padding:4px 2px 8px; display:flex; justify-content:space-between; align-items:center; }
+    .glance-date { font-size:16.5px; font-weight:700; letter-spacing:-0.02em; }
+    .glance-sub { font-size:11.5px; color:var(--md-on-surface-variant); display:flex; align-items:center; gap:4px; margin-top:2px; }
     .qs-shortcut-pill { display:flex; align-items:center; gap:4px; padding:7px 11px; border-radius:999px; border:none; background:var(--md-surface-container-high); color:var(--md-on-surface); font-family:inherit; font-size:11.5px; font-weight:700; cursor:pointer; }
 
-    .widgets-stack { display:flex; flex-direction:column; gap:10px; margin-bottom:10px; }
-    .widget-row { display:grid; grid-template-columns:1.18fr 1fr; gap:10px; }
-    .expressive-card { background:var(--md-surface-container-low); border-radius:26px; padding:12px 14px; transition:transform .3s var(--spring-spatial), background .3s; }
+    .widgets-stack { display:flex; flex-direction:column; gap:9px; margin-bottom:10px; }
+    .widget-row { display:grid; grid-template-columns:1.18fr 1fr; gap:9px; }
+    .expressive-card { background:var(--md-surface-container-low); border-radius:24px; padding:11px 14px; transition:transform .3s var(--spring-spatial), background .3s; }
     .expressive-card.tinted { background:var(--md-primary-container); color:var(--md-on-primary-container); }
     .expressive-card.tertiary { background:var(--md-tertiary-container); color:var(--md-on-tertiary-container); }
-    .clock-widget,.ai-widget { display:flex; flex-direction:column; justify-content:space-between; min-height:98px; cursor:pointer; }
+    .clock-widget,.ai-widget { display:flex; flex-direction:column; justify-content:space-between; min-height:92px; cursor:pointer; }
     .clock-widget:active,.ai-widget:active { transform:scale(0.96); }
-    .cw-time { font-family:var(--font-display); font-size:33px; font-weight:700; letter-spacing:-0.04em; line-height:1; }
+    .cw-time { font-family:var(--font-display); font-size:32px; font-weight:700; letter-spacing:-0.04em; line-height:1; }
 
-    .media-widget { display:flex; flex-direction:column; gap:8px; background:var(--md-surface-container); }
+    .media-widget { display:flex; flex-direction:column; gap:7px; background:var(--md-surface-container); }
     .media-top { display:flex; align-items:center; gap:10px; }
-    .album-art { width:40px; height:40px; border-radius:14px; background:linear-gradient(135deg, var(--md-primary), var(--md-tertiary)); display:flex; align-items:center; justify-content:center; color:var(--md-on-primary); flex-shrink:0; }
-    .play-morph-btn { width:38px; height:38px; border:none; border-radius:999px; background:var(--md-primary); color:var(--md-on-primary); display:flex; align-items:center; justify-content:center; cursor:pointer; transition:all .35s var(--spring-spatial); }
-    .play-morph-btn.playing { border-radius:12px; }
+    .album-art { width:38px; height:38px; border-radius:13px; background:linear-gradient(135deg, var(--md-primary), var(--md-tertiary)); display:flex; align-items:center; justify-content:center; color:var(--md-on-primary); flex-shrink:0; }
+    .play-morph-btn { width:36px; height:36px; border:none; border-radius:999px; background:var(--md-primary); color:var(--md-on-primary); display:flex; align-items:center; justify-content:center; cursor:pointer; transition:all .35s var(--spring-spatial); }
+    .play-morph-btn.playing { border-radius:11px; }
     .play-morph-btn:active { transform:scale(0.88); }
 
-    .palette-bar { display:flex; align-items:center; justify-content:space-between; background:var(--md-surface-container-low); padding:6px 11px; border-radius:999px; margin-bottom:12px; }
-    .palette-dots { display:flex; align-items:center; gap:7px; }
-    .p-dot { width:21px; height:21px; border-radius:999px; border:2px solid transparent; cursor:pointer; transition:transform .25s var(--spring-spatial), border-radius .25s; }
+    .palette-bar { display:flex; align-items:center; justify-content:space-between; background:var(--md-surface-container-low); padding:6px 10px; border-radius:999px; margin-bottom:10px; }
+    .palette-dots { display:flex; align-items:center; gap:6px; }
+    .p-dot { width:20px; height:20px; border-radius:999px; border:2px solid transparent; cursor:pointer; transition:transform .25s var(--spring-spatial), border-radius .25s; }
     .p-dot.active { transform:scale(1.16); border-color:var(--md-on-surface); border-radius:7px; }
     .mode-toggle-chip { display:flex; align-items:center; gap:4px; padding:4px 10px; border-radius:999px; border:none; background:var(--md-secondary-container); color:var(--md-on-secondary-container); font-family:inherit; font-size:11px; font-weight:700; cursor:pointer; }
 
-    .app-grid { display:grid; grid-template-columns:repeat(4, 1fr); gap:12px 8px; margin-bottom:auto; }
-    .app-item { display:flex; flex-direction:column; align-items:center; gap:5px; background:none; border:none; color:var(--md-on-surface); font-family:inherit; cursor:pointer; }
+    /* SCROLLABLE HOME APP GRID */
+    .app-grid-scroll { flex:1; overflow-y:auto; margin-bottom:8px; padding-top:2px; }
+    .app-grid-scroll::-webkit-scrollbar { display:none; }
+    .app-grid { display:grid; grid-template-columns:repeat(4, 1fr); gap:11px 8px; }
+    .app-item { display:flex; flex-direction:column; align-items:center; gap:5px; background:none; border:none; color:var(--md-on-surface); font-family:inherit; cursor:pointer; position:relative; }
     .app-icon {
-      width:52px; height:52px; border-radius:var(--icon-radius); background:var(--md-secondary-container); color:var(--md-on-secondary-container);
+      width:51px; height:51px; border-radius:var(--icon-radius); background:var(--md-secondary-container); color:var(--md-on-secondary-container);
       display:flex; align-items:center; justify-content:center; box-shadow:0 6px 14px rgba(0,0,0,0.12);
       transition:transform .3s var(--spring-spatial), border-radius .3s;
     }
     .app-item:hover .app-icon { transform:translateY(-2px) scale(1.04); }
     .app-item:active .app-icon { transform:scale(0.88); border-radius:14px; }
-    .app-icon .material-symbols-rounded { font-size:25px; }
+    .app-icon .material-symbols-rounded { font-size:24px; }
     .app-icon.primary { background:var(--md-primary); color:var(--md-on-primary); }
     .app-icon.tertiary { background:var(--md-tertiary-container); color:var(--md-on-tertiary-container); }
-    .app-label { font-size:11px; font-weight:600; text-align:center; white-space:nowrap; }
+    .app-icon.store { background:linear-gradient(135deg, var(--md-primary), var(--md-tertiary)); color:var(--md-on-primary); }
+    .app-label { font-size:10.5px; font-weight:600; text-align:center; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; max-width:74px; }
 
-    .floating-dock { background:var(--md-surface-container-high); border-radius:30px; padding:8px 12px; display:flex; align-items:center; justify-content:space-around; box-shadow:0 12px 28px rgba(0,0,0,0.22); }
-    .dock-btn { width:44px; height:44px; border-radius:16px; border:none; background:var(--md-primary-container); color:var(--md-on-primary-container); display:flex; align-items:center; justify-content:center; cursor:pointer; transition:transform .3s var(--spring-spatial), border-radius .25s; }
+    .floating-dock { background:var(--md-surface-container-high); border-radius:30px; padding:8px 12px; display:flex; align-items:center; justify-content:space-around; box-shadow:0 12px 28px rgba(0,0,0,0.22); flex-shrink:0; }
+    .dock-btn { width:43px; height:43px; border-radius:16px; border:none; background:var(--md-primary-container); color:var(--md-on-primary-container); display:flex; align-items:center; justify-content:center; cursor:pointer; transition:transform .3s var(--spring-spatial), border-radius .25s; }
     .dock-btn:active { transform:scale(0.86); border-radius:999px; }
 
     /* APP DRAWER & RECENTS */
-    .app-drawer {
-      position:absolute; inset:0; z-index:50; background:color-mix(in srgb, var(--md-surface) 92%, transparent);
-      backdrop-filter:blur(26px); padding:50px 18px 50px; display:flex; flex-direction:column;
-      transform:translateY(100%); opacity:0; pointer-events:none; transition:transform .42s var(--spring-snappy), opacity .25s;
-    }
+    .app-drawer { position:absolute; inset:0; z-index:50; background:color-mix(in srgb, var(--md-surface) 92%, transparent); backdrop-filter:blur(26px); padding:50px 18px 50px; display:flex; flex-direction:column; transform:translateY(100%); opacity:0; pointer-events:none; transition:transform .42s var(--spring-snappy), opacity .25s; }
     .app-drawer.open { transform:translateY(0); opacity:1; pointer-events:auto; }
-    .drawer-search { background:var(--md-surface-container-high); border-radius:999px; padding:10px 16px; display:flex; align-items:center; gap:10px; margin-bottom:18px; }
+    .drawer-search { background:var(--md-surface-container-high); border-radius:999px; padding:10px 16px; display:flex; align-items:center; gap:10px; margin-bottom:16px; }
     .drawer-search input { background:none; border:none; outline:none; color:var(--md-on-surface); font-family:inherit; font-size:14px; width:100%; }
 
-    .recents-overlay {
-      position:absolute; inset:0; z-index:58; background:color-mix(in srgb, var(--md-surface-dim) 86%, transparent);
-      backdrop-filter:blur(24px); padding:54px 18px 52px; display:flex; flex-direction:column;
-      transform:scale(0.9); opacity:0; pointer-events:none; transition:all .34s var(--spring-spatial);
-    }
+    .recents-overlay { position:absolute; inset:0; z-index:58; background:color-mix(in srgb, var(--md-surface-dim) 86%, transparent); backdrop-filter:blur(24px); padding:54px 18px 52px; display:flex; flex-direction:column; transform:scale(0.9); opacity:0; pointer-events:none; transition:all .34s var(--spring-spatial); }
     .recents-overlay.open { transform:scale(1); opacity:1; pointer-events:auto; }
     .recents-list { flex:1; overflow-y:auto; display:flex; flex-direction:column; gap:12px; padding:6px 2px; }
     .recents-list::-webkit-scrollbar { display:none; }
@@ -271,11 +270,7 @@
     .recent-card:active { transform:scale(0.96); }
 
     /* QUICK SETTINGS */
-    .qs-shade {
-      position:absolute; inset:0; z-index:60; background:color-mix(in srgb, var(--md-surface) 84%, transparent);
-      backdrop-filter:blur(28px); display:flex; flex-direction:column; padding:46px 18px 24px;
-      transform:translateY(-102%); opacity:0; pointer-events:none; transition:transform .45s var(--spring-snappy), opacity .3s; overflow-y:auto;
-    }
+    .qs-shade { position:absolute; inset:0; z-index:60; background:color-mix(in srgb, var(--md-surface) 84%, transparent); backdrop-filter:blur(28px); display:flex; flex-direction:column; padding:46px 18px 24px; transform:translateY(-102%); opacity:0; pointer-events:none; transition:transform .45s var(--spring-snappy), opacity .3s; overflow-y:auto; }
     .qs-shade.open { transform:translateY(0); opacity:1; pointer-events:auto; }
     .qs-shade::-webkit-scrollbar { display:none; }
     .qs-header { display:flex; align-items:center; justify-content:space-between; margin-bottom:12px; }
@@ -289,10 +284,7 @@
     .m3e-range-input { position:absolute; inset:0; width:100%; height:100%; opacity:0; cursor:pointer; z-index:3; }
 
     .qs-grid { display:grid; grid-template-columns:repeat(4, 1fr); gap:9px; margin-bottom:14px; }
-    .qs-tile {
-      grid-column:span 2; height:62px; border-radius:22px; border:none; background:var(--md-surface-container-high); color:var(--md-on-surface);
-      padding:0 12px; display:flex; align-items:center; gap:9px; font-family:inherit; cursor:pointer; position:relative; transition:all .35s var(--spring-spatial);
-    }
+    .qs-tile { grid-column:span 2; height:60px; border-radius:22px; border:none; background:var(--md-surface-container-high); color:var(--md-on-surface); padding:0 12px; display:flex; align-items:center; gap:9px; font-family:inherit; cursor:pointer; position:relative; transition:all .35s var(--spring-spatial); }
     .qs-tile.compact { grid-column:span 1; justify-content:center; padding:0; }
     .qs-tile.compact .qs-text { display:none; }
     .qs-tile.active { background:var(--md-primary); color:var(--md-on-primary); border-radius:999px; }
@@ -320,7 +312,7 @@
     .screenshot-thumb { position:absolute; left:16px; bottom:44px; z-index:84; background:var(--md-surface-container-highest); border-radius:22px; padding:10px 12px; display:flex; align-items:center; gap:10px; box-shadow:0 14px 32px rgba(0,0,0,0.45); transform:translateX(-140%); transition:transform .35s var(--spring-spatial); }
     .screenshot-thumb.show { transform:translateX(0); }
 
-    /* FULLSCREEN APP WINDOWS */
+    /* APP WINDOWS */
     .app-window { position:absolute; inset:0; z-index:45; background:var(--md-surface); display:flex; flex-direction:column; padding-top:44px; transform:translateY(36px) scale(0.92); opacity:0; pointer-events:none; transition:transform .4s var(--spring-spatial), opacity .24s; }
     .app-window.open { transform:translateY(0) scale(1); opacity:1; pointer-events:auto; }
     .app-topbar { padding:6px 18px 12px; display:flex; align-items:center; gap:10px; }
@@ -330,7 +322,7 @@
     .app-scroll { flex:1; overflow-y:auto; padding:0 18px 64px; }
     .app-scroll::-webkit-scrollbar { display:none; }
 
-    /* SEGMENTED LISTS & COMPONENTS */
+    /* SHARED COMPONENTS */
     .seg-group-title { font-size:12px; font-weight:700; color:var(--md-primary); margin:12px 8px 6px; }
     .seg-list { display:flex; flex-direction:column; gap:3px; }
     .seg-item { background:var(--md-surface-container); padding:13px 15px; border-radius:8px; display:flex; align-items:center; gap:13px; border:none; color:var(--md-on-surface); font-family:inherit; text-align:left; width:100%; cursor:pointer; transition:transform .2s var(--spring-spatial), background .2s; }
@@ -339,7 +331,7 @@
     .seg-item:only-child { border-radius:24px; }
     .seg-item:active { transform:scale(0.98); background:var(--md-surface-container-high); }
     .seg-icon { width:38px; height:38px; border-radius:13px; display:flex; align-items:center; justify-content:center; flex-shrink:0; color:#fff; }
-    .seg-info { flex:1; }
+    .seg-info { flex:1; min-width:0; }
     .seg-title { font-size:14px; font-weight:700; }
     .seg-desc { font-size:11.5px; color:var(--md-on-surface-variant); margin-top:2px; }
 
@@ -361,12 +353,11 @@
     .split-menu button:hover { background:var(--md-primary-container); }
 
     .btn-group { display:flex; gap:4px; }
-    .grp-btn { flex:1; height:40px; border:none; border-radius:10px; background:var(--md-surface-container-highest); color:var(--md-on-surface); font-family:inherit; font-size:12px; font-weight:700; cursor:pointer; transition:all .28s var(--spring-spatial); }
+    .grp-btn { flex:1; height:38px; border:none; border-radius:10px; background:var(--md-surface-container-highest); color:var(--md-on-surface); font-family:inherit; font-size:11.5px; font-weight:700; cursor:pointer; transition:all .28s var(--spring-spatial); }
     .grp-btn:first-child { border-radius:999px 10px 10px 999px; }
     .grp-btn:last-child { border-radius:10px 999px 999px 10px; }
     .grp-btn.selected { background:var(--md-primary); color:var(--md-on-primary); border-radius:999px !important; flex:1.25; }
 
-    /* FAB MENU */
     .fab-menu-area { display:flex; flex-direction:column; align-items:flex-end; gap:8px; }
     .fab-sub-items { display:flex; flex-direction:column; align-items:flex-end; gap:8px; max-height:0; overflow:hidden; opacity:0; transition:all .35s var(--spring-spatial); }
     .fab-sub-items.open { max-height:180px; opacity:1; }
@@ -374,7 +365,20 @@
     .fab-main { width:52px; height:52px; border-radius:16px; border:none; background:var(--md-primary); color:var(--md-on-primary); display:flex; align-items:center; justify-content:center; cursor:pointer; transition:all .3s var(--spring-spatial); }
     .fab-main.open { border-radius:999px; transform:rotate(45deg); }
 
-    /* CALCULATOR */
+    /* STORE APP SPECIFIC */
+    .store-hero {
+      background:linear-gradient(135deg, var(--md-primary-container), var(--md-tertiary-container));
+      color:var(--md-on-primary-container); border-radius:28px; padding:18px; margin-bottom:12px; position:relative; overflow:hidden;
+    }
+    .store-action-btn {
+      min-width:86px; height:34px; padding:0 14px; border-radius:999px; border:none;
+      background:var(--md-primary); color:var(--md-on-primary); font-family:inherit; font-size:12px; font-weight:700;
+      cursor:pointer; transition:all .25s var(--spring-spatial); flex-shrink:0;
+    }
+    .store-action-btn.installed { background:var(--md-surface-container-highest); color:var(--md-primary); }
+    .store-action-btn:active { transform:scale(0.9); }
+
+    /* CALCULATOR, AI, SKETCH, GAME */
     .calc-display { background:var(--md-surface-container); border-radius:28px; padding:18px; text-align:right; margin-bottom:12px; min-height:114px; display:flex; flex-direction:column; justify-content:flex-end; }
     .calc-expr { font-size:14px; color:var(--md-on-surface-variant); min-height:18px; }
     .calc-res { font-family:var(--font-display); font-size:42px; font-weight:700; overflow:hidden; text-overflow:ellipsis; }
@@ -385,7 +389,6 @@
     .calc-key.ac { background:var(--md-tertiary-container); color:var(--md-on-tertiary-container); }
     .calc-key.eq { background:var(--md-primary); color:var(--md-on-primary); }
 
-    /* AI CHAT */
     .ai-chat-box { flex:1; overflow-y:auto; padding:0 18px 10px; display:flex; flex-direction:column; gap:9px; }
     .ai-chat-box::-webkit-scrollbar { display:none; }
     .chat-msg { max-width:84%; padding:10px 14px; border-radius:20px; font-size:13px; line-height:1.45; }
@@ -396,6 +399,11 @@
     .ai-chip { white-space:nowrap; padding:7px 12px; border-radius:999px; border:none; background:var(--md-primary-container); color:var(--md-on-primary-container); font-family:inherit; font-size:11.5px; font-weight:700; cursor:pointer; }
     .ai-input-bar { margin:4px 18px 42px; background:var(--md-surface-container-high); border-radius:999px; padding:6px 6px 6px 15px; display:flex; align-items:center; gap:8px; }
     .ai-input-bar input { flex:1; background:none; border:none; outline:none; color:var(--md-on-surface); font-family:inherit; font-size:13.5px; }
+
+    .xo-grid { display:grid; grid-template-columns:repeat(3, 1fr); gap:10px; margin:16px 0; }
+    .xo-cell { height:94px; border-radius:26px; border:none; background:var(--md-surface-container-high); color:var(--md-on-surface); font-family:var(--font-display); font-size:40px; font-weight:700; cursor:pointer; transition:all .25s var(--spring-spatial); }
+    .xo-cell.x { background:var(--md-primary-container); color:var(--md-on-primary-container); border-radius:999px; }
+    .xo-cell.o { background:var(--md-tertiary-container); color:var(--md-on-tertiary-container); border-radius:18px; }
 
     /* VOLUME, SNACKBAR, NAV BAR, BOOT */
     .volume-panel { position:absolute; right:14px; top:185px; z-index:80; background:var(--md-surface-container-high); padding:12px 10px; border-radius:30px; box-shadow:0 16px 40px rgba(0,0,0,0.4); display:flex; flex-direction:column; align-items:center; gap:9px; transform:translateX(130%); transition:transform .35s var(--spring-spatial); }
@@ -418,13 +426,13 @@
 <body>
 
   <aside class="side-guide">
-    <div class="brand-badge"><span class="brand-dot"></span><span>SomethingOS 3.0 • Android 16</span></div>
-    <h1>SomethingOS<br/>Expressive 3.0</h1>
-    <p>Bản nâng cấp toàn diện với Live Capsule, Đa nhiệm (Recents), Ngăn kéo ứng dụng, Always-On Display, Menu nguồn, Cập nhật OTA và 8 ứng dụng hoạt động thật.</p>
-    <div class="tip-item"><span class="material-symbols-rounded">pill</span><span>Chạm <b>Live Capsule</b> cạnh camera đục lỗ để bung thẻ điều khiển trực tiếp.</span></div>
-    <div class="tip-item"><span class="material-symbols-rounded">view_carousel</span><span>Dùng thanh dưới đáy: <b>Quay lại</b> • <b>Home</b> • <b>Đa nhiệm (Recents)</b>.</span></div>
-    <div class="tip-item"><span class="material-symbols-rounded">spark</span><span>Mở <b>Something AI</b> để ra lệnh cho OS (VD: <i>"Đổi màu san hô"</i>, <i>"Chụp màn hình"</i>).</span></div>
-    <div class="tip-item"><span class="material-symbols-rounded">system_update</span><span>Vào <b>Cài đặt → Cập nhật OTA</b> để nâng cấp lên SomethingOS 3.1.</span></div>
+    <div class="brand-badge"><span class="brand-dot"></span><span>SomethingOS 3.5 • Android 16</span></div>
+    <h1>SomethingOS<br/>Expressive + Store</h1>
+    <p>Phiên bản nâng cấp tích hợp <b>Something Store</b>: tải thêm ứng dụng thật (Thời tiết, Vẽ nhanh, Caro XO, Trình duyệt) và gói giao diện mở khóa trực tiếp vào hệ điều hành.</p>
+    <div class="tip-item"><span class="material-symbols-rounded">shopping_bag</span><span>Mở <b>Store</b> trên màn hình chính để tải app & tự động thêm icon ra Home.</span></div>
+    <div class="tip-item"><span class="material-symbols-rounded">pill</span><span>Chạm <b>Live Capsule</b> cạnh camera đục lỗ hoặc thanh trạng thái để mở Quick Settings.</span></div>
+    <div class="tip-item"><span class="material-symbols-rounded">view_carousel</span><span>Thanh điều hướng đáy: <b>Quay lại</b> • <b>Home</b> • <b>Đa nhiệm (Recents)</b>.</span></div>
+    <div class="tip-item"><span class="material-symbols-rounded">spark</span><span>Dùng <b>Something AI</b> để ra lệnh: <i>"Mở Store"</i>, <i>"Đổi màu san hô"</i>, <i>"Chụp màn hình"</i>.</span></div>
   </aside>
 
   <div class="phone-wrapper">
@@ -442,16 +450,16 @@
       <!-- STATUS BAR -->
       <header class="status-bar">
         <div class="status-left">
-          <span id="statusClock" onclick="toggleQS()">15:52</span>
+          <span id="statusClock" onclick="toggleQS()">16:34</span>
           <button class="live-capsule" id="statusCapsule" onclick="toggleCapsule()">
             <span class="material-symbols-rounded" style="font-size:12px;">graphic_eq</span>
-            <span id="capsuleText">Lofi</span>
+            <span>Lofi</span>
           </button>
         </div>
         <div class="status-right" onclick="toggleQS()">
           <span class="material-symbols-rounded">wifi</span>
           <span class="material-symbols-rounded">signal_cellular_alt</span>
-          <span style="font-size:11px;">94%</span>
+          <span style="font-size:11px;">95%</span>
           <span class="material-symbols-rounded">battery_full</span>
         </div>
       </header>
@@ -478,10 +486,10 @@
         </div>
       </div>
 
-      <!-- AOD -->
+      <!-- AOD & LOCKSCREEN -->
       <section class="aod-screen" id="aodScreen" onclick="wakeFromAOD()">
         <div style="text-align:center;">
-          <div class="aod-clock" id="aodClock">15:52</div>
+          <div class="aod-clock" id="aodClock">16:34</div>
           <div style="font-size:14px;opacity:.7;margin-top:6px;" id="aodDate">Thứ 5, 3 Tháng 12 • 27°C</div>
         </div>
         <div style="display:flex;flex-direction:column;align-items:center;gap:8px;opacity:.65;">
@@ -490,24 +498,23 @@
         </div>
       </section>
 
-      <!-- LOCKSCREEN -->
       <section class="lockscreen" id="lockscreen">
         <div>
           <div class="lock-date" id="lockDate">Thứ Năm, 3 Tháng 12</div>
-          <div class="lock-clock" id="lockClock">15:52</div>
+          <div class="lock-clock" id="lockClock">16:34</div>
           <div class="lock-weather-chip"><span class="material-symbols-rounded" style="font-size:15px;">partly_cloudy_day</span><span>27°C • TP. Hồ Chí Minh</span></div>
         </div>
         <div class="lock-live-card">
-          <div class="live-badge-icon"><span class="material-symbols-rounded">local_shipping</span></div>
+          <div class="live-badge-icon"><span class="material-symbols-rounded">shopping_bag</span></div>
           <div style="flex:1;">
-            <div style="font-size:10.5px;font-weight:800;color:var(--md-primary);text-transform:uppercase;">Live Update</div>
-            <div style="font-size:13.5px;font-weight:700;">Đơn hàng đang đến • 4 phút</div>
-            <div style="font-size:11.5px;color:var(--md-on-surface-variant);">SomethingExpress cách 450m</div>
+            <div style="font-size:10.5px;font-weight:800;color:var(--md-primary);text-transform:uppercase;">Something Store</div>
+            <div style="font-size:13.5px;font-weight:700;">Kho ứng dụng M3 Expressive đã sẵn sàng</div>
+            <div style="font-size:11.5px;color:var(--md-on-surface-variant);">Mở khóa để tải Thời tiết, Vẽ nhanh & Caro XO</div>
           </div>
         </div>
         <div style="display:flex;flex-direction:column;align-items:center;gap:12px;">
           <button class="fp-btn" onclick="unlockPhone()"><span class="material-symbols-rounded" style="font-size:32px;">fingerprint</span></button>
-          <span style="font-size:12px;font-weight:600;color:rgba(255,255,255,0.82);">Chạm vân tay để mở SomethingOS 3.0</span>
+          <span style="font-size:12px;font-weight:600;color:rgba(255,255,255,0.82);">Chạm vân tay để vào SomethingOS 3.5</span>
         </div>
       </section>
 
@@ -516,7 +523,7 @@
         <div class="at-a-glance">
           <div>
             <div class="glance-date" id="homeDate">Thứ 5, 3 Tháng 12</div>
-            <div class="glance-sub"><span class="material-symbols-rounded" style="font-size:14px;">sunny</span><span>27°C • SomethingOS 3.0 M3E</span></div>
+            <div class="glance-sub"><span class="material-symbols-rounded" style="font-size:14px;">sunny</span><span>27°C • SomethingOS 3.5 M3E</span></div>
           </div>
           <button class="qs-shortcut-pill" onclick="toggleQS(true)"><span class="material-symbols-rounded" style="font-size:15px;">tune</span><span>QS</span></button>
         </div>
@@ -525,12 +532,12 @@
           <div class="widget-row">
             <div class="expressive-card tinted clock-widget" onclick="openApp('clockApp')">
               <div style="display:flex;justify-content:space-between;font-size:11px;font-weight:700;opacity:.8;"><span>ĐỒNG HỒ</span><span class="material-symbols-rounded" style="font-size:15px;">schedule</span></div>
-              <div class="cw-time" id="widgetClock">15:52</div>
+              <div class="cw-time" id="widgetClock">16:34</div>
               <div style="font-size:11px;opacity:.85;">Bấm giờ & Vòng</div>
             </div>
-            <div class="expressive-card tertiary ai-widget" onclick="openApp('aiApp')">
-              <div style="display:flex;justify-content:space-between;font-size:11px;font-weight:700;opacity:.85;"><span>SOMETHING AI</span><span class="material-symbols-rounded" style="font-size:16px;">spark</span></div>
-              <div style="font-size:13.5px;font-weight:800;line-height:1.25;">Ra lệnh điều khiển OS ngay</div>
+            <div class="expressive-card tertiary ai-widget" onclick="openApp('storeApp')">
+              <div style="display:flex;justify-content:space-between;font-size:11px;font-weight:700;opacity:.85;"><span>STORE M3E</span><span class="material-symbols-rounded" style="font-size:16px;">shopping_bag</span></div>
+              <div style="font-size:13px;font-weight:800;line-height:1.25;">Khám phá & Tải thêm ứng dụng</div>
             </div>
           </div>
 
@@ -543,19 +550,20 @@
               </div>
               <button class="play-morph-btn playing" id="homePlayBtn" onclick="togglePlay()"><span class="material-symbols-rounded" id="homePlayIcon">pause</span></button>
             </div>
-            <svg width="100%" height="16" viewBox="0 0 300 16" preserveAspectRatio="none">
-              <path id="homeWavePath" fill="none" stroke="var(--md-primary)" stroke-width="3.2" stroke-linecap="round" d="M0,8 L300,8" />
+            <svg width="100%" height="15" viewBox="0 0 300 15" preserveAspectRatio="none">
+              <path id="homeWavePath" fill="none" stroke="var(--md-primary)" stroke-width="3.2" stroke-linecap="round" d="M0,7.5 L300,7.5" />
             </svg>
           </div>
         </div>
 
         <div class="palette-bar">
-          <div class="palette-dots">
-            <button class="p-dot active" style="background:#8b5cf6;" onclick="setTheme('violet', this)"></button>
-            <button class="p-dot" style="background:#f43f5e;" onclick="setTheme('coral', this)"></button>
-            <button class="p-dot" style="background:#10b981;" onclick="setTheme('mint', this)"></button>
-            <button class="p-dot" style="background:#06b6d4;" onclick="setTheme('cyan', this)"></button>
-            <button class="p-dot" style="background:linear-gradient(135deg,#fff 50%,#ef4444 50%);" onclick="setTheme('mono', this)"></button>
+          <div class="palette-dots" id="paletteDots">
+            <button class="p-dot active" style="background:#8b5cf6;" title="Electric Violet" onclick="setTheme('violet', this)"></button>
+            <button class="p-dot" style="background:#f43f5e;" title="Coral Sunset" onclick="setTheme('coral', this)"></button>
+            <button class="p-dot" style="background:#10b981;" title="Emerald Mint" onclick="setTheme('mint', this)"></button>
+            <button class="p-dot" style="background:#06b6d4;" title="Cyan Pulse" onclick="setTheme('cyan', this)"></button>
+            <button class="p-dot" style="background:linear-gradient(135deg,#fff 50%,#ef4444 50%);" title="Something Mono" onclick="setTheme('mono', this)"></button>
+            <button class="p-dot" id="goldThemeDot" style="background:#f59e0b;display:none;" title="Sunset Gold (Store)" onclick="setTheme('gold', this)"></button>
           </div>
           <button class="mode-toggle-chip" onclick="toggleDarkMode()">
             <span class="material-symbols-rounded" style="font-size:14px;" id="modeIcon">dark_mode</span>
@@ -563,22 +571,16 @@
           </button>
         </div>
 
-        <div class="app-grid">
-          <button class="app-item" onclick="openApp('settingsApp')"><div class="app-icon primary"><span class="material-symbols-rounded">settings</span></div><span class="app-label">Cài đặt</span></button>
-          <button class="app-item" onclick="openApp('aiApp')"><div class="app-icon tertiary"><span class="material-symbols-rounded">spark</span></div><span class="app-label">Something AI</span></button>
-          <button class="app-item" onclick="openApp('labApp')"><div class="app-icon"><span class="material-symbols-rounded">science</span></div><span class="app-label">M3E Lab</span></button>
-          <button class="app-item" onclick="openApp('calcApp')"><div class="app-icon"><span class="material-symbols-rounded">calculate</span></div><span class="app-label">Máy tính</span></button>
-          <button class="app-item" onclick="openApp('notesApp')"><div class="app-icon"><span class="material-symbols-rounded">sticky_note_2</span></div><span class="app-label">Ghi chú</span></button>
-          <button class="app-item" onclick="openApp('musicApp')"><div class="app-icon"><span class="material-symbols-rounded">headphones</span></div><span class="app-label">Âm nhạc</span></button>
-          <button class="app-item" onclick="openApp('clockApp')"><div class="app-icon"><span class="material-symbols-rounded">timer</span></div><span class="app-label">Đồng hồ</span></button>
-          <button class="app-item" onclick="openApp('monitorApp')"><div class="app-icon"><span class="material-symbols-rounded">monitoring</span></div><span class="app-label">Hệ thống</span></button>
+        <!-- DYNAMIC APP GRID -->
+        <div class="app-grid-scroll">
+          <div class="app-grid" id="homeAppGrid"></div>
         </div>
 
         <div class="floating-dock">
-          <button class="dock-btn" title="Something Tweaks" onclick="openSettingsSub('tweaks')"><span class="material-symbols-rounded">auto_awesome</span></button>
+          <button class="dock-btn" title="Something Store" onclick="openApp('storeApp')"><span class="material-symbols-rounded">shopping_bag</span></button>
           <button class="dock-btn" title="Something AI" onclick="openApp('aiApp')"><span class="material-symbols-rounded">spark</span></button>
           <button class="dock-btn" title="Ngăn kéo ứng dụng" onclick="toggleDrawer(true)"><span class="material-symbols-rounded">apps</span></button>
-          <button class="dock-btn" title="Chụp màn hình" onclick="takeScreenshot()"><span class="material-symbols-rounded">screenshot_region</span></button>
+          <button class="dock-btn" title="Cài đặt" onclick="openApp('settingsApp')"><span class="material-symbols-rounded">settings</span></button>
         </div>
       </main>
 
@@ -590,12 +592,12 @@
         </div>
         <div class="drawer-search">
           <span class="material-symbols-rounded">search</span>
-          <input type="text" id="drawerSearchInput" placeholder="Tìm ứng dụng..." oninput="renderDrawer(this.value)" />
+          <input type="text" placeholder="Tìm ứng dụng..." oninput="renderDrawer(this.value)" />
         </div>
         <div class="app-grid" id="drawerGrid"></div>
       </section>
 
-      <!-- RECENTS / APP SWITCHER -->
+      <!-- RECENTS -->
       <section class="recents-overlay" id="recentsOverlay">
         <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;">
           <span style="font-family:var(--font-display);font-size:22px;font-weight:700;">Đang mở gần đây</span>
@@ -609,7 +611,7 @@
         <div class="qs-header">
           <div>
             <div style="font-size:15px;font-weight:800;">Quick Settings</div>
-            <div style="font-size:11px;color:var(--md-on-surface-variant);">SomethingOS 3.0 • Android 16</div>
+            <div style="font-size:11px;color:var(--md-on-surface-variant);">SomethingOS 3.5 • Android 16</div>
           </div>
           <div class="qs-header-actions">
             <button class="icon-pill-btn" id="qsEditBtn" onclick="toggleQSEdit()"><span class="material-symbols-rounded" style="font-size:15px;">edit</span><span>Cỡ Tile</span></button>
@@ -626,7 +628,7 @@
         <div class="qs-grid" id="qsGrid">
           <button class="qs-tile active" onclick="handleQSTile(this)"><span class="material-symbols-rounded">wifi</span><div class="qs-text"><div class="qs-title">Wi-Fi</div><div class="qs-sub">Something_5G</div></div><span class="qs-resize-badge material-symbols-rounded">open_in_full</span></button>
           <button class="qs-tile active" onclick="handleQSTile(this)"><span class="material-symbols-rounded">bluetooth</span><div class="qs-text"><div class="qs-title">Bluetooth</div><div class="qs-sub">Ear (3)</div></div><span class="qs-resize-badge material-symbols-rounded">open_in_full</span></button>
-          <button class="qs-tile compact active" id="soundTile" onclick="handleQSTile(this, 'sound')"><span class="material-symbols-rounded">volume_up</span><div class="qs-text"><div class="qs-title">Âm thanh UI</div><div class="qs-sub">Bật</div></div><span class="qs-resize-badge material-symbols-rounded">open_in_full</span></button>
+          <button class="qs-tile compact active" onclick="handleQSTile(this, 'sound')"><span class="material-symbols-rounded">volume_up</span><div class="qs-text"><div class="qs-title">Âm thanh UI</div><div class="qs-sub">Bật</div></div><span class="qs-resize-badge material-symbols-rounded">open_in_full</span></button>
           <button class="qs-tile compact" onclick="handleQSTile(this)"><span class="material-symbols-rounded">flashlight_on</span><div class="qs-text"><div class="qs-title">Đèn pin</div><div class="qs-sub">Tắt</div></div><span class="qs-resize-badge material-symbols-rounded">open_in_full</span></button>
           <button class="qs-tile compact" onclick="handleQSTile(this); toggleDarkMode();"><span class="material-symbols-rounded">dark_mode</span><div class="qs-text"><div class="qs-title">Nền tối</div><div class="qs-sub">Bật/Tắt</div></div><span class="qs-resize-badge material-symbols-rounded">open_in_full</span></button>
           <button class="qs-tile compact" onclick="toggleQS(false); takeScreenshot();"><span class="material-symbols-rounded">screenshot_region</span><div class="qs-text"><div class="qs-title">Chụp MH</div><div class="qs-sub">Ngay</div></div><span class="qs-resize-badge material-symbols-rounded">open_in_full</span></button>
@@ -636,7 +638,7 @@
         <div class="notif-section-title"><span>THÔNG BÁO & LIVE UPDATES</span><span style="color:var(--md-primary);cursor:pointer;" onclick="clearNotifs()">Xóa hết</span></div>
         <div id="notifContainer">
           <div class="notif-card"><div class="notif-icon"><span class="material-symbols-rounded">local_shipping</span></div><div><div style="font-size:13px;font-weight:700;">Live Update • Giao hàng nhanh</div><div style="font-size:11.5px;color:var(--md-on-surface-variant);">Tài xế đang đến điểm giao (còn 4 phút)</div></div></div>
-          <div class="notif-card"><div class="notif-icon" style="background:var(--md-tertiary-container);color:var(--md-on-tertiary-container);"><span class="material-symbols-rounded">system_update</span></div><div><div style="font-size:13px;font-weight:700;">Sẵn sàng cập nhật OTA 3.1</div><div style="font-size:11.5px;color:var(--md-on-surface-variant);">Mở Cài đặt để nâng cấp bản vá mới</div></div></div>
+          <div class="notif-card"><div class="notif-icon" style="background:var(--md-tertiary-container);color:var(--md-on-tertiary-container);"><span class="material-symbols-rounded">shopping_bag</span></div><div><div style="font-size:13px;font-weight:700;">Something Store</div><div style="font-size:11.5px;color:var(--md-on-surface-variant);">4 ứng dụng & gói chủ đề Sunset Gold mới</div></div></div>
         </div>
 
         <div style="margin-top:auto;padding:10px 0 4px;display:flex;justify-content:center;cursor:pointer;" onclick="toggleQS(false)">
@@ -644,7 +646,7 @@
         </div>
       </section>
 
-      <!-- POWER MENU -->
+      <!-- POWER MENU & SCREENSHOT -->
       <section class="power-menu" id="powerMenu" onclick="if(event.target===this) togglePowerMenu(false)">
         <div style="font-family:var(--font-display);font-size:18px;font-weight:700;margin-bottom:4px;">Menu Nguồn</div>
         <div class="power-grid">
@@ -654,45 +656,70 @@
           <button class="power-btn" onclick="togglePowerMenu(false); playBootAnimation();"><span class="material-symbols-rounded" style="font-size:28px;color:#fb7185;">restart_alt</span><span>Khởi động lại</span></button>
         </div>
       </section>
-
-      <!-- SCREENSHOT PREVIEW -->
       <div class="screenshot-thumb" id="screenshotThumb">
         <span class="material-symbols-rounded" style="color:var(--md-primary);font-size:24px;">image</span>
         <div><div style="font-size:12px;font-weight:800;">Đã chụp màn hình</div><div style="font-size:10.5px;color:var(--md-on-surface-variant);">Lưu vào Ảnh/SomethingOS</div></div>
       </div>
 
-      <!-- ================= APPS ================= -->
-      <!-- 1. SETTINGS -->
+      <!-- ================= BUILT-IN APPS ================= -->
+      <!-- SOMETHING STORE -->
+      <section class="app-window" id="storeApp">
+        <div class="app-topbar">
+          <button class="back-btn" onclick="closeAllApps()"><span class="material-symbols-rounded">arrow_back</span></button>
+          <div class="app-title-large">Something Store</div>
+        </div>
+        <div class="app-scroll">
+          <div class="store-hero">
+            <div style="font-size:10.5px;font-weight:800;text-transform:uppercase;opacity:.85;">Nổi bật Expressive</div>
+            <div style="font-family:var(--font-display);font-size:20px;font-weight:700;margin:4px 0;">Bộ ứng dụng Material 3</div>
+            <div style="font-size:12px;opacity:.85;">Cài đặt tức thì • Tự động thêm vào màn hình chính</div>
+          </div>
+
+          <div class="drawer-search" style="margin-bottom:10px;padding:8px 14px;">
+            <span class="material-symbols-rounded" style="font-size:18px;">search</span>
+            <input type="text" id="storeSearchInput" placeholder="Tìm ứng dụng trong Store..." oninput="renderStore()" />
+          </div>
+
+          <div class="btn-group" style="margin-bottom:14px;">
+            <button class="grp-btn selected" onclick="setStoreCat('all', this)">Tất cả</button>
+            <button class="grp-btn" onclick="setStoreCat('util', this)">Tiện ích</button>
+            <button class="grp-btn" onclick="setStoreCat('fun', this)">Sáng tạo</button>
+            <button class="grp-btn" onclick="setStoreCat('theme', this)">Giao diện</button>
+          </div>
+
+          <div class="seg-list" id="storeList"></div>
+        </div>
+      </section>
+
+      <!-- SETTINGS -->
       <section class="app-window" id="settingsApp">
         <div class="app-topbar">
           <button class="back-btn" onclick="settingsBack()"><span class="material-symbols-rounded">arrow_back</span></button>
           <div class="app-title-large" id="settingsTitle">Cài đặt</div>
         </div>
         <div class="app-scroll" id="settingsMain">
-          <div class="seg-group-title">ĐẶC QUYỀN SOMETHINGOS 3.0</div>
+          <div class="seg-group-title">ĐẶC QUYỀN SOMETHINGOS 3.5</div>
           <div class="seg-list">
             <button class="seg-item" onclick="openSettingsSub('tweaks')"><div class="seg-icon" style="background:#7c3aed;"><span class="material-symbols-rounded">auto_awesome</span></div><div class="seg-info"><div class="seg-title">SomethingOS Tweaks</div><div class="seg-desc">Boot animation, Play Integrity, AdBlock</div></div><span class="material-symbols-rounded">chevron_right</span></button>
             <button class="seg-item" onclick="openSettingsSub('style')"><div class="seg-icon" style="background:#ec4899;"><span class="material-symbols-rounded">palette</span></div><div class="seg-info"><div class="seg-title">Hình dáng Icon & Màu sắc</div><div class="seg-desc">Squircle, Cookie, Circle, Dynamic Color</div></div><span class="material-symbols-rounded">chevron_right</span></button>
-            <button class="seg-item" onclick="openSettingsSub('ota')"><div class="seg-icon" style="background:#0ea5e9;"><span class="material-symbols-rounded">system_update</span></div><div class="seg-info"><div class="seg-title">Cập nhật hệ thống (OTA)</div><div class="seg-desc">SomethingOS 3.1 Expressive khả dụng</div></div><span class="material-symbols-rounded">chevron_right</span></button>
+            <button class="seg-item" onclick="openSettingsSub('ota')"><div class="seg-icon" style="background:#0ea5e9;"><span class="material-symbols-rounded">system_update</span></div><div class="seg-info"><div class="seg-title">Cập nhật hệ thống (OTA)</div><div class="seg-desc">SomethingOS 3.6 Expressive khả dụng</div></div><span class="material-symbols-rounded">chevron_right</span></button>
           </div>
           <div class="seg-group-title">HỆ THỐNG</div>
           <div class="seg-list">
-            <div class="seg-item"><div class="seg-icon" style="background:#10b981;"><span class="material-symbols-rounded">battery_charging_full</span></div><div class="seg-info"><div class="seg-title">Pin thích ứng</div><div class="seg-desc">94% • Còn khoảng 1 ngày 4 giờ</div></div></div>
-            <button class="seg-item" onclick="openSettingsSub('about')"><div class="seg-icon" style="background:#f59e0b;"><span class="material-symbols-rounded">info</span></div><div class="seg-info"><div class="seg-title">Giới thiệu thiết bị</div><div class="seg-desc">SomethingOS 3.0 • Android 16 QPR1</div></div><span class="material-symbols-rounded">chevron_right</span></button>
+            <div class="seg-item"><div class="seg-icon" style="background:#10b981;"><span class="material-symbols-rounded">battery_charging_full</span></div><div class="seg-info"><div class="seg-title">Pin thích ứng</div><div class="seg-desc">95% • Còn khoảng 1 ngày 5 giờ</div></div></div>
+            <button class="seg-item" onclick="openSettingsSub('about')"><div class="seg-icon" style="background:#f59e0b;"><span class="material-symbols-rounded">info</span></div><div class="seg-info"><div class="seg-title">Giới thiệu thiết bị</div><div class="seg-desc">SomethingOS 3.5 • Android 16 QPR1</div></div><span class="material-symbols-rounded">chevron_right</span></button>
           </div>
         </div>
-
         <div class="app-scroll" id="settingsTweaks" style="display:none;">
           <div class="seg-list">
-            <button class="seg-item" onclick="playBootAnimation()"><div class="seg-icon" style="background:#8b5cf6;"><span class="material-symbols-rounded">animation</span></div><div class="seg-info"><div class="seg-title">Xem Boot Animation</div><div class="seg-desc">Đa giác biến hình SomethingOS 3.0</div></div><span class="material-symbols-rounded">play_arrow</span></button>
+            <button class="seg-item" onclick="playBootAnimation()"><div class="seg-icon" style="background:#8b5cf6;"><span class="material-symbols-rounded">animation</span></div><div class="seg-info"><div class="seg-title">Xem Boot Animation</div><div class="seg-desc">Đa giác biến hình SomethingOS</div></div><span class="material-symbols-rounded">play_arrow</span></button>
             <div class="seg-item"><div class="seg-icon" style="background:#22c55e;"><span class="material-symbols-rounded">verified_user</span></div><div class="seg-info"><div class="seg-title">Play Integrity Spoof</div><div class="seg-desc">Strong Integrity Pass</div></div><div class="m3-switch on" onclick="toggleSwitch(this)"></div></div>
             <div class="seg-item"><div class="seg-icon" style="background:#ef4444;"><span class="material-symbols-rounded">block</span></div><div class="seg-info"><div class="seg-title">Chặn quảng cáo hệ thống</div><div class="seg-desc">AdBlock DNS tích hợp nhân</div></div><div class="m3-switch on" onclick="toggleSwitch(this)"></div></div>
           </div>
         </div>
-
         <div class="app-scroll" id="settingsStyle" style="display:none;">
           <div class="lab-card">
-            <h3>Hình dáng biểu tượng (Icon Shape)</h3>
+            <h3>Hình dáng biểu tượng</h3>
             <p>Thay đổi hình dáng toàn bộ icon trên màn hình chính & ngăn kéo</p>
             <div class="btn-group">
               <button class="grp-btn selected" onclick="setIconShape('squircle', this)">Squircle</button>
@@ -712,43 +739,38 @@
             </div>
           </div>
         </div>
-
         <div class="app-scroll" id="settingsOta" style="display:none;">
           <div class="lab-card" style="text-align:center;">
             <span class="material-symbols-rounded" style="font-size:48px;color:var(--md-primary);margin-bottom:8px;">system_update</span>
-            <h3 style="font-size:17px;">SomethingOS 3.1 Expressive</h3>
-            <p id="otaStatusText">Bản cập nhật cải thiện hiệu năng lò xo & bảo mật tháng 12 (428 MB).</p>
+            <h3 style="font-size:17px;">SomethingOS 3.6 Expressive</h3>
+            <p id="otaStatusText">Bản cập nhật tối ưu hóa Store & bảo mật tháng 12 (312 MB).</p>
             <svg width="100%" height="20" viewBox="0 0 300 20" style="margin-bottom:12px;"><path id="otaWavePath" fill="none" stroke="var(--md-primary)" stroke-width="4" stroke-linecap="round" d="M0,10 L0,10" /></svg>
             <button class="split-lead" style="border-radius:999px;margin:0 auto;" id="otaBtn" onclick="startOTA()">Tải xuống & Cài đặt</button>
           </div>
         </div>
-
         <div class="app-scroll" id="settingsAbout" style="display:none;">
           <div class="lab-card" style="text-align:center;">
-            <div style="font-family:var(--font-display);font-size:26px;font-weight:700;color:var(--md-primary);" id="osVersionTitle">SomethingOS 3.0</div>
+            <div style="font-family:var(--font-display);font-size:26px;font-weight:700;color:var(--md-primary);" id="osVersionTitle">SomethingOS 3.5</div>
             <div style="font-size:12.5px;color:var(--md-on-surface-variant);margin-top:4px;">Android 16 QPR1 • Material 3 Expressive</div>
           </div>
           <div class="seg-list">
-            <div class="seg-item"><div class="seg-info"><div class="seg-title">Kernel</div><div class="seg-desc">6.1.102-Something-Expressive+</div></div></div>
+            <div class="seg-item"><div class="seg-info"><div class="seg-title">Kernel</div><div class="seg-desc">6.1.105-Something-Expressive+</div></div></div>
             <div class="seg-item"><div class="seg-info"><div class="seg-title">SELinux</div><div class="seg-desc">Enforcing • Play Integrity Strong</div></div></div>
           </div>
         </div>
       </section>
 
-      <!-- 2. SOMETHING AI -->
+      <!-- SOMETHING AI -->
       <section class="app-window" id="aiApp">
-        <div class="app-topbar">
-          <button class="back-btn" onclick="closeAllApps()"><span class="material-symbols-rounded">arrow_back</span></button>
-          <div class="app-title-large">Something AI</div>
-        </div>
+        <div class="app-topbar"><button class="back-btn" onclick="closeAllApps()"><span class="material-symbols-rounded">arrow_back</span></button><div class="app-title-large">Something AI</div></div>
         <div class="ai-chat-box" id="aiChatBox">
-          <div class="chat-msg bot">Xin chào! Mình là <b>Something AI</b>. Bạn có thể bảo mình đổi màu giao diện, bật chế độ sáng/tối, chụp màn hình hoặc mở ứng dụng bất kỳ.</div>
+          <div class="chat-msg bot">Xin chào! Mình là <b>Something AI</b>. Bạn có thể bảo mình mở Store, cài ứng dụng Thời tiết, đổi màu hoặc chụp màn hình.</div>
         </div>
         <div class="ai-chips">
-          <button class="ai-chip" onclick="sendAICommand('Đổi màu san hô')">Đổi màu san hô</button>
-          <button class="ai-chip" onclick="sendAICommand('Bật chế độ sáng')">Chế độ sáng</button>
-          <button class="ai-chip" onclick="sendAICommand('Chụp màn hình')">Chụp màn hình</button>
-          <button class="ai-chip" onclick="sendAICommand('Mở máy tính')">Mở máy tính</button>
+          <button class="ai-chip" onclick="sendAICommand('Mở Store')">Mở Store</button>
+          <button class="ai-chip" onclick="sendAICommand('Cài Thời tiết')">Cài Thời tiết</button>
+          <button class="ai-chip" onclick="sendAICommand('Đổi màu san hô')">Màu san hô</button>
+          <button class="ai-chip" onclick="sendAICommand('Chụp màn hình')">Chụp MH</button>
         </div>
         <div class="ai-input-bar">
           <input type="text" id="aiInput" placeholder="Ra lệnh cho SomethingOS..." onkeydown="if(event.key==='Enter') sendAICommand()" />
@@ -756,7 +778,7 @@
         </div>
       </section>
 
-      <!-- 3. M3E LAB -->
+      <!-- M3E LAB -->
       <section class="app-window" id="labApp">
         <div class="app-topbar"><button class="back-btn" onclick="closeAllApps()"><span class="material-symbols-rounded">arrow_back</span></button><div class="app-title-large">M3 Expressive Lab</div></div>
         <div class="app-scroll">
@@ -798,7 +820,7 @@
         </div>
       </section>
 
-      <!-- 4. CALCULATOR -->
+      <!-- CALCULATOR -->
       <section class="app-window" id="calcApp">
         <div class="app-topbar"><button class="back-btn" onclick="closeAllApps()"><span class="material-symbols-rounded">arrow_back</span></button><div class="app-title-large">Máy tính</div></div>
         <div class="app-scroll">
@@ -827,7 +849,7 @@
         </div>
       </section>
 
-      <!-- 5. NOTES -->
+      <!-- NOTES -->
       <section class="app-window" id="notesApp">
         <div class="app-topbar"><button class="back-btn" onclick="closeAllApps()"><span class="material-symbols-rounded">arrow_back</span></button><div class="app-title-large">Ghi chú</div></div>
         <div class="app-scroll">
@@ -839,7 +861,7 @@
         </div>
       </section>
 
-      <!-- 6. MUSIC -->
+      <!-- MUSIC -->
       <section class="app-window" id="musicApp">
         <div class="app-topbar"><button class="back-btn" onclick="closeAllApps()"><span class="material-symbols-rounded">arrow_back</span></button><div class="app-title-large">Something Music</div></div>
         <div class="app-scroll" style="display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding-top:14px;">
@@ -854,7 +876,7 @@
         </div>
       </section>
 
-      <!-- 7. CLOCK -->
+      <!-- CLOCK -->
       <section class="app-window" id="clockApp">
         <div class="app-topbar"><button class="back-btn" onclick="closeAllApps()"><span class="material-symbols-rounded">arrow_back</span></button><div class="app-title-large">Đồng hồ</div></div>
         <div class="app-scroll" style="display:flex;flex-direction:column;align-items:center;gap:16px;padding-top:10px;">
@@ -864,14 +886,14 @@
           </div>
           <div style="display:flex;gap:10px;">
             <button class="split-lead" style="border-radius:999px;padding:0 22px;" id="swToggleBtn" onclick="toggleStopwatch()">Bắt đầu</button>
-            <button class="back-btn" style="width:44px;height:44px;" title="Ghi vòng" onclick="addLap()"><span class="material-symbols-rounded">flag</span></button>
-            <button class="back-btn" style="width:44px;height:44px;" title="Đặt lại" onclick="resetStopwatch()"><span class="material-symbols-rounded">refresh</span></button>
+            <button class="back-btn" style="width:44px;height:44px;" onclick="addLap()"><span class="material-symbols-rounded">flag</span></button>
+            <button class="back-btn" style="width:44px;height:44px;" onclick="resetStopwatch()"><span class="material-symbols-rounded">refresh</span></button>
           </div>
           <div id="lapsList" style="width:100%;display:flex;flex-direction:column;gap:6px;"></div>
         </div>
       </section>
 
-      <!-- 8. SYSTEM MONITOR -->
+      <!-- SYSTEM MONITOR -->
       <section class="app-window" id="monitorApp">
         <div class="app-topbar"><button class="back-btn" onclick="closeAllApps()"><span class="material-symbols-rounded">arrow_back</span></button><div class="app-title-large">Giám sát Hệ thống</div></div>
         <div class="app-scroll">
@@ -887,23 +909,97 @@
         </div>
       </section>
 
-      <!-- VOLUME PANEL -->
+      <!-- ================= STORE-DOWNLOADABLE APPS ================= -->
+      <!-- 1. WEATHER -->
+      <section class="app-window" id="weatherApp">
+        <div class="app-topbar"><button class="back-btn" onclick="closeAllApps()"><span class="material-symbols-rounded">arrow_back</span></button><div class="app-title-large">Thời tiết</div></div>
+        <div class="app-scroll">
+          <div class="btn-group" style="margin-bottom:14px;">
+            <button class="grp-btn selected" onclick="setCity('TP.HCM', 27, 'Nắng nhẹ', 68, this)">TP.HCM</button>
+            <button class="grp-btn" onclick="setCity('Hà Nội', 21, 'Nhiều mây', 74, this)">Hà Nội</button>
+            <button class="grp-btn" onclick="setCity('Đà Nẵng', 25, 'Gió biển', 65, this)">Đà Nẵng</button>
+            <button class="grp-btn" onclick="setCity('Đà Lạt', 18, 'Sương mù', 82, this)">Đà Lạt</button>
+          </div>
+          <div class="store-hero" style="text-align:center;padding:24px 18px;">
+            <div style="font-size:14px;font-weight:700;" id="wCity">TP.HCM</div>
+            <div style="font-family:var(--font-display);font-size:64px;font-weight:700;line-height:1.05;" id="wTemp">27°C</div>
+            <div style="font-size:14px;font-weight:600;" id="wDesc">Nắng nhẹ • Cảm giác như 29°C</div>
+          </div>
+          <div class="seg-list">
+            <div class="seg-item"><div class="seg-icon" style="background:#0ea5e9;"><span class="material-symbols-rounded">water_drop</span></div><div class="seg-info"><div class="seg-title">Độ ẩm không khí</div><div class="seg-desc" id="wHum">68% • Thoáng mát</div></div></div>
+            <div class="seg-item"><div class="seg-icon" style="background:#f59e0b;"><span class="material-symbols-rounded">wb_sunny</span></div><div class="seg-info"><div class="seg-title">Chỉ số UV</div><div class="seg-desc">Mức 5 (Trung bình)</div></div></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. SKETCH PAD -->
+      <section class="app-window" id="sketchApp">
+        <div class="app-topbar">
+          <button class="back-btn" onclick="closeAllApps()"><span class="material-symbols-rounded">arrow_back</span></button>
+          <div class="app-title-large">Vẽ nhanh</div>
+          <button class="icon-pill-btn active" style="margin-left:auto;" onclick="clearCanvas()">Xóa bảng</button>
+        </div>
+        <div class="app-scroll" style="display:flex;flex-direction:column;gap:12px;">
+          <canvas id="sketchCanvas" width="356" height="440" style="background:var(--md-surface-container);border-radius:28px;width:100%;touch-action:none;cursor:crosshair;"></canvas>
+          <div style="display:flex;align-items:center;justify-content:space-between;background:var(--md-surface-container-high);padding:10px 14px;border-radius:999px;">
+            <div style="display:flex;gap:8px;">
+              <button class="p-dot active" style="background:#d0bcff;" onclick="setBrush('#d0bcff', this)"></button>
+              <button class="p-dot" style="background:#fb7185;" onclick="setBrush('#fb7185', this)"></button>
+              <button class="p-dot" style="background:#34d399;" onclick="setBrush('#34d399', this)"></button>
+              <button class="p-dot" style="background:#fbbf24;" onclick="setBrush('#fbbf24', this)"></button>
+            </div>
+            <button class="icon-pill-btn" onclick="showToast('Đã lưu bản vẽ vào Bộ sưu tập!')">Lưu ảnh</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. EXPRESSIVE XO GAME -->
+      <section class="app-window" id="gameApp">
+        <div class="app-topbar"><button class="back-btn" onclick="closeAllApps()"><span class="material-symbols-rounded">arrow_back</span></button><div class="app-title-large">Caro XO</div></div>
+        <div class="app-scroll">
+          <div class="lab-card" style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;">
+            <div><div style="font-size:12px;opacity:.75;">Lượt của bạn: <b>X</b></div><div style="font-size:16px;font-weight:800;" id="xoStatus">Chạm ô để đánh</div></div>
+            <button class="icon-pill-btn active" onclick="resetXO()">Ván mới</button>
+          </div>
+          <div class="xo-grid" id="xoGrid"></div>
+        </div>
+      </section>
+
+      <!-- 4. SOMETHING WEB -->
+      <section class="app-window" id="browserApp">
+        <div class="app-topbar"><button class="back-btn" onclick="closeAllApps()"><span class="material-symbols-rounded">arrow_back</span></button><div class="app-title-large">Something Web</div></div>
+        <div class="app-scroll">
+          <div class="drawer-search" style="margin-bottom:12px;">
+            <span class="material-symbols-rounded">public</span>
+            <input type="text" id="webUrl" value="https://somethingos.dev/m3-expressive" onkeydown="if(event.key==='Enter') loadWebPage(this.value)" />
+          </div>
+          <div class="lab-card" id="webContent">
+            <h3>Material 3 Expressive trên Android 16</h3>
+            <p>Ngôn ngữ thiết kế mới nhấn mạnh vào chuyển động lò xo tự nhiên, biến hình nút bấm khi tương tác và màu sắc Dynamic Color rực rỡ.</p>
+            <div class="btn-group">
+              <button class="grp-btn selected" onclick="loadWebTopic('m3e', this)">M3 Expressive</button>
+              <button class="grp-btn" onclick="loadWebTopic('os', this)">SomethingOS</button>
+              <button class="grp-btn" onclick="loadWebTopic('tips', this)">Mẹo hay</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- VOLUME, BOOT, SNACKBAR, NAV -->
       <div class="volume-panel" id="volumePanel">
         <span class="material-symbols-rounded" style="color:var(--md-primary);font-size:20px;">volume_up</span>
         <div class="vol-track"><div class="vol-fill" id="volFill" style="height:68%;"></div></div>
         <span style="font-size:11px;font-weight:800;" id="volPct">68%</span>
       </div>
 
-      <!-- BOOT ANIMATION -->
       <div class="boot-overlay" id="bootOverlay">
         <svg width="72" height="72" viewBox="0 0 100 100"><path id="bootMorphShape" fill="var(--md-primary)" d="M50,6 L88,28 L88,72 L50,94 L12,72 L12,28 Z"></path></svg>
-        <div style="font-family:var(--font-display);font-size:22px;font-weight:700;letter-spacing:0.06em;">SomethingOS 3.0</div>
+        <div style="font-family:var(--font-display);font-size:22px;font-weight:700;letter-spacing:0.06em;">SomethingOS 3.5</div>
         <div style="font-size:12px;opacity:.65;">Powered by Material 3 Expressive</div>
       </div>
 
       <div class="snackbar" id="snackbar">Thông báo</div>
 
-      <!-- 3-ZONE NAVIGATION BAR -->
       <nav class="nav-bar">
         <button class="nav-zone-btn" title="Quay lại" onclick="navBack()"><span class="material-symbols-rounded" style="font-size:18px;">arrow_back_ios_new</span></button>
         <button class="nav-zone-btn" style="width:120px;" title="Màn hình chính" onclick="goHome()"><div class="gesture-pill"></div></button>
@@ -913,22 +1009,24 @@
   </div>
 
   <script>
-    /* TACTILE SOUND SYNTHESIS (WEB AUDIO API) */
-    let soundEnabled = true;
-    let audioCtx = null;
-    function playClickSound(freq = 520) {
+    /* SAFE STORAGE & TACTILE AUDIO */
+    const storage = {
+      get(k, def) { try { return JSON.parse(localStorage.getItem(k)) ?? def; } catch { return def; } },
+      set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} }
+    };
+
+    let soundEnabled = true, audioCtx = null;
+    function playClickSound(freq = 540) {
       if (!soundEnabled) return;
       try {
         if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-        const osc = audioCtx.createOscillator();
-        const gain = audioCtx.createGain();
-        osc.type = 'sine';
-        osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+        const osc = audioCtx.createOscillator(), gain = audioCtx.createGain();
+        osc.type = 'sine'; osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
         gain.gain.setValueAtTime(0.035, audioCtx.currentTime);
         gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.045);
         osc.connect(gain); gain.connect(audioCtx.destination);
         osc.start(); osc.stop(audioCtx.currentTime + 0.05);
-      } catch(e) {}
+      } catch {}
     }
 
     /* CLOCK & DATE */
@@ -950,7 +1048,7 @@
       playClickSound(600);
       document.documentElement.setAttribute('data-theme', name);
       if (dotEl) {
-        document.querySelectorAll('.p-dot').forEach(d => d.classList.remove('active'));
+        document.querySelectorAll('#paletteDots .p-dot').forEach(d => d.classList.remove('active'));
         dotEl.classList.add('active');
       }
       showToast(`Dynamic Color: ${name.toUpperCase()}`);
@@ -971,8 +1069,9 @@
     }
     function toggleSwitch(el) { el.classList.toggle('on'); playClickSound(640); }
 
-    /* APP CATALOG, RECENTS & NAVIGATION */
-    const APPS = [
+    /* APP REGISTRY + SOMETHING STORE CATALOG */
+    const BUILTIN_APPS = [
+      { id:'storeApp', name:'Store', icon:'shopping_bag', cls:'store' },
       { id:'settingsApp', name:'Cài đặt', icon:'settings', cls:'primary' },
       { id:'aiApp', name:'Something AI', icon:'spark', cls:'tertiary' },
       { id:'labApp', name:'M3E Lab', icon:'science', cls:'' },
@@ -982,13 +1081,117 @@
       { id:'clockApp', name:'Đồng hồ', icon:'timer', cls:'' },
       { id:'monitorApp', name:'Hệ thống', icon:'monitoring', cls:'' }
     ];
-    let recentStack = ['settingsApp', 'aiApp'];
 
+    const STORE_ITEMS = [
+      { id:'weatherApp', name:'Thời tiết M3E', cat:'util', icon:'partly_cloudy_day', color:'#0ea5e9', desc:'Dự báo trực quan, chỉ số UV & độ ẩm', size:'14 MB', rating:'4.9', isApp:true },
+      { id:'sketchApp', name:'Vẽ nhanh Canvas', cat:'fun', icon:'brush', color:'#ec4899', desc:'Bảng vẽ cảm ứng đa sắc Material 3', size:'19 MB', rating:'4.8', isApp:true },
+      { id:'gameApp', name:'Caro XO Expressive', cat:'fun', icon:'grid_3x3', color:'#8b5cf6', desc:'Đấu trí XO cùng Bot thông minh', size:'11 MB', rating:'4.9', isApp:true },
+      { id:'browserApp', name:'Something Web', cat:'util', icon:'public', color:'#10b981', desc:'Trình duyệt mini siêu nhẹ & bảo mật', size:'22 MB', rating:'4.7', isApp:true },
+      { id:'goldTheme', name:'Gói màu Sunset Gold', cat:'theme', icon:'palette', color:'#f59e0b', desc:'Mở khóa bảng màu Vàng Hoàng Hôn trên OS', size:'3 MB', rating:'5.0', isApp:false }
+    ];
+
+    let installedIds = storage.get('something_store_installed', []);
+    let storeCat = 'all';
+    let recentStack = ['storeApp', 'settingsApp'];
+
+    function getActiveApps() {
+      const extra = STORE_ITEMS.filter(item => item.isApp && installedIds.includes(item.id))
+        .map(item => ({ id: item.id, name: item.name.split(' ')[0] === 'Caro' ? 'Caro XO' : (item.id === 'weatherApp' ? 'Thời tiết' : item.id === 'sketchApp' ? 'Vẽ nhanh' : 'Web'), icon: item.icon, cls: 'tertiary' }));
+      return [...BUILTIN_APPS, ...extra];
+    }
+
+    function syncGoldTheme() {
+      const hasGold = installedIds.includes('goldTheme');
+      document.getElementById('goldThemeDot').style.display = hasGold ? 'block' : 'none';
+    }
+    syncGoldTheme();
+
+    function renderHomeApps() {
+      const list = getActiveApps();
+      document.getElementById('homeAppGrid').innerHTML = list.map(a =>
+        `<button class="app-item" onclick="openApp('${a.id}')"><div class="app-icon ${a.cls}"><span class="material-symbols-rounded">${a.icon}</span></div><span class="app-label">${a.name}</span></button>`
+      ).join('');
+    }
+    renderHomeApps();
+
+    function setStoreCat(cat, btn) { storeCat = cat; selectGroupBtn(btn); renderStore(); }
+
+    function renderStore() {
+      const q = (document.getElementById('storeSearchInput')?.value || '').toLowerCase();
+      const items = STORE_ITEMS.filter(i => (storeCat === 'all' || i.cat === storeCat) && i.name.toLowerCase().includes(q));
+      document.getElementById('storeList').innerHTML = items.map(item => {
+        const inst = installedIds.includes(item.id);
+        return `<div class="seg-item" style="cursor:default;">
+          <div class="seg-icon" style="background:${item.color};"><span class="material-symbols-rounded">${item.icon}</span></div>
+          <div class="seg-info">
+            <div class="seg-title">${item.name}</div>
+            <div class="seg-desc">${item.desc}</div>
+            <div style="font-size:10.5px;opacity:.75;margin-top:3px;">★ ${item.rating} • ${item.size}</div>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:4px;align-items:flex-end;">
+            <button class="store-action-btn ${inst ? 'installed' : ''}" id="storeBtn_${item.id}" onclick="handleStoreAction('${item.id}')">${inst ? (item.isApp ? 'Mở' : 'Áp dụng') : 'Tải về'}</button>
+            ${inst ? `<span style="font-size:10.5px;opacity:.7;cursor:pointer;" onclick="uninstallStoreItem('${item.id}')">Gỡ cài đặt</span>` : ''}
+          </div>
+        </div>`;
+      }).join('') || '<div style="text-align:center;opacity:.6;padding:20px;">Không tìm thấy ứng dụng</div>';
+    }
+    renderStore();
+
+    function handleStoreAction(id) {
+      const item = STORE_ITEMS.find(i => i.id === id);
+      if (installedIds.includes(id)) {
+        if (item.isApp) openApp(id);
+        else { setTheme('gold', document.getElementById('goldThemeDot')); }
+        return;
+      }
+      const btn = document.getElementById(`storeBtn_${id}`);
+      if (!btn || btn.dataset.busy === '1') return;
+      btn.dataset.busy = '1';
+      let pct = 0;
+      playClickSound(600);
+      const timer = setInterval(() => {
+        pct += 20;
+        btn.textContent = `${pct}%`;
+        if (pct >= 100) {
+          clearInterval(timer);
+          installedIds.push(id);
+          storage.set('something_store_installed', installedIds);
+          syncGoldTheme();
+          renderHomeApps();
+          renderStore();
+          playClickSound(820);
+          showToast(`Đã cài đặt ${item.name}!`);
+          pushStoreNotif(item.name);
+          if (id === 'goldTheme') setTheme('gold', document.getElementById('goldThemeDot'));
+        }
+      }, 150);
+    }
+
+    function uninstallStoreItem(id) {
+      installedIds = installedIds.filter(x => x !== id);
+      storage.set('something_store_installed', installedIds);
+      if (id === 'goldTheme' && document.documentElement.getAttribute('data-theme') === 'gold') setTheme('violet');
+      syncGoldTheme();
+      renderHomeApps();
+      renderStore();
+      showToast('Đã gỡ cài đặt ứng dụng');
+    }
+
+    function pushStoreNotif(appName) {
+      const box = document.getElementById('notifContainer');
+      const node = document.createElement('div');
+      node.className = 'notif-card';
+      node.innerHTML = `<div class="notif-icon"><span class="material-symbols-rounded">check_circle</span></div><div><div style="font-size:13px;font-weight:700;">Something Store</div><div style="font-size:11.5px;color:var(--md-on-surface-variant);">Đã cài xong "${appName}"</div></div>`;
+      box.prepend(node);
+    }
+
+    /* NAVIGATION, DRAWER & RECENTS */
     function openApp(appId) {
       playClickSound(540);
-      closeAllApps();
-      toggleQS(false); toggleDrawer(false); toggleRecents(false); toggleCapsule(false);
-      document.getElementById(appId).classList.add('open');
+      closeAllApps(); toggleQS(false); toggleDrawer(false); toggleRecents(false); toggleCapsule(false);
+      const el = document.getElementById(appId);
+      if (!el) return;
+      el.classList.add('open');
       recentStack = [appId, ...recentStack.filter(id => id !== appId)];
     }
     function closeAllApps() { document.querySelectorAll('.app-window').forEach(w => w.classList.remove('open')); }
@@ -1002,7 +1205,6 @@
       closeAllApps();
     }
 
-    /* RECENTS */
     function toggleRecents(force) {
       const el = document.getElementById('recentsOverlay');
       const open = typeof force === 'boolean' ? force : !el.classList.contains('open');
@@ -1011,9 +1213,11 @@
     }
     function renderRecents() {
       const box = document.getElementById('recentsList');
-      if (!recentStack.length) { box.innerHTML = '<div style="text-align:center;opacity:.6;margin-top:40px;">Không có ứng dụng chạy nền</div>'; return; }
-      box.innerHTML = recentStack.map(id => {
-        const app = APPS.find(a => a.id === id);
+      const all = getActiveApps();
+      const valid = recentStack.filter(id => all.some(a => a.id === id));
+      if (!valid.length) { box.innerHTML = '<div style="text-align:center;opacity:.6;margin-top:40px;">Không có ứng dụng chạy nền</div>'; return; }
+      box.innerHTML = valid.map(id => {
+        const app = all.find(a => a.id === id);
         return `<div class="recent-card" onclick="openApp('${app.id}')">
           <div style="display:flex;align-items:center;gap:12px;">
             <div class="app-icon ${app.cls}" style="width:42px;height:42px;"><span class="material-symbols-rounded" style="font-size:21px;">${app.icon}</span></div>
@@ -1026,7 +1230,6 @@
     function removeRecent(id) { recentStack = recentStack.filter(x => x !== id); renderRecents(); }
     function clearRecents() { recentStack = []; closeAllApps(); renderRecents(); showToast('Đã dọn sạch đa nhiệm'); setTimeout(() => toggleRecents(false), 450); }
 
-    /* APP DRAWER */
     function toggleDrawer(force) {
       const d = document.getElementById('appDrawer');
       const open = typeof force === 'boolean' ? force : !d.classList.contains('open');
@@ -1034,42 +1237,27 @@
       d.classList.toggle('open', open);
     }
     function renderDrawer(q) {
-      const list = APPS.filter(a => a.name.toLowerCase().includes(q.toLowerCase()));
+      const list = getActiveApps().filter(a => a.name.toLowerCase().includes(q.toLowerCase()));
       document.getElementById('drawerGrid').innerHTML = list.map(a =>
         `<button class="app-item" onclick="openApp('${a.id}')"><div class="app-icon ${a.cls}"><span class="material-symbols-rounded">${a.icon}</span></div><span class="app-label">${a.name}</span></button>`
       ).join('');
     }
 
-    /* LOCKSCREEN, AOD, POWER MENU, SCREENSHOT */
+    /* LOCKSCREEN, AOD, POWER, SCREENSHOT, CAPSULE, QS */
     function unlockPhone() { playClickSound(680); document.getElementById('lockscreen').classList.add('unlocked'); }
     function lockPhone() { document.getElementById('lockscreen').classList.remove('unlocked'); }
     function enterAOD() { lockPhone(); document.getElementById('aodScreen').classList.add('active'); }
     function wakeFromAOD() { document.getElementById('aodScreen').classList.remove('active'); }
-    function togglePowerMenu(force) {
-      const pm = document.getElementById('powerMenu');
-      pm.classList.toggle('open', typeof force === 'boolean' ? force : !pm.classList.contains('open'));
-    }
+    function togglePowerMenu(force) { const pm = document.getElementById('powerMenu'); pm.classList.toggle('open', typeof force === 'boolean' ? force : !pm.classList.contains('open')); }
     function takeScreenshot() {
       playClickSound(820);
-      const fx = document.getElementById('flashFx');
-      fx.classList.add('active');
-      setTimeout(() => fx.classList.remove('active'), 140);
-      const th = document.getElementById('screenshotThumb');
-      th.classList.add('show');
-      setTimeout(() => th.classList.remove('show'), 2600);
+      const fx = document.getElementById('flashFx'); fx.classList.add('active'); setTimeout(() => fx.classList.remove('active'), 140);
+      const th = document.getElementById('screenshotThumb'); th.classList.add('show'); setTimeout(() => th.classList.remove('show'), 2500);
     }
+    function toggleCapsule(force) { playClickSound(600); const c = document.getElementById('capsuleExpanded'); c.classList.toggle('open', typeof force === 'boolean' ? force : !c.classList.contains('open')); }
 
-    /* LIVE CAPSULE & QUICK SETTINGS */
-    function toggleCapsule(force) {
-      playClickSound(600);
-      const c = document.getElementById('capsuleExpanded');
-      c.classList.toggle('open', typeof force === 'boolean' ? force : !c.classList.contains('open'));
-    }
     let qsEditing = false;
-    function toggleQS(force) {
-      const s = document.getElementById('qsShade');
-      s.classList.toggle('open', typeof force === 'boolean' ? force : !s.classList.contains('open'));
-    }
+    function toggleQS(force) { const s = document.getElementById('qsShade'); s.classList.toggle('open', typeof force === 'boolean' ? force : !s.classList.contains('open')); }
     function toggleQSEdit() {
       qsEditing = !qsEditing;
       document.getElementById('qsGrid').classList.toggle('editing', qsEditing);
@@ -1082,17 +1270,13 @@
       if (type === 'sound') { soundEnabled = tile.classList.contains('active'); showToast(`Âm thanh UI: ${soundEnabled ? 'Bật' : 'Tắt'}`); }
       else playClickSound(560);
     }
-    function setBrightness(v) {
-      document.getElementById('brightFill').style.width = v + '%';
-      document.getElementById('phoneFrame').style.filter = `brightness(${0.55 + (v / 100) * 0.45})`;
-    }
+    function setBrightness(v) { document.getElementById('brightFill').style.width = v + '%'; document.getElementById('phoneFrame').style.filter = `brightness(${0.55 + (v / 100) * 0.45})`; }
     function clearNotifs() { document.getElementById('notifContainer').innerHTML = '<div style="text-align:center;font-size:12px;opacity:.6;padding:18px;">Không có thông báo mới</div>'; }
 
-    /* SETTINGS SUB-NAVIGATION & OTA */
+    /* SETTINGS & OTA */
     let currentSettingsSub = 'main';
     function openSettingsSub(sub) {
-      openApp('settingsApp');
-      currentSettingsSub = sub;
+      openApp('settingsApp'); currentSettingsSub = sub;
       ['settingsMain','settingsTweaks','settingsStyle','settingsOta','settingsAbout'].forEach(id => document.getElementById(id).style.display = 'none');
       const map = { main:['settingsMain','Cài đặt'], tweaks:['settingsTweaks','SomethingOS Tweaks'], style:['settingsStyle','Icon & Màu sắc'], ota:['settingsOta','Cập nhật OTA'], about:['settingsAbout','Giới thiệu'] };
       document.getElementById(map[sub][0]).style.display = 'block';
@@ -1102,95 +1286,134 @@
 
     let otaRunning = false;
     function startOTA() {
-      if (otaRunning) return;
-      otaRunning = true;
-      let p = 0;
-      const btn = document.getElementById('otaBtn');
-      const txt = document.getElementById('otaStatusText');
+      if (otaRunning) return; otaRunning = true; let p = 0;
+      const btn = document.getElementById('otaBtn'), txt = document.getElementById('otaStatusText');
       btn.textContent = 'Đang tải xuống...';
       const timer = setInterval(() => {
-        p += 5;
-        txt.textContent = `Đang tải SomethingOS 3.1 (${p}%)...`;
+        p += 5; txt.textContent = `Đang tải SomethingOS 3.6 (${p}%)...`;
         document.getElementById('otaWavePath').setAttribute('d', buildWavePath(p * 3, 10, 4, Math.max(1, Math.floor(p / 12)), p * 0.3));
         if (p >= 100) {
-          clearInterval(timer);
-          btn.textContent = 'Đã cài đặt 3.1';
-          txt.textContent = 'Cập nhật thành công! Đang khởi động lại...';
-          document.getElementById('osVersionTitle').textContent = 'SomethingOS 3.1';
+          clearInterval(timer); btn.textContent = 'Đã cài đặt 3.6'; txt.textContent = 'Cập nhật thành công! Đang khởi động lại...';
+          document.getElementById('osVersionTitle').textContent = 'SomethingOS 3.6';
           setTimeout(() => playBootAnimation(), 700);
         }
-      }, 120);
+      }, 110);
     }
 
-    /* SOMETHING AI (SMART OS COMMANDS) */
+    /* SOMETHING AI */
     function sendAICommand(preset) {
-      const inp = document.getElementById('aiInput');
-      const text = (preset || inp.value).trim();
-      if (!text) return;
-      inp.value = '';
+      const inp = document.getElementById('aiInput'), text = (preset || inp.value).trim();
+      if (!text) return; inp.value = '';
       const box = document.getElementById('aiChatBox');
       box.innerHTML += `<div class="chat-msg user">${text}</div>`;
-
       const q = text.toLowerCase();
-      let reply = 'Mình đã ghi nhận yêu cầu. Bạn có thể thử: "đổi màu san hô", "chế độ sáng", "chụp màn hình" hoặc "mở máy tính".';
-      if (q.includes('san hô') || q.includes('coral')) { setTheme('coral'); reply = 'Đã chuyển Dynamic Color sang tông Coral Sunset!'; }
-      else if (q.includes('tím') || q.includes('violet')) { setTheme('violet'); reply = 'Đã chuyển giao diện sang Electric Violet!'; }
-      else if (q.includes('bạc hà') || q.includes('mint')) { setTheme('mint'); reply = 'Đã áp dụng bảng màu Emerald Mint!'; }
-      else if (q.includes('sáng') || q.includes('light')) { if (document.documentElement.getAttribute('data-mode') === 'dark') toggleDarkMode(); reply = 'Đã bật Chế độ Sáng (Light Mode).'; }
-      else if (q.includes('tối') || q.includes('dark')) { if (document.documentElement.getAttribute('data-mode') === 'light') toggleDarkMode(); reply = 'Đã bật Chế độ Tối (Dark Mode).'; }
-      else if (q.includes('chụp')) { setTimeout(takeScreenshot, 350); reply = 'Đang chụp màn hình cho bạn ngay!'; }
-      else if (q.includes('máy tính')) { setTimeout(() => openApp('calcApp'), 550); reply = 'Đang mở Máy tính Expressive!'; }
-      else if (q.includes('nhạc')) { togglePlay(); reply = isPlaying ? 'Đã phát tiếp nhạc.' : 'Đã tạm dừng nhạc.'; }
-
-      setTimeout(() => {
-        box.innerHTML += `<div class="chat-msg bot">${reply}</div>`;
-        box.scrollTop = box.scrollHeight;
-      }, 280);
+      let reply = 'Bạn có thể thử: "mở Store", "cài Thời tiết", "đổi màu san hô", "chụp màn hình" hoặc "mở máy tính".';
+      if (q.includes('store') || q.includes('cửa hàng')) { setTimeout(() => openApp('storeApp'), 450); reply = 'Đang mở Something Store cho bạn!'; }
+      else if (q.includes('cài') && q.includes('thời tiết')) { openApp('storeApp'); setTimeout(() => handleStoreAction('weatherApp'), 400); reply = 'Đang mở Store và tải Thời tiết M3E!'; }
+      else if (q.includes('san hô') || q.includes('coral')) { setTheme('coral'); reply = 'Đã chuyển Dynamic Color sang Coral Sunset!'; }
+      else if (q.includes('tím') || q.includes('violet')) { setTheme('violet'); reply = 'Đã chuyển sang Electric Violet!'; }
+      else if (q.includes('sáng') || q.includes('light')) { if (document.documentElement.getAttribute('data-mode') === 'dark') toggleDarkMode(); reply = 'Đã bật Chế độ Sáng.'; }
+      else if (q.includes('tối') || q.includes('dark')) { if (document.documentElement.getAttribute('data-mode') === 'light') toggleDarkMode(); reply = 'Đã bật Chế độ Tối.'; }
+      else if (q.includes('chụp')) { setTimeout(takeScreenshot, 350); reply = 'Đang chụp màn hình!'; }
+      else if (q.includes('máy tính')) { setTimeout(() => openApp('calcApp'), 500); reply = 'Đang mở Máy tính Expressive!'; }
+      setTimeout(() => { box.innerHTML += `<div class="chat-msg bot">${reply}</div>`; box.scrollTop = box.scrollHeight; }, 260);
       box.scrollTop = box.scrollHeight;
     }
 
-    /* CALCULATOR */
+    /* STORE APPS LOGIC: WEATHER, SKETCH, XO GAME, WEB */
+    function setCity(city, temp, desc, hum, btn) {
+      selectGroupBtn(btn);
+      document.getElementById('wCity').textContent = city;
+      document.getElementById('wTemp').textContent = `${temp}°C`;
+      document.getElementById('wDesc').textContent = `${desc} • Cảm giác như ${temp + 2}°C`;
+      document.getElementById('wHum').textContent = `${hum}% • Thoáng mát`;
+    }
+
+    // Sketch Canvas
+    let brushColor = '#d0bcff', drawing = false;
+    const canvas = document.getElementById('sketchCanvas'), ctx = canvas.getContext('2d');
+    ctx.lineCap = 'round'; ctx.lineWidth = 5;
+    function getPos(e) {
+      const r = canvas.getBoundingClientRect();
+      const pt = e.touches ? e.touches[0] : e;
+      return { x: (pt.clientX - r.left) * (canvas.width / r.width), y: (pt.clientY - r.top) * (canvas.height / r.height) };
+    }
+    canvas.addEventListener('pointerdown', e => { drawing = true; const p = getPos(e); ctx.beginPath(); ctx.moveTo(p.x, p.y); });
+    canvas.addEventListener('pointermove', e => { if (!drawing) return; const p = getPos(e); ctx.strokeStyle = brushColor; ctx.lineTo(p.x, p.y); ctx.stroke(); });
+    window.addEventListener('pointerup', () => drawing = false);
+    function setBrush(c, el) { brushColor = c; el.parentElement.querySelectorAll('.p-dot').forEach(d => d.classList.remove('active')); el.classList.add('active'); }
+    function clearCanvas() { ctx.clearRect(0, 0, canvas.width, canvas.height); }
+
+    // XO Game
+    let xoBoard = Array(9).fill(''), xoOver = false;
+    function renderXO() {
+      document.getElementById('xoGrid').innerHTML = xoBoard.map((v, i) =>
+        `<button class="xo-cell ${v.toLowerCase()}" onclick="playXO(${i})">${v}</button>`
+      ).join('');
+    }
+    function checkXOWin(b) {
+      const lines = [[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
+      for (const [a,c,d] of lines) if (b[a] && b[a] === b[c] && b[a] === b[d]) return b[a];
+      return b.includes('') ? null : 'draw';
+    }
+    function playXO(i) {
+      if (xoOver || xoBoard[i]) return;
+      xoBoard[i] = 'X'; playClickSound(620); renderXO();
+      let w = checkXOWin(xoBoard);
+      if (w) return finishXO(w);
+      setTimeout(() => {
+        const empty = xoBoard.map((v, idx) => v === '' ? idx : -1).filter(idx => idx !== -1);
+        if (!empty.length) return;
+        xoBoard[empty[Math.floor(Math.random() * empty.length)]] = 'O';
+        renderXO();
+        w = checkXOWin(xoBoard);
+        if (w) finishXO(w);
+      }, 250);
+    }
+    function finishXO(w) {
+      xoOver = true;
+      document.getElementById('xoStatus').textContent = w === 'draw' ? 'Hòa rồi!' : (w === 'X' ? 'Bạn thắng!' : 'Bot O thắng!');
+    }
+    function resetXO() { xoBoard = Array(9).fill(''); xoOver = false; document.getElementById('xoStatus').textContent = 'Chạm ô để đánh'; renderXO(); }
+    resetXO();
+
+    // Something Web
+    function loadWebTopic(t, btn) {
+      if (btn) selectGroupBtn(btn);
+      const data = {
+        m3e: ['Material 3 Expressive trên Android 16', 'Nhấn mạnh chuyển động lò xo, nút biến hình và màu sắc sống động.'],
+        os: ['SomethingOS 3.5 Custom ROM', 'Tối ưu nhân AOSPA, Play Integrity Pass, AdBlock DNS và Store riêng.'],
+        tips: ['Mẹo dùng SomethingOS', 'Nhấn vào Live Capsule để chỉnh nhạc nhanh, hoặc dùng Something AI để ra lệnh.']
+      }[t];
+      const box = document.getElementById('webContent');
+      box.querySelector('h3').textContent = data[0];
+      box.querySelector('p').textContent = data[1];
+    }
+    function loadWebPage(url) { document.getElementById('webContent').querySelector('h3').textContent = `Đang xem: ${url}`; showToast('Đã tải trang'); }
+
+    /* CALCULATOR, NOTES, MONITOR, LAB, VOLUME, MUSIC, CLOCK */
     let calcStr = '';
     function calcInput(ch) { playClickSound(580); calcStr += ch; document.getElementById('calcExpr').textContent = calcStr; }
     function calcClear() { playClickSound(420); calcStr = ''; document.getElementById('calcExpr').textContent = ''; document.getElementById('calcRes').textContent = '0'; }
     function calcDel() { calcStr = calcStr.slice(0, -1); document.getElementById('calcExpr').textContent = calcStr; }
     function calcEval() {
       playClickSound(720);
-      try {
-        const res = Function('"use strict";return (' + calcStr.replace(/[^0-9+\-*/.%()]/g, '') + ')')();
-        document.getElementById('calcRes').textContent = Number.isFinite(res) ? +res.toFixed(6) : 'Lỗi';
-      } catch { document.getElementById('calcRes').textContent = 'Lỗi'; }
+      try { const r = Function('"use strict";return (' + calcStr.replace(/[^0-9+\-*/.%()]/g, '') + ')')(); document.getElementById('calcRes').textContent = Number.isFinite(r) ? +r.toFixed(6) : 'Lỗi'; }
+      catch { document.getElementById('calcRes').textContent = 'Lỗi'; }
     }
 
-    /* NOTES (LOCALSTORAGE) */
-    let notes = JSON.parse(localStorage.getItem('something_notes') || '[{"text":"Trải nghiệm SomethingOS 3.0 Expressive","accent":true},{"text":"Thử thay đổi kích thước Quick Settings Tile 1x1 ↔ 2x1","accent":false}]');
+    let notes = storage.get('something_notes', [{text:'Mở Store để tải Thời tiết, Vẽ nhanh & Caro XO', accent:true}]);
     function renderNotes() {
       document.getElementById('notesList').innerHTML = notes.map((n, i) =>
-        `<div class="lab-card" style="background:${n.accent ? 'var(--md-tertiary-container)' : 'var(--md-surface-container)'};color:${n.accent ? 'var(--md-on-tertiary-container)' : 'var(--md-on-surface)'};display:flex;justify-content:space-between;align-items:center;gap:10px;">
-          <span style="font-size:13.5px;font-weight:600;">${n.text}</span>
-          <button class="back-btn" style="width:30px;height:30px;" onclick="delNote(${i})"><span class="material-symbols-rounded" style="font-size:16px;">delete</span></button>
-        </div>`
+        `<div class="lab-card" style="background:${n.accent ? 'var(--md-tertiary-container)' : 'var(--md-surface-container)'};color:${n.accent ? 'var(--md-on-tertiary-container)' : 'var(--md-on-surface)'};display:flex;justify-content:space-between;align-items:center;gap:10px;"><span style="font-size:13.5px;font-weight:600;">${n.text}</span><button class="back-btn" style="width:30px;height:30px;" onclick="delNote(${i})"><span class="material-symbols-rounded" style="font-size:16px;">delete</span></button></div>`
       ).join('');
-      localStorage.setItem('something_notes', JSON.stringify(notes));
+      storage.set('something_notes', notes);
     }
-    function addNote() {
-      const inp = document.getElementById('noteInput');
-      if (!inp.value.trim()) return;
-      notes.unshift({ text: inp.value.trim(), accent: notes.length % 2 === 0 });
-      inp.value = ''; renderNotes(); playClickSound(620);
-    }
+    function addNote() { const inp = document.getElementById('noteInput'); if (!inp.value.trim()) return; notes.unshift({ text: inp.value.trim(), accent: notes.length % 2 === 0 }); inp.value = ''; renderNotes(); playClickSound(620); }
     function delNote(i) { notes.splice(i, 1); renderNotes(); }
     renderNotes();
 
-    /* SYSTEM MONITOR */
-    function optimizeRam() {
-      playClickSound(700);
-      document.getElementById('ramBar').style.width = '34%';
-      document.getElementById('ramText').textContent = '4.1 / 12 GB';
-      showToast('Đã giải phóng 2.3 GB RAM!');
-    }
-
-    /* LAB, VOLUME, MEDIA & STOPWATCH */
+    function optimizeRam() { playClickSound(700); document.getElementById('ramBar').style.width = '34%'; document.getElementById('ramText').textContent = '4.1 / 12 GB'; showToast('Đã giải phóng 2.3 GB RAM!'); }
     function selectGroupBtn(btn) { btn.parentElement.querySelectorAll('.grp-btn').forEach(b => b.classList.remove('selected')); btn.classList.add('selected'); }
     function toggleFabMenu() { document.getElementById('fabSubItems').classList.toggle('open'); document.getElementById('fabMainBtn').classList.toggle('open'); }
 
@@ -1220,28 +1443,17 @@
 
     let swRun = false, swTime = 0, swInt = null, laps = [];
     function toggleStopwatch() {
-      swRun = !swRun;
-      document.getElementById('swToggleBtn').textContent = swRun ? 'Tạm dừng' : 'Tiếp tục';
-      if (swRun) {
-        swInt = setInterval(() => {
-          swTime += 0.1;
-          document.getElementById('stopwatchDisplay').textContent = `${String(Math.floor(swTime / 60)).padStart(2,'0')}:${(swTime % 60).toFixed(1).padStart(4,'0')}`;
-        }, 100);
-      } else clearInterval(swInt);
+      swRun = !swRun; document.getElementById('swToggleBtn').textContent = swRun ? 'Tạm dừng' : 'Tiếp tục';
+      if (swRun) swInt = setInterval(() => { swTime += 0.1; document.getElementById('stopwatchDisplay').textContent = `${String(Math.floor(swTime/60)).padStart(2,'0')}:${(swTime%60).toFixed(1).padStart(4,'0')}`; }, 100);
+      else clearInterval(swInt);
     }
     function addLap() {
       if (!swTime) return;
       laps.unshift(`Vòng ${laps.length + 1}: ${document.getElementById('stopwatchDisplay').textContent}`);
       document.getElementById('lapsList').innerHTML = laps.slice(0, 4).map(l => `<div class="seg-item" style="border-radius:16px;padding:10px 14px;font-weight:700;font-size:13px;">${l}</div>`).join('');
     }
-    function resetStopwatch() {
-      swRun = false; clearInterval(swInt); swTime = 0; laps = [];
-      document.getElementById('stopwatchDisplay').textContent = '00:00.0';
-      document.getElementById('swToggleBtn').textContent = 'Bắt đầu';
-      document.getElementById('lapsList').innerHTML = '';
-    }
+    function resetStopwatch() { swRun = false; clearInterval(swInt); swTime = 0; laps = []; document.getElementById('stopwatchDisplay').textContent = '00:00.0'; document.getElementById('swToggleBtn').textContent = 'Bắt đầu'; document.getElementById('lapsList').innerHTML = ''; }
 
-    /* WAVY PROGRESS & MORPHING POLYGONS */
     let phase = 0;
     function buildWavePath(w, midY, amp, freq, shift) {
       if (w <= 0) return `M 0 ${midY}`;
@@ -1252,7 +1464,7 @@
     function animate() {
       phase += 0.08;
       const amp = isPlaying ? 3.8 : 0.4;
-      document.getElementById('homeWavePath').setAttribute('d', buildWavePath(300, 8, amp, 9, phase));
+      document.getElementById('homeWavePath').setAttribute('d', buildWavePath(300, 7.5, amp, 9, phase));
       document.getElementById('appWavePath').setAttribute('d', buildWavePath(300, 11, amp * 1.25, 8, phase));
       const t = `translate(50 50) rotate(${((phase * 28) % 360).toFixed(1)}) scale(${(0.9 + Math.sin(phase * 1.6) * 0.1).toFixed(2)}) translate(-50 -50)`;
       ['labMorphShape','bootMorphShape'].forEach(id => { const e = document.getElementById(id); if (e) e.setAttribute('transform', t); });
@@ -1260,16 +1472,9 @@
     }
     requestAnimationFrame(animate);
 
-    /* BOOT & TOAST */
-    function playBootAnimation() {
-      const b = document.getElementById('bootOverlay'); b.classList.add('show');
-      setTimeout(() => { b.classList.remove('show'); showToast('SomethingOS đã khởi động!'); }, 2200);
-    }
+    function playBootAnimation() { const b = document.getElementById('bootOverlay'); b.classList.add('show'); setTimeout(() => { b.classList.remove('show'); showToast('SomethingOS đã khởi động!'); }, 2100); }
     let toastTimer = null;
-    function showToast(msg) {
-      const el = document.getElementById('snackbar'); el.textContent = msg; el.classList.add('show');
-      clearTimeout(toastTimer); toastTimer = setTimeout(() => el.classList.remove('show'), 2200);
-    }
+    function showToast(msg) { const el = document.getElementById('snackbar'); el.textContent = msg; el.classList.add('show'); clearTimeout(toastTimer); toastTimer = setTimeout(() => el.classList.remove('show'), 2200); }
   </script>
 </body>
 </html>
