@@ -1,1552 +1,513 @@
 <!DOCTYPE html>
-<html lang="vi" data-theme="violet" data-mode="dark">
+<html lang="vi" data-theme="violet" data-mode="dark" data-icon-shape="squircle">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>SomethingOS — Material 3 Expressive</title>
+  <title>SomethingOS 3.0 — Material 3 Expressive</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet" />
   <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet" />
   <style>
-    /* =========================================================
-       MATERIAL 3 EXPRESSIVE DESIGN TOKENS
-    ========================================================= */
     :root {
       --spring-spatial: cubic-bezier(0.34, 1.48, 0.56, 1);
       --spring-snappy: cubic-bezier(0.22, 1.28, 0.36, 1);
-      --spring-effects: cubic-bezier(0.2, 0.8, 0.2, 1);
       --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
       --font-display: 'Space Grotesk', 'Plus Jakarta Sans', sans-serif;
+      --icon-radius: 20px;
     }
 
-    /* --- THEME 1: ELECTRIC VIOLET (Default) --- */
+    [data-icon-shape="squircle"] { --icon-radius: 20px; }
+    [data-icon-shape="circle"]   { --icon-radius: 999px; }
+    [data-icon-shape="cookie"]   { --icon-radius: 26px 11px 26px 11px; }
+    [data-icon-shape="teardrop"] { --icon-radius: 26px 26px 7px 26px; }
+
+    /* 5 DYNAMIC COLOR THEMES (DARK & LIGHT) */
     [data-theme="violet"][data-mode="dark"] {
-      --md-primary: #D0BCFF;
-      --md-on-primary: #381E72;
-      --md-primary-container: #4F378B;
-      --md-on-primary-container: #EADDFF;
-      --md-secondary: #CCC2DC;
-      --md-secondary-container: #4A4458;
-      --md-on-secondary-container: #E8DEF8;
-      --md-tertiary: #EFB8C8;
-      --md-tertiary-container: #633B48;
-      --md-on-tertiary-container: #FFD8E4;
-      --md-surface: #141218;
-      --md-surface-dim: #0E0C12;
-      --md-surface-container-low: #1D1B20;
-      --md-surface-container: #211F26;
-      --md-surface-container-high: #2B2930;
-      --md-surface-container-highest: #36343B;
-      --md-on-surface: #E6E0E9;
-      --md-on-surface-variant: #CAC4D0;
-      --md-outline-variant: #49454F;
-      --wall-1: #3b1c7a;
-      --wall-2: #6d28d9;
-      --wall-3: #be185d;
+      --md-primary:#D0BCFF; --md-on-primary:#381E72; --md-primary-container:#4F378B; --md-on-primary-container:#EADDFF;
+      --md-secondary-container:#4A4458; --md-on-secondary-container:#E8DEF8;
+      --md-tertiary:#EFB8C8; --md-tertiary-container:#633B48; --md-on-tertiary-container:#FFD8E4;
+      --md-surface:#141218; --md-surface-dim:#0D0B10; --md-surface-container-low:#1D1B20;
+      --md-surface-container:#211F26; --md-surface-container-high:#2B2930; --md-surface-container-highest:#36343B;
+      --md-on-surface:#E6E0E9; --md-on-surface-variant:#CAC4D0; --md-outline-variant:#49454F;
+      --wall-1:#3b1c7a; --wall-2:#6d28d9; --wall-3:#be185d;
     }
     [data-theme="violet"][data-mode="light"] {
-      --md-primary: #6750A4;
-      --md-on-primary: #FFFFFF;
-      --md-primary-container: #EADDFF;
-      --md-on-primary-container: #21005D;
-      --md-secondary: #625B71;
-      --md-secondary-container: #E8DEF8;
-      --md-on-secondary-container: #1D192B;
-      --md-tertiary: #7D5260;
-      --md-tertiary-container: #FFD8E4;
-      --md-on-tertiary-container: #31111D;
-      --md-surface: #FEF7FF;
-      --md-surface-dim: #DED8E1;
-      --md-surface-container-low: #F7F2FA;
-      --md-surface-container: #F3EDF7;
-      --md-surface-container-high: #ECE6F0;
-      --md-surface-container-highest: #E6E0E9;
-      --md-on-surface: #1D1B20;
-      --md-on-surface-variant: #49454F;
-      --md-outline-variant: #CAC4D0;
-      --wall-1: #d8b4fe;
-      --wall-2: #a78bfa;
-      --wall-3: #fbcfe8;
+      --md-primary:#6750A4; --md-on-primary:#FFF; --md-primary-container:#EADDFF; --md-on-primary-container:#21005D;
+      --md-secondary-container:#E8DEF8; --md-on-secondary-container:#1D192B;
+      --md-tertiary:#7D5260; --md-tertiary-container:#FFD8E4; --md-on-tertiary-container:#31111D;
+      --md-surface:#FEF7FF; --md-surface-dim:#DED8E1; --md-surface-container-low:#F7F2FA;
+      --md-surface-container:#F3EDF7; --md-surface-container-high:#ECE6F0; --md-surface-container-highest:#E6E0E9;
+      --md-on-surface:#1D1B20; --md-on-surface-variant:#49454F; --md-outline-variant:#CAC4D0;
+      --wall-1:#d8b4fe; --wall-2:#a78bfa; --wall-3:#fbcfe8;
     }
-
-    /* --- THEME 2: CORAL SUNSET --- */
     [data-theme="coral"][data-mode="dark"] {
-      --md-primary: #FFB4A8;
-      --md-on-primary: #5F140E;
-      --md-primary-container: #852218;
-      --md-on-primary-container: #FFDAD4;
-      --md-secondary: #E7BDB6;
-      --md-secondary-container: #5D3F3B;
-      --md-on-secondary-container: #FFDAD4;
-      --md-tertiary: #E0C38C;
-      --md-tertiary-container: #574419;
-      --md-on-tertiary-container: #FDE0A6;
-      --md-surface: #1A1110;
-      --md-surface-dim: #120B0A;
-      --md-surface-container-low: #231918;
-      --md-surface-container: #271D1C;
-      --md-surface-container-high: #322826;
-      --md-surface-container-highest: #3D3230;
-      --md-on-surface: #F1DFDC;
-      --md-on-surface-variant: #D8C2BE;
-      --md-outline-variant: #534341;
-      --wall-1: #7c2d12;
-      --wall-2: #e11d48;
-      --wall-3: #f59e0b;
+      --md-primary:#FFB4A8; --md-on-primary:#5F140E; --md-primary-container:#852218; --md-on-primary-container:#FFDAD4;
+      --md-secondary-container:#5D3F3B; --md-on-secondary-container:#FFDAD4;
+      --md-tertiary:#E0C38C; --md-tertiary-container:#574419; --md-on-tertiary-container:#FDE0A6;
+      --md-surface:#1A1110; --md-surface-dim:#120B0A; --md-surface-container-low:#231918;
+      --md-surface-container:#271D1C; --md-surface-container-high:#322826; --md-surface-container-highest:#3D3230;
+      --md-on-surface:#F1DFDC; --md-on-surface-variant:#D8C2BE; --md-outline-variant:#534341;
+      --wall-1:#7c2d12; --wall-2:#e11d48; --wall-3:#f59e0b;
     }
     [data-theme="coral"][data-mode="light"] {
-      --md-primary: #B3261E;
-      --md-on-primary: #FFFFFF;
-      --md-primary-container: #FFDAD4;
-      --md-on-primary-container: #410002;
-      --md-secondary: #775651;
-      --md-secondary-container: #FFDAD4;
-      --md-on-secondary-container: #2C1512;
-      --md-tertiary: #705C2E;
-      --md-tertiary-container: #FDE0A6;
-      --md-on-tertiary-container: #261A00;
-      --md-surface: #FFF8F7;
-      --md-surface-dim: #E7D6D3;
-      --md-surface-container-low: #FFF0EE;
-      --md-surface-container: #FCEAE7;
-      --md-surface-container-high: #F6E4E1;
-      --md-surface-container-highest: #F1DFDC;
-      --md-on-surface: #231918;
-      --md-on-surface-variant: #534341;
-      --md-outline-variant: #D8C2BE;
-      --wall-1: #fecdd3;
-      --wall-2: #fb7185;
-      --wall-3: #fde68a;
+      --md-primary:#B3261E; --md-on-primary:#FFF; --md-primary-container:#FFDAD4; --md-on-primary-container:#410002;
+      --md-secondary-container:#FFDAD4; --md-on-secondary-container:#2C1512;
+      --md-tertiary:#705C2E; --md-tertiary-container:#FDE0A6; --md-on-tertiary-container:#261A00;
+      --md-surface:#FFF8F7; --md-surface-dim:#E7D6D3; --md-surface-container-low:#FFF0EE;
+      --md-surface-container:#FCEAE7; --md-surface-container-high:#F6E4E1; --md-surface-container-highest:#F1DFDC;
+      --md-on-surface:#231918; --md-on-surface-variant:#534341; --md-outline-variant:#D8C2BE;
+      --wall-1:#fecdd3; --wall-2:#fb7185; --wall-3:#fde68a;
     }
-
-    /* --- THEME 3: EMERALD MINT --- */
     [data-theme="mint"][data-mode="dark"] {
-      --md-primary: #7BDCA6;
-      --md-on-primary: #003821;
-      --md-primary-container: #005232;
-      --md-on-primary-container: #97F9C1;
-      --md-secondary: #B4CCB9;
-      --md-secondary-container: #364B3D;
-      --md-on-secondary-container: #D0E8D5;
-      --md-tertiary: #A3CDDB;
-      --md-tertiary-container: #224C58;
-      --md-on-tertiary-container: #BFEAF8;
-      --md-surface: #0F1511;
-      --md-surface-dim: #0A0F0C;
-      --md-surface-container-low: #171D19;
-      --md-surface-container: #1B211D;
-      --md-surface-container-high: #262C27;
-      --md-surface-container-highest: #303732;
-      --md-on-surface: #DEE4DE;
-      --md-on-surface-variant: #C0C9C0;
-      --md-outline-variant: #404942;
-      --wall-1: #064e3b;
-      --wall-2: #10b981;
-      --wall-3: #0284c7;
+      --md-primary:#7BDCA6; --md-on-primary:#003821; --md-primary-container:#005232; --md-on-primary-container:#97F9C1;
+      --md-secondary-container:#364B3D; --md-on-secondary-container:#D0E8D5;
+      --md-tertiary:#A3CDDB; --md-tertiary-container:#224C58; --md-on-tertiary-container:#BFEAF8;
+      --md-surface:#0F1511; --md-surface-dim:#0A0F0C; --md-surface-container-low:#171D19;
+      --md-surface-container:#1B211D; --md-surface-container-high:#262C27; --md-surface-container-highest:#303732;
+      --md-on-surface:#DEE4DE; --md-on-surface-variant:#C0C9C0; --md-outline-variant:#404942;
+      --wall-1:#064e3b; --wall-2:#10b981; --wall-3:#0284c7;
     }
     [data-theme="mint"][data-mode="light"] {
-      --md-primary: #006D43;
-      --md-on-primary: #FFFFFF;
-      --md-primary-container: #97F9C1;
-      --md-on-primary-container: #002111;
-      --md-secondary: #4E6354;
-      --md-secondary-container: #D0E8D5;
-      --md-on-secondary-container: #0B1F14;
-      --md-tertiary: #3C6471;
-      --md-tertiary-container: #BFEAF8;
-      --md-on-tertiary-container: #001F27;
-      --md-surface: #F5FBF5;
-      --md-surface-dim: #D6DCD6;
-      --md-surface-container-low: #EFF5EF;
-      --md-surface-container: #E9EFEA;
-      --md-surface-container-high: #E4EAE4;
-      --md-surface-container-highest: #DEE4DE;
-      --md-on-surface: #171D19;
-      --md-on-surface-variant: #404942;
-      --md-outline-variant: #C0C9C0;
-      --wall-1: #a7f3d0;
-      --wall-2: #34d399;
-      --wall-3: #bae6fd;
+      --md-primary:#006D43; --md-on-primary:#FFF; --md-primary-container:#97F9C1; --md-on-primary-container:#002111;
+      --md-secondary-container:#D0E8D5; --md-on-secondary-container:#0B1F14;
+      --md-tertiary:#3C6471; --md-tertiary-container:#BFEAF8; --md-on-tertiary-container:#001F27;
+      --md-surface:#F5FBF5; --md-surface-dim:#D6DCD6; --md-surface-container-low:#EFF5EF;
+      --md-surface-container:#E9EFEA; --md-surface-container-high:#E4EAE4; --md-surface-container-highest:#DEE4DE;
+      --md-on-surface:#171D19; --md-on-surface-variant:#404942; --md-outline-variant:#C0C9C0;
+      --wall-1:#a7f3d0; --wall-2:#34d399; --wall-3:#bae6fd;
     }
-
-    /* --- THEME 4: CYAN PULSE --- */
     [data-theme="cyan"][data-mode="dark"] {
-      --md-primary: #82D3FF;
-      --md-on-primary: #00344B;
-      --md-primary-container: #004C6C;
-      --md-on-primary-container: #C6E7FF;
-      --md-secondary: #B6C9D8;
-      --md-secondary-container: #374955;
-      --md-on-secondary-container: #D2E5F4;
-      --md-tertiary: #CBC1E9;
-      --md-tertiary-container: #494263;
-      --md-on-tertiary-container: #E7DEFF;
-      --md-surface: #0F1418;
-      --md-surface-dim: #0A0F12;
-      --md-surface-container-low: #171C20;
-      --md-surface-container: #1B2024;
-      --md-surface-container-high: #262B2F;
-      --md-surface-container-highest: #30353A;
-      --md-on-surface: #DFE3E7;
-      --md-on-surface-variant: #C1C7CE;
-      --md-outline-variant: #41484D;
-      --wall-1: #0c4a6e;
-      --wall-2: #06b6d4;
-      --wall-3: #6366f1;
+      --md-primary:#82D3FF; --md-on-primary:#00344B; --md-primary-container:#004C6C; --md-on-primary-container:#C6E7FF;
+      --md-secondary-container:#374955; --md-on-secondary-container:#D2E5F4;
+      --md-tertiary:#CBC1E9; --md-tertiary-container:#494263; --md-on-tertiary-container:#E7DEFF;
+      --md-surface:#0F1418; --md-surface-dim:#0A0F12; --md-surface-container-low:#171C20;
+      --md-surface-container:#1B2024; --md-surface-container-high:#262B2F; --md-surface-container-highest:#30353A;
+      --md-on-surface:#DFE3E7; --md-on-surface-variant:#C1C7CE; --md-outline-variant:#41484D;
+      --wall-1:#0c4a6e; --wall-2:#06b6d4; --wall-3:#6366f1;
     }
     [data-theme="cyan"][data-mode="light"] {
-      --md-primary: #00658E;
-      --md-on-primary: #FFFFFF;
-      --md-primary-container: #C6E7FF;
-      --md-on-primary-container: #001E2D;
-      --md-secondary: #4F616E;
-      --md-secondary-container: #D2E5F4;
-      --md-on-secondary-container: #0B1D29;
-      --md-tertiary: #61597C;
-      --md-tertiary-container: #E7DEFF;
-      --md-on-tertiary-container: #1D1735;
-      --md-surface: #F7F9FD;
-      --md-surface-dim: #D7DADF;
-      --md-surface-container-low: #F1F4F8;
-      --md-surface-container: #EBEEF2;
-      --md-surface-container-high: #E5E8EC;
-      --md-surface-container-highest: #DFE3E7;
-      --md-on-surface: #171C20;
-      --md-on-surface-variant: #41484D;
-      --md-outline-variant: #C1C7CE;
-      --wall-1: #bae6fd;
-      --wall-2: #38bdf8;
-      --wall-3: #c7d2fe;
+      --md-primary:#00658E; --md-on-primary:#FFF; --md-primary-container:#C6E7FF; --md-on-primary-container:#001E2D;
+      --md-secondary-container:#D2E5F4; --md-on-secondary-container:#0B1D29;
+      --md-tertiary:#61597C; --md-tertiary-container:#E7DEFF; --md-on-tertiary-container:#1D1735;
+      --md-surface:#F7F9FD; --md-surface-dim:#D7DADF; --md-surface-container-low:#F1F4F8;
+      --md-surface-container:#EBEEF2; --md-surface-container-high:#E5E8EC; --md-surface-container-highest:#DFE3E7;
+      --md-on-surface:#171C20; --md-on-surface-variant:#41484D; --md-outline-variant:#C1C7CE;
+      --wall-1:#bae6fd; --wall-2:#38bdf8; --wall-3:#c7d2fe;
     }
-
-    /* --- THEME 5: SOMETHING MONOCHROME + RED ACCENT --- */
     [data-theme="mono"][data-mode="dark"] {
-      --md-primary: #FFFFFF;
-      --md-on-primary: #111111;
-      --md-primary-container: #2E2E2E;
-      --md-on-primary-container: #F5F5F5;
-      --md-secondary: #C6C6C6;
-      --md-secondary-container: #383838;
-      --md-on-secondary-container: #E5E5E5;
-      --md-tertiary: #FF4D4D;
-      --md-tertiary-container: #69000A;
-      --md-on-tertiary-container: #FFDAD6;
-      --md-surface: #0D0D0D;
-      --md-surface-dim: #050505;
-      --md-surface-container-low: #171717;
-      --md-surface-container: #1E1E1E;
-      --md-surface-container-high: #282828;
-      --md-surface-container-highest: #333333;
-      --md-on-surface: #F0F0F0;
-      --md-on-surface-variant: #B5B5B5;
-      --md-outline-variant: #404040;
-      --wall-1: #18181b;
-      --wall-2: #27272a;
-      --wall-3: #991b1b;
+      --md-primary:#FFF; --md-on-primary:#111; --md-primary-container:#2E2E2E; --md-on-primary-container:#F5F5F5;
+      --md-secondary-container:#383838; --md-on-secondary-container:#E5E5E5;
+      --md-tertiary:#FF4D4D; --md-tertiary-container:#69000A; --md-on-tertiary-container:#FFDAD6;
+      --md-surface:#0D0D0D; --md-surface-dim:#050505; --md-surface-container-low:#171717;
+      --md-surface-container:#1E1E1E; --md-surface-container-high:#282828; --md-surface-container-highest:#333;
+      --md-on-surface:#F0F0F0; --md-on-surface-variant:#B5B5B5; --md-outline-variant:#404040;
+      --wall-1:#18181b; --wall-2:#27272a; --wall-3:#991b1b;
     }
     [data-theme="mono"][data-mode="light"] {
-      --md-primary: #111111;
-      --md-on-primary: #FFFFFF;
-      --md-primary-container: #E2E2E2;
-      --md-on-primary-container: #111111;
-      --md-secondary: #5E5E5E;
-      --md-secondary-container: #EAEAEA;
-      --md-on-secondary-container: #1B1B1B;
-      --md-tertiary: #D71921;
-      --md-tertiary-container: #FFDAD6;
-      --md-on-tertiary-container: #410002;
-      --md-surface: #F9F9F9;
-      --md-surface-dim: #DCDCDC;
-      --md-surface-container-low: #F3F3F3;
-      --md-surface-container: #ECECEC;
-      --md-surface-container-high: #E5E5E5;
-      --md-surface-container-highest: #DDDDDD;
-      --md-on-surface: #111111;
-      --md-on-surface-variant: #525252;
-      --md-outline-variant: #C6C6C6;
-      --wall-1: #e4e4e7;
-      --wall-2: #d4d4d8;
-      --wall-3: #fecaca;
+      --md-primary:#111; --md-on-primary:#FFF; --md-primary-container:#E2E2E2; --md-on-primary-container:#111;
+      --md-secondary-container:#EAEAEA; --md-on-secondary-container:#1B1B1B;
+      --md-tertiary:#D71921; --md-tertiary-container:#FFDAD6; --md-on-tertiary-container:#410002;
+      --md-surface:#F9F9F9; --md-surface-dim:#DCDCDC; --md-surface-container-low:#F3F3F3;
+      --md-surface-container:#ECECEC; --md-surface-container-high:#E5E5E5; --md-surface-container-highest:#DDD;
+      --md-on-surface:#111; --md-on-surface-variant:#525252; --md-outline-variant:#C6C6C6;
+      --wall-1:#e4e4e7; --wall-2:#d4d4d8; --wall-3:#fecaca;
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      -webkit-tap-highlight-color: transparent;
-      user-select: none;
-    }
-
+    * { box-sizing:border-box; margin:0; padding:0; -webkit-tap-highlight-color:transparent; user-select:none; }
     body {
-      font-family: var(--font-sans);
-      background: radial-gradient(circle at 20% 20%, #1c1b29 0%, #09090d 100%);
-      color: #fff;
-      min-height: 100vh;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 32px;
-      padding: 20px;
-      overflow-x: hidden;
+      font-family:var(--font-sans); background:radial-gradient(circle at 20% 20%, #1c1b29 0%, #07070b 100%);
+      color:#fff; min-height:100vh; display:flex; align-items:center; justify-content:center; gap:30px; padding:14px; overflow-x:hidden;
     }
+    .material-symbols-rounded { font-variation-settings:'FILL' 1,'wght' 500,'GRAD' 0,'opsz' 24; line-height:1; display:inline-flex; align-items:center; justify-content:center; }
 
-    .material-symbols-rounded {
-      font-variation-settings: 'FILL' 1, 'wght' 500, 'GRAD' 0, 'opsz' 24;
-      line-height: 1;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-    }
+    /* DESKTOP GUIDE */
+    .side-guide { max-width:325px; display:flex; flex-direction:column; gap:11px; }
+    .brand-badge { display:inline-flex; align-items:center; gap:8px; background:rgba(255,255,255,0.08); border:1px solid rgba(255,255,255,0.14); padding:6px 13px; border-radius:999px; font-size:11.5px; font-weight:700; text-transform:uppercase; width:fit-content; }
+    .brand-dot { width:8px; height:8px; border-radius:50%; background:var(--md-primary); box-shadow:0 0 12px var(--md-primary); }
+    .side-guide h1 { font-family:var(--font-display); font-size:29px; line-height:1.12; letter-spacing:-0.02em; }
+    .side-guide p { font-size:13px; color:rgba(255,255,255,0.72); line-height:1.5; }
+    .tip-item { display:flex; align-items:center; gap:10px; background:rgba(255,255,255,0.05); border:1px solid rgba(255,255,255,0.08); padding:9px 12px; border-radius:16px; font-size:12px; color:rgba(255,255,255,0.88); }
+    .tip-item .material-symbols-rounded { color:var(--md-primary); font-size:19px; flex-shrink:0; }
+    @media (max-width:880px) { .side-guide { display:none; } body { padding:6px; } }
 
-    /* =========================================================
-       DESKTOP SIDE GUIDE PANEL
-    ========================================================= */
-    .side-guide {
-      max-width: 320px;
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-    }
-    .brand-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      background: rgba(255,255,255,0.08);
-      border: 1px solid rgba(255,255,255,0.14);
-      padding: 6px 14px;
-      border-radius: 999px;
-      font-size: 12px;
-      font-weight: 700;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      width: fit-content;
-    }
-    .brand-dot {
-      width: 8px; height: 8px; border-radius: 50%;
-      background: var(--md-primary);
-      box-shadow: 0 0 12px var(--md-primary);
-    }
-    .side-guide h1 {
-      font-family: var(--font-display);
-      font-size: 30px;
-      line-height: 1.15;
-      letter-spacing: -0.02em;
-    }
-    .side-guide p {
-      font-size: 13.5px;
-      color: rgba(255,255,255,0.72);
-      line-height: 1.55;
-    }
-    .guide-tips {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      margin-top: 4px;
-    }
-    .tip-item {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      background: rgba(255,255,255,0.05);
-      border: 1px solid rgba(255,255,255,0.08);
-      padding: 10px 12px;
-      border-radius: 16px;
-      font-size: 12.5px;
-      color: rgba(255,255,255,0.88);
-    }
-    .tip-item .material-symbols-rounded {
-      color: var(--md-primary);
-      font-size: 20px;
-    }
-
-    @media (max-width: 860px) {
-      .side-guide { display: none; }
-      body { padding: 8px; }
-    }
-
-    /* =========================================================
-       HARDWARE PHONE CHASSIS + SIDE BUTTONS
-    ========================================================= */
-    .phone-wrapper {
-      position: relative;
-      display: flex;
-      align-items: center;
-    }
-
-    .hw-buttons {
-      position: absolute;
-      right: -8px;
-      top: 165px;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-      z-index: 5;
-    }
-    .hw-btn {
-      width: 6px;
-      border-radius: 0 6px 6px 0;
-      background: #3d3b46;
-      border: none;
-      cursor: pointer;
-      transition: transform 0.15s ease, background 0.15s ease;
-    }
-    .hw-btn:hover { background: #646172; }
-    .hw-btn:active { transform: translateX(-2px); }
-    .hw-vol-up, .hw-vol-down { height: 48px; }
-    .hw-power { height: 62px; margin-top: 14px; background: #5a5568; }
+    /* PHONE FRAME */
+    .phone-wrapper { position:relative; display:flex; align-items:center; }
+    .hw-buttons { position:absolute; right:-8px; top:160px; display:flex; flex-direction:column; gap:10px; z-index:5; }
+    .hw-btn { width:6px; border-radius:0 6px 6px 0; background:#3d3b46; border:none; cursor:pointer; transition:transform .15s, background .15s; }
+    .hw-btn:hover { background:#6b677c; } .hw-btn:active { transform:translateX(-2px); }
+    .hw-vol-up,.hw-vol-down { height:46px; } .hw-power { height:62px; margin-top:12px; background:#5a5568; }
 
     .phone-frame {
-      width: 392px;
-      height: 824px;
-      max-height: 94vh;
-      background: var(--md-surface);
-      color: var(--md-on-surface);
-      border-radius: 52px;
-      border: 9px solid #1f1e24;
-      box-shadow:
-        0 30px 90px rgba(0, 0, 0, 0.72),
-        0 0 0 1px rgba(255, 255, 255, 0.12),
-        inset 0 0 0 1px rgba(255, 255, 255, 0.08);
-      position: relative;
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
-      transition: background 0.4s ease, color 0.3s ease;
+      width:396px; height:836px; max-height:95vh; background:var(--md-surface); color:var(--md-on-surface);
+      border-radius:52px; border:9px solid #1f1e24; position:relative; overflow:hidden; display:flex; flex-direction:column;
+      box-shadow:0 32px 96px rgba(0,0,0,0.75), 0 0 0 1px rgba(255,255,255,0.12), inset 0 0 0 1px rgba(255,255,255,0.08);
+      transition:background .4s, color .3s;
     }
+    .punch-hole { position:absolute; top:13px; left:50%; transform:translateX(-50%); width:18px; height:18px; border-radius:50%; background:#070709; z-index:90; pointer-events:none; }
 
-    /* Camera punch hole */
-    .punch-hole {
-      position: absolute;
-      top: 13px;
-      left: 50%;
-      transform: translateX(-50%);
-      width: 18px;
-      height: 18px;
-      border-radius: 50%;
-      background: #08080a;
-      box-shadow: inset 0 0 4px rgba(255,255,255,0.2);
-      z-index: 90;
-      pointer-events: none;
-    }
-
-    /* =========================================================
-       DYNAMIC EXPRESSIVE WALLPAPER
-    ========================================================= */
     .wallpaper {
-      position: absolute;
-      inset: 0;
+      position:absolute; inset:0; z-index:0; transition:all .6s;
       background:
         radial-gradient(circle at 18% 22%, var(--wall-1) 0%, transparent 58%),
         radial-gradient(circle at 88% 35%, var(--wall-2) 0%, transparent 56%),
-        radial-gradient(circle at 45% 88%, var(--wall-3) 0%, transparent 60%),
-        var(--md-surface-dim);
-      transition: all 0.6s ease;
-      z-index: 0;
+        radial-gradient(circle at 45% 88%, var(--wall-3) 0%, transparent 60%), var(--md-surface-dim);
     }
-    .wallpaper::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background-image: radial-gradient(rgba(255,255,255,0.06) 1px, transparent 1px);
-      background-size: 18px 18px;
-      opacity: 0.45;
-      pointer-events: none;
-    }
+    .wallpaper::after { content:""; position:absolute; inset:0; background-image:radial-gradient(rgba(255,255,255,0.065) 1px, transparent 1px); background-size:18px 18px; opacity:.45; pointer-events:none; }
 
-    /* =========================================================
-       STATUS BAR
-    ========================================================= */
-    .status-bar {
-      position: relative;
-      z-index: 70;
-      height: 44px;
-      padding: 0 22px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      font-size: 13px;
-      font-weight: 700;
-      cursor: pointer;
+    /* STATUS BAR & LIVE CAPSULE */
+    .status-bar { position:relative; z-index:70; height:44px; padding:0 20px; display:flex; align-items:center; justify-content:space-between; font-size:12.5px; font-weight:700; }
+    .status-left { display:flex; align-items:center; gap:6px; cursor:pointer; }
+    .status-right { display:flex; align-items:center; gap:5px; cursor:pointer; }
+    .status-right .material-symbols-rounded { font-size:15px; }
+    .live-capsule {
+      display:inline-flex; align-items:center; gap:4px; background:var(--md-primary); color:var(--md-on-primary);
+      padding:3px 9px; border-radius:999px; font-size:10.5px; font-weight:800; border:none; font-family:inherit; cursor:pointer;
+      transition:transform .25s var(--spring-spatial);
     }
-    .status-left {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-    .live-pill-mini {
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      background: var(--md-primary);
-      color: var(--md-on-primary);
-      padding: 2px 8px;
-      border-radius: 999px;
-      font-size: 10.5px;
-      font-weight: 800;
-      transition: transform 0.3s var(--spring-spatial);
-    }
-    .status-right {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
-    .status-right .material-symbols-rounded { font-size: 16px; }
+    .live-capsule:active { transform:scale(0.9); }
 
-    /* =========================================================
-       LOCKSCREEN
-    ========================================================= */
+    .capsule-expanded {
+      position:absolute; top:48px; left:16px; right:16px; z-index:82; background:var(--md-surface-container-highest);
+      border-radius:28px; padding:14px 16px; box-shadow:0 18px 44px rgba(0,0,0,0.45); border:1px solid rgba(255,255,255,0.08);
+      transform:translateY(-20px) scale(0.9); opacity:0; pointer-events:none; transition:all .35s var(--spring-spatial);
+    }
+    .capsule-expanded.open { transform:translateY(0) scale(1); opacity:1; pointer-events:auto; }
+
+    /* AOD & LOCKSCREEN */
+    .aod-screen {
+      position:absolute; inset:0; z-index:68; background:#000; color:#fff;
+      display:flex; flex-direction:column; align-items:center; justify-content:space-between; padding:96px 24px 60px;
+      opacity:0; pointer-events:none; transition:opacity .4s; cursor:pointer;
+    }
+    .aod-screen.active { opacity:1; pointer-events:auto; }
+    .aod-clock { font-family:var(--font-display); font-size:76px; font-weight:700; letter-spacing:-0.04em; color:var(--md-primary); }
+
     .lockscreen {
-      position: absolute;
-      inset: 0;
-      z-index: 65;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      padding: 64px 24px 36px;
-      backdrop-filter: blur(18px);
-      background: linear-gradient(180deg, rgba(0,0,0,0.18) 0%, rgba(0,0,0,0.42) 100%);
-      transition: transform 0.55s var(--spring-spatial), opacity 0.4s ease;
+      position:absolute; inset:0; z-index:65; display:flex; flex-direction:column; justify-content:space-between;
+      padding:62px 24px 36px; backdrop-filter:blur(18px); background:linear-gradient(180deg, rgba(0,0,0,0.18), rgba(0,0,0,0.46));
+      transition:transform .52s var(--spring-spatial), opacity .38s;
     }
-    .lockscreen.unlocked {
-      transform: translateY(-105%) scale(0.96);
-      opacity: 0;
-      pointer-events: none;
-    }
-    .lock-top {
-      display: flex;
-      flex-direction: column;
-      align-items: flex-start;
-      gap: 6px;
-    }
-    .lock-date {
-      font-size: 15px;
-      font-weight: 600;
-      color: #fff;
-      opacity: 0.9;
-    }
-    .lock-clock {
-      font-family: var(--font-display);
-      font-size: 84px;
-      font-weight: 700;
-      line-height: 0.92;
-      letter-spacing: -0.04em;
-      color: var(--md-primary-container);
-      text-shadow: 0 10px 30px rgba(0,0,0,0.25);
-    }
-    [data-mode="light"] .lock-clock {
-      color: #fff;
-    }
-    .lock-weather-chip {
-      margin-top: 8px;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      background: rgba(255,255,255,0.16);
-      backdrop-filter: blur(12px);
-      color: #fff;
-      padding: 8px 14px;
-      border-radius: 999px;
-      font-size: 13px;
-      font-weight: 600;
-    }
-    .lock-live-card {
-      background: var(--md-surface-container-high);
-      color: var(--md-on-surface);
-      border-radius: 28px;
-      padding: 16px;
-      display: flex;
-      align-items: center;
-      gap: 14px;
-      box-shadow: 0 12px 32px rgba(0,0,0,0.28);
-    }
-    .live-badge-icon {
-      width: 44px; height: 44px;
-      border-radius: 16px;
-      background: var(--md-primary);
-      color: var(--md-on-primary);
-      display: flex; align-items: center; justify-content: center;
-      flex-shrink: 0;
-    }
-    .lock-unlock-area {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 14px;
-    }
+    .lockscreen.unlocked { transform:translateY(-104%) scale(0.96); opacity:0; pointer-events:none; }
+    .lock-date { font-size:14.5px; font-weight:600; color:#fff; opacity:.9; }
+    .lock-clock { font-family:var(--font-display); font-size:82px; font-weight:700; line-height:.92; letter-spacing:-0.04em; color:var(--md-primary-container); }
+    [data-mode="light"] .lock-clock { color:#fff; }
+    .lock-weather-chip { margin-top:8px; display:inline-flex; align-items:center; gap:6px; background:rgba(255,255,255,0.16); backdrop-filter:blur(12px); color:#fff; padding:7px 13px; border-radius:999px; font-size:12.5px; font-weight:600; }
+    .lock-live-card { background:var(--md-surface-container-high); color:var(--md-on-surface); border-radius:28px; padding:15px; display:flex; align-items:center; gap:13px; box-shadow:0 12px 32px rgba(0,0,0,0.28); }
+    .live-badge-icon { width:42px; height:42px; border-radius:15px; background:var(--md-primary); color:var(--md-on-primary); display:flex; align-items:center; justify-content:center; flex-shrink:0; }
     .fp-btn {
-      width: 68px; height: 68px;
-      border-radius: 26px;
-      border: none;
-      background: var(--md-primary-container);
-      color: var(--md-on-primary-container);
-      display: flex; align-items: center; justify-content: center;
-      cursor: pointer;
-      box-shadow: 0 10px 26px rgba(0,0,0,0.3);
-      transition: transform 0.25s var(--spring-spatial), border-radius 0.25s ease;
+      width:66px; height:66px; border-radius:24px; border:none; background:var(--md-primary-container); color:var(--md-on-primary-container);
+      display:flex; align-items:center; justify-content:center; cursor:pointer; box-shadow:0 10px 26px rgba(0,0,0,0.3);
+      transition:transform .25s var(--spring-spatial), border-radius .25s;
     }
-    .fp-btn:hover { transform: scale(1.07); }
-    .fp-btn:active { transform: scale(0.92); border-radius: 999px; }
-    .fp-btn .material-symbols-rounded { font-size: 32px; }
-    .unlock-hint {
-      font-size: 12px;
-      font-weight: 600;
-      color: rgba(255,255,255,0.8);
-    }
+    .fp-btn:active { transform:scale(0.9); border-radius:999px; }
 
-    /* =========================================================
-       HOME SCREEN
-    ========================================================= */
-    .homescreen {
-      position: relative;
-      z-index: 10;
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-      padding: 8px 18px 18px;
-      overflow: hidden;
-    }
+    /* HOME SCREEN */
+    .homescreen { position:relative; z-index:10; flex:1; display:flex; flex-direction:column; padding:4px 18px 40px; overflow:hidden; }
+    .at-a-glance { padding:4px 2px 10px; display:flex; justify-content:space-between; align-items:center; }
+    .glance-date { font-size:17px; font-weight:700; letter-spacing:-0.02em; }
+    .glance-sub { font-size:12px; color:var(--md-on-surface-variant); display:flex; align-items:center; gap:4px; margin-top:2px; }
+    .qs-shortcut-pill { display:flex; align-items:center; gap:4px; padding:7px 11px; border-radius:999px; border:none; background:var(--md-surface-container-high); color:var(--md-on-surface); font-family:inherit; font-size:11.5px; font-weight:700; cursor:pointer; }
 
-    .at-a-glance {
-      padding: 6px 4px 12px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-    .glance-date {
-      font-size: 18px;
-      font-weight: 700;
-      letter-spacing: -0.02em;
-    }
-    .glance-sub {
-      font-size: 12.5px;
-      color: var(--md-on-surface-variant);
-      display: flex;
-      align-items: center;
-      gap: 4px;
-      margin-top: 2px;
-    }
-    .qs-shortcut-pill {
-      display: flex;
-      align-items: center;
-      gap: 5px;
-      padding: 8px 12px;
-      border-radius: 999px;
-      border: none;
-      background: var(--md-surface-container-high);
-      color: var(--md-on-surface);
-      font-family: inherit;
-      font-size: 12px;
-      font-weight: 700;
-      cursor: pointer;
-      transition: transform 0.25s var(--spring-spatial), background 0.2s ease;
-    }
-    .qs-shortcut-pill:active { transform: scale(0.92); }
+    .widgets-stack { display:flex; flex-direction:column; gap:10px; margin-bottom:10px; }
+    .widget-row { display:grid; grid-template-columns:1.18fr 1fr; gap:10px; }
+    .expressive-card { background:var(--md-surface-container-low); border-radius:26px; padding:12px 14px; transition:transform .3s var(--spring-spatial), background .3s; }
+    .expressive-card.tinted { background:var(--md-primary-container); color:var(--md-on-primary-container); }
+    .expressive-card.tertiary { background:var(--md-tertiary-container); color:var(--md-on-tertiary-container); }
+    .clock-widget,.ai-widget { display:flex; flex-direction:column; justify-content:space-between; min-height:98px; cursor:pointer; }
+    .clock-widget:active,.ai-widget:active { transform:scale(0.96); }
+    .cw-time { font-family:var(--font-display); font-size:33px; font-weight:700; letter-spacing:-0.04em; line-height:1; }
 
-    /* Home Expressive Widgets */
-    .widgets-stack {
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-      margin-bottom: 14px;
-    }
+    .media-widget { display:flex; flex-direction:column; gap:8px; background:var(--md-surface-container); }
+    .media-top { display:flex; align-items:center; gap:10px; }
+    .album-art { width:40px; height:40px; border-radius:14px; background:linear-gradient(135deg, var(--md-primary), var(--md-tertiary)); display:flex; align-items:center; justify-content:center; color:var(--md-on-primary); flex-shrink:0; }
+    .play-morph-btn { width:38px; height:38px; border:none; border-radius:999px; background:var(--md-primary); color:var(--md-on-primary); display:flex; align-items:center; justify-content:center; cursor:pointer; transition:all .35s var(--spring-spatial); }
+    .play-morph-btn.playing { border-radius:12px; }
+    .play-morph-btn:active { transform:scale(0.88); }
 
-    .widget-row {
-      display: grid;
-      grid-template-columns: 1.15fr 1fr;
-      gap: 12px;
-    }
+    .palette-bar { display:flex; align-items:center; justify-content:space-between; background:var(--md-surface-container-low); padding:6px 11px; border-radius:999px; margin-bottom:12px; }
+    .palette-dots { display:flex; align-items:center; gap:7px; }
+    .p-dot { width:21px; height:21px; border-radius:999px; border:2px solid transparent; cursor:pointer; transition:transform .25s var(--spring-spatial), border-radius .25s; }
+    .p-dot.active { transform:scale(1.16); border-color:var(--md-on-surface); border-radius:7px; }
+    .mode-toggle-chip { display:flex; align-items:center; gap:4px; padding:4px 10px; border-radius:999px; border:none; background:var(--md-secondary-container); color:var(--md-on-secondary-container); font-family:inherit; font-size:11px; font-weight:700; cursor:pointer; }
 
-    .expressive-card {
-      background: var(--md-surface-container-low);
-      border-radius: 28px;
-      padding: 14px 16px;
-      transition: transform 0.3s var(--spring-spatial), border-radius 0.3s ease, background 0.3s ease;
-    }
-    .expressive-card.tinted {
-      background: var(--md-primary-container);
-      color: var(--md-on-primary-container);
-    }
-    .expressive-card.tertiary {
-      background: var(--md-tertiary-container);
-      color: var(--md-on-tertiary-container);
-    }
-
-    .clock-widget {
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      min-height: 118px;
-      cursor: pointer;
-    }
-    .clock-widget:active { transform: scale(0.96); }
-    .cw-time {
-      font-family: var(--font-display);
-      font-size: 36px;
-      font-weight: 700;
-      letter-spacing: -0.04em;
-      line-height: 1;
-    }
-    .cw-label {
-      font-size: 11.5px;
-      font-weight: 700;
-      opacity: 0.8;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-    }
-
-    .morph-widget {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      min-height: 118px;
-      cursor: pointer;
-    }
-    .morph-widget:active { transform: scale(0.96); }
-
-    /* Media Wavy Widget */
-    .media-widget {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      background: var(--md-surface-container);
-    }
-    .media-top {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
-    .album-art {
-      width: 46px; height: 46px;
-      border-radius: 16px;
-      background: linear-gradient(135deg, var(--md-primary), var(--md-tertiary));
-      display: flex; align-items: center; justify-content: center;
-      color: var(--md-on-primary);
-      flex-shrink: 0;
-    }
-    .media-info {
-      flex: 1;
-      min-width: 0;
-    }
-    .media-title {
-      font-size: 14px;
-      font-weight: 700;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-    .media-artist {
-      font-size: 12px;
-      color: var(--md-on-surface-variant);
-    }
-    .play-morph-btn {
-      width: 44px; height: 44px;
-      border: none;
-      border-radius: 999px;
-      background: var(--md-primary);
-      color: var(--md-on-primary);
-      display: flex; align-items: center; justify-content: center;
-      cursor: pointer;
-      transition: all 0.35s var(--spring-spatial);
-    }
-    .play-morph-btn.playing {
-      border-radius: 14px;
-    }
-    .play-morph-btn:active { transform: scale(0.88); }
-
-    /* Theme Quick Pills */
-    .palette-bar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      background: var(--md-surface-container-low);
-      padding: 8px 12px;
-      border-radius: 999px;
-      margin-bottom: 14px;
-    }
-    .palette-dots {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-    .p-dot {
-      width: 24px; height: 24px;
-      border-radius: 999px;
-      border: 2px solid transparent;
-      cursor: pointer;
-      transition: transform 0.25s var(--spring-spatial), border-radius 0.25s ease;
-    }
-    .p-dot.active {
-      transform: scale(1.16);
-      border-color: var(--md-on-surface);
-      border-radius: 8px;
-    }
-    .mode-toggle-chip {
-      display: flex;
-      align-items: center;
-      gap: 4px;
-      padding: 5px 10px;
-      border-radius: 999px;
-      border: none;
-      background: var(--md-secondary-container);
-      color: var(--md-on-secondary-container);
-      font-family: inherit;
-      font-size: 11.5px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    /* App Grid */
-    .app-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 14px 10px;
-      margin-bottom: auto;
-    }
-    .app-item {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 6px;
-      background: none;
-      border: none;
-      color: var(--md-on-surface);
-      font-family: inherit;
-      cursor: pointer;
-    }
+    .app-grid { display:grid; grid-template-columns:repeat(4, 1fr); gap:12px 8px; margin-bottom:auto; }
+    .app-item { display:flex; flex-direction:column; align-items:center; gap:5px; background:none; border:none; color:var(--md-on-surface); font-family:inherit; cursor:pointer; }
     .app-icon {
-      width: 58px; height: 58px;
-      border-radius: 22px;
-      background: var(--md-secondary-container);
-      color: var(--md-on-secondary-container);
-      display: flex; align-items: center; justify-content: center;
-      box-shadow: 0 6px 16px rgba(0,0,0,0.12);
-      transition: transform 0.3s var(--spring-spatial), border-radius 0.3s ease;
+      width:52px; height:52px; border-radius:var(--icon-radius); background:var(--md-secondary-container); color:var(--md-on-secondary-container);
+      display:flex; align-items:center; justify-content:center; box-shadow:0 6px 14px rgba(0,0,0,0.12);
+      transition:transform .3s var(--spring-spatial), border-radius .3s;
     }
-    .app-item:hover .app-icon { transform: translateY(-2px) scale(1.04); }
-    .app-item:active .app-icon { transform: scale(0.88); border-radius: 16px; }
-    .app-icon .material-symbols-rounded { font-size: 28px; }
-    .app-icon.primary { background: var(--md-primary); color: var(--md-on-primary); }
-    .app-icon.tertiary { background: var(--md-tertiary-container); color: var(--md-on-tertiary-container); }
-    .app-icon.cookie { border-radius: 28px 14px 28px 14px; }
-    .app-label {
-      font-size: 11.5px;
-      font-weight: 600;
-      text-align: center;
-    }
+    .app-item:hover .app-icon { transform:translateY(-2px) scale(1.04); }
+    .app-item:active .app-icon { transform:scale(0.88); border-radius:14px; }
+    .app-icon .material-symbols-rounded { font-size:25px; }
+    .app-icon.primary { background:var(--md-primary); color:var(--md-on-primary); }
+    .app-icon.tertiary { background:var(--md-tertiary-container); color:var(--md-on-tertiary-container); }
+    .app-label { font-size:11px; font-weight:600; text-align:center; white-space:nowrap; }
 
-    /* Floating Expressive Dock */
-    .floating-dock {
-      background: var(--md-surface-container-high);
-      border-radius: 32px;
-      padding: 10px 16px;
-      display: flex;
-      align-items: center;
-      justify-content: space-around;
-      box-shadow: 0 12px 28px rgba(0,0,0,0.22);
-      margin-bottom: 6px;
-    }
-    .dock-btn {
-      width: 48px; height: 48px;
-      border-radius: 18px;
-      border: none;
-      background: var(--md-primary-container);
-      color: var(--md-on-primary-container);
-      display: flex; align-items: center; justify-content: center;
-      cursor: pointer;
-      transition: transform 0.3s var(--spring-spatial), border-radius 0.25s ease;
-    }
-    .dock-btn:active { transform: scale(0.86); border-radius: 999px; }
+    .floating-dock { background:var(--md-surface-container-high); border-radius:30px; padding:8px 12px; display:flex; align-items:center; justify-content:space-around; box-shadow:0 12px 28px rgba(0,0,0,0.22); }
+    .dock-btn { width:44px; height:44px; border-radius:16px; border:none; background:var(--md-primary-container); color:var(--md-on-primary-container); display:flex; align-items:center; justify-content:center; cursor:pointer; transition:transform .3s var(--spring-spatial), border-radius .25s; }
+    .dock-btn:active { transform:scale(0.86); border-radius:999px; }
 
-    /* =========================================================
-       QUICK SETTINGS & NOTIFICATION SHADE (M3 EXPRESSIVE)
-    ========================================================= */
+    /* APP DRAWER & RECENTS */
+    .app-drawer {
+      position:absolute; inset:0; z-index:50; background:color-mix(in srgb, var(--md-surface) 92%, transparent);
+      backdrop-filter:blur(26px); padding:50px 18px 50px; display:flex; flex-direction:column;
+      transform:translateY(100%); opacity:0; pointer-events:none; transition:transform .42s var(--spring-snappy), opacity .25s;
+    }
+    .app-drawer.open { transform:translateY(0); opacity:1; pointer-events:auto; }
+    .drawer-search { background:var(--md-surface-container-high); border-radius:999px; padding:10px 16px; display:flex; align-items:center; gap:10px; margin-bottom:18px; }
+    .drawer-search input { background:none; border:none; outline:none; color:var(--md-on-surface); font-family:inherit; font-size:14px; width:100%; }
+
+    .recents-overlay {
+      position:absolute; inset:0; z-index:58; background:color-mix(in srgb, var(--md-surface-dim) 86%, transparent);
+      backdrop-filter:blur(24px); padding:54px 18px 52px; display:flex; flex-direction:column;
+      transform:scale(0.9); opacity:0; pointer-events:none; transition:all .34s var(--spring-spatial);
+    }
+    .recents-overlay.open { transform:scale(1); opacity:1; pointer-events:auto; }
+    .recents-list { flex:1; overflow-y:auto; display:flex; flex-direction:column; gap:12px; padding:6px 2px; }
+    .recents-list::-webkit-scrollbar { display:none; }
+    .recent-card { background:var(--md-surface-container-high); border-radius:26px; padding:14px 16px; display:flex; align-items:center; justify-content:space-between; cursor:pointer; transition:transform .22s var(--spring-spatial); }
+    .recent-card:active { transform:scale(0.96); }
+
+    /* QUICK SETTINGS */
     .qs-shade {
-      position: absolute;
-      inset: 0;
-      z-index: 60;
-      background: color-mix(in srgb, var(--md-surface) 82%, transparent);
-      backdrop-filter: blur(28px);
-      display: flex;
-      flex-direction: column;
-      padding: 46px 18px 20px;
-      transform: translateY(-102%);
-      opacity: 0;
-      pointer-events: none;
-      transition: transform 0.45s var(--spring-snappy), opacity 0.3s ease;
-      overflow-y: auto;
+      position:absolute; inset:0; z-index:60; background:color-mix(in srgb, var(--md-surface) 84%, transparent);
+      backdrop-filter:blur(28px); display:flex; flex-direction:column; padding:46px 18px 24px;
+      transform:translateY(-102%); opacity:0; pointer-events:none; transition:transform .45s var(--spring-snappy), opacity .3s; overflow-y:auto;
     }
-    .qs-shade.open {
-      transform: translateY(0);
-      opacity: 1;
-      pointer-events: auto;
-    }
-    .qs-shade::-webkit-scrollbar { display: none; }
+    .qs-shade.open { transform:translateY(0); opacity:1; pointer-events:auto; }
+    .qs-shade::-webkit-scrollbar { display:none; }
+    .qs-header { display:flex; align-items:center; justify-content:space-between; margin-bottom:12px; }
+    .qs-header-actions { display:flex; gap:6px; }
+    .icon-pill-btn { height:34px; padding:0 11px; border-radius:999px; border:none; background:var(--md-surface-container-highest); color:var(--md-on-surface); font-family:inherit; font-size:11.5px; font-weight:700; display:inline-flex; align-items:center; gap:4px; cursor:pointer; transition:all .25s var(--spring-spatial); }
+    .icon-pill-btn.active { background:var(--md-primary); color:var(--md-on-primary); }
 
-    .qs-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 14px;
-    }
-    .qs-header-actions {
-      display: flex;
-      gap: 8px;
-    }
-    .icon-pill-btn {
-      height: 36px;
-      padding: 0 12px;
-      border-radius: 999px;
-      border: none;
-      background: var(--md-surface-container-highest);
-      color: var(--md-on-surface);
-      font-family: inherit;
-      font-size: 12px;
-      font-weight: 700;
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      cursor: pointer;
-      transition: all 0.25s var(--spring-spatial);
-    }
-    .icon-pill-btn.active {
-      background: var(--md-primary);
-      color: var(--md-on-primary);
-    }
+    .m3e-slider-wrap { position:relative; height:46px; background:var(--md-surface-container-highest); border-radius:999px; overflow:hidden; display:flex; align-items:center; margin-bottom:12px; }
+    .m3e-slider-fill { position:absolute; left:0; top:0; bottom:0; background:var(--md-primary); border-radius:999px; pointer-events:none; }
+    .m3e-slider-icon { position:relative; z-index:2; margin-left:14px; color:var(--md-on-primary); pointer-events:none; }
+    .m3e-range-input { position:absolute; inset:0; width:100%; height:100%; opacity:0; cursor:pointer; z-index:3; }
 
-    /* Brightness Expressive Pill Slider */
-    .m3e-slider-wrap {
-      position: relative;
-      height: 48px;
-      background: var(--md-surface-container-highest);
-      border-radius: 999px;
-      overflow: hidden;
-      display: flex;
-      align-items: center;
-      margin-bottom: 14px;
-    }
-    .m3e-slider-fill {
-      position: absolute;
-      left: 0; top: 0; bottom: 0;
-      background: var(--md-primary);
-      border-radius: 999px;
-      pointer-events: none;
-      transition: width 0.08s linear;
-    }
-    .m3e-slider-icon {
-      position: relative;
-      z-index: 2;
-      margin-left: 14px;
-      color: var(--md-on-primary);
-      pointer-events: none;
-    }
-    .m3e-range-input {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      opacity: 0;
-      cursor: pointer;
-      z-index: 3;
-    }
-
-    /* Resizable QS Grid (4 columns) */
-    .qs-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 10px;
-      margin-bottom: 16px;
-    }
+    .qs-grid { display:grid; grid-template-columns:repeat(4, 1fr); gap:9px; margin-bottom:14px; }
     .qs-tile {
-      grid-column: span 2;
-      height: 68px;
-      border-radius: 24px;
-      border: none;
-      background: var(--md-surface-container-high);
-      color: var(--md-on-surface);
-      padding: 0 14px;
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      font-family: inherit;
-      cursor: pointer;
-      position: relative;
-      transition: all 0.35s var(--spring-spatial);
+      grid-column:span 2; height:62px; border-radius:22px; border:none; background:var(--md-surface-container-high); color:var(--md-on-surface);
+      padding:0 12px; display:flex; align-items:center; gap:9px; font-family:inherit; cursor:pointer; position:relative; transition:all .35s var(--spring-spatial);
     }
-    .qs-tile.compact {
-      grid-column: span 1;
-      justify-content: center;
-      padding: 0;
-      border-radius: 24px;
-    }
-    .qs-tile.compact .qs-text { display: none; }
-    .qs-tile.active {
-      background: var(--md-primary);
-      color: var(--md-on-primary);
-      border-radius: 999px;
-    }
-    .qs-tile:active { transform: scale(0.93); }
-    .qs-text {
-      text-align: left;
-      overflow: hidden;
-    }
-    .qs-title {
-      font-size: 13px;
-      font-weight: 700;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-    .qs-sub {
-      font-size: 11px;
-      opacity: 0.78;
-    }
-    .qs-resize-badge {
-      display: none;
-      position: absolute;
-      top: -4px; right: -4px;
-      width: 20px; height: 20px;
-      border-radius: 50%;
-      background: var(--md-tertiary);
-      color: #000;
-      font-size: 13px;
-      align-items: center;
-      justify-content: center;
-      box-shadow: 0 2px 6px rgba(0,0,0,0.3);
-    }
-    .qs-grid.editing .qs-resize-badge { display: flex; }
-    .qs-grid.editing .qs-tile {
-      outline: 2px dashed var(--md-primary);
-      outline-offset: 1px;
-    }
+    .qs-tile.compact { grid-column:span 1; justify-content:center; padding:0; }
+    .qs-tile.compact .qs-text { display:none; }
+    .qs-tile.active { background:var(--md-primary); color:var(--md-on-primary); border-radius:999px; }
+    .qs-tile:active { transform:scale(0.93); }
+    .qs-text { text-align:left; overflow:hidden; }
+    .qs-title { font-size:12.5px; font-weight:700; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+    .qs-sub { font-size:10.5px; opacity:.78; }
+    .qs-resize-badge { display:none; position:absolute; top:-4px; right:-4px; width:19px; height:19px; border-radius:50%; background:var(--md-tertiary); color:#000; font-size:12px; align-items:center; justify-content:center; }
+    .qs-grid.editing .qs-resize-badge { display:flex; }
+    .qs-grid.editing .qs-tile { outline:2px dashed var(--md-primary); outline-offset:1px; }
 
-    .notif-section-title {
-      font-size: 12px;
-      font-weight: 700;
-      color: var(--md-on-surface-variant);
-      margin: 4px 4px 10px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-    .notif-card {
-      background: var(--md-surface-container);
-      border-radius: 24px;
-      padding: 14px;
-      margin-bottom: 10px;
-      display: flex;
-      gap: 12px;
-      align-items: flex-start;
-      transition: transform 0.25s var(--spring-spatial), opacity 0.25s ease;
-    }
-    .notif-icon {
-      width: 38px; height: 38px;
-      border-radius: 14px;
-      background: var(--md-primary-container);
-      color: var(--md-on-primary-container);
-      display: flex; align-items: center; justify-content: center;
-      flex-shrink: 0;
-    }
-    .qs-close-handle {
-      margin-top: auto;
-      padding: 10px 0 4px;
-      display: flex;
-      justify-content: center;
-      cursor: pointer;
-    }
-    .handle-pill {
-      width: 44px; height: 5px;
-      border-radius: 999px;
-      background: var(--md-on-surface-variant);
-      opacity: 0.5;
-    }
+    .notif-section-title { font-size:11.5px; font-weight:700; color:var(--md-on-surface-variant); margin:4px 4px 8px; display:flex; justify-content:space-between; align-items:center; }
+    .notif-card { background:var(--md-surface-container); border-radius:22px; padding:12px 14px; margin-bottom:8px; display:flex; gap:11px; align-items:center; }
+    .notif-icon { width:36px; height:36px; border-radius:13px; background:var(--md-primary-container); color:var(--md-on-primary-container); display:flex; align-items:center; justify-content:center; flex-shrink:0; }
 
-    /* =========================================================
-       APP WINDOWS (FULLSCREEN EXPRESSIVE APPS)
-    ========================================================= */
-    .app-window {
-      position: absolute;
-      inset: 0;
-      z-index: 45;
-      background: var(--md-surface);
-      display: flex;
-      flex-direction: column;
-      padding-top: 44px;
-      transform: translateY(40px) scale(0.92);
-      opacity: 0;
-      pointer-events: none;
-      transition: transform 0.42s var(--spring-spatial), opacity 0.26s ease;
-    }
-    .app-window.open {
-      transform: translateY(0) scale(1);
-      opacity: 1;
-      pointer-events: auto;
-    }
+    /* POWER MENU & SCREENSHOT */
+    .power-menu { position:absolute; inset:0; z-index:86; background:rgba(0,0,0,0.68); backdrop-filter:blur(20px); display:flex; flex-direction:column; align-items:center; justify-content:center; gap:14px; opacity:0; pointer-events:none; transition:opacity .25s; }
+    .power-menu.open { opacity:1; pointer-events:auto; }
+    .power-grid { display:grid; grid-template-columns:repeat(2, 130px); gap:12px; }
+    .power-btn { height:100px; border-radius:28px; border:none; background:var(--md-surface-container-high); color:var(--md-on-surface); display:flex; flex-direction:column; align-items:center; justify-content:center; gap:8px; font-family:inherit; font-size:13px; font-weight:700; cursor:pointer; transition:transform .25s var(--spring-spatial), border-radius .25s; }
+    .power-btn:active { transform:scale(0.92); border-radius:999px; }
 
-    .app-topbar {
-      padding: 8px 18px 14px;
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-    .back-btn {
-      width: 40px; height: 40px;
-      border-radius: 999px;
-      border: none;
-      background: var(--md-surface-container-high);
-      color: var(--md-on-surface);
-      display: flex; align-items: center; justify-content: center;
-      cursor: pointer;
-      transition: transform 0.2s var(--spring-spatial);
-    }
-    .back-btn:active { transform: scale(0.88); }
-    .app-title-large {
-      font-family: var(--font-display);
-      font-size: 26px;
-      font-weight: 700;
-      letter-spacing: -0.02em;
-    }
-    .app-scroll {
-      flex: 1;
-      overflow-y: auto;
-      padding: 0 18px 80px;
-    }
-    .app-scroll::-webkit-scrollbar { display: none; }
+    .flash-fx { position:absolute; inset:0; background:#fff; z-index:98; opacity:0; pointer-events:none; transition:opacity .12s; }
+    .flash-fx.active { opacity:.85; }
+    .screenshot-thumb { position:absolute; left:16px; bottom:44px; z-index:84; background:var(--md-surface-container-highest); border-radius:22px; padding:10px 12px; display:flex; align-items:center; gap:10px; box-shadow:0 14px 32px rgba(0,0,0,0.45); transform:translateX(-140%); transition:transform .35s var(--spring-spatial); }
+    .screenshot-thumb.show { transform:translateX(0); }
 
-    /* =========================================================
-       SETTINGS APP (M3 EXPRESSIVE SEGMENTED CARDS)
-    ========================================================= */
-    .settings-search {
-      background: var(--md-surface-container-high);
-      border-radius: 999px;
-      padding: 12px 16px;
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      color: var(--md-on-surface-variant);
-      margin-bottom: 18px;
-      font-size: 14px;
-    }
-    .seg-group-title {
-      font-size: 12.5px;
-      font-weight: 700;
-      color: var(--md-primary);
-      margin: 14px 8px 8px;
-    }
-    .seg-list {
-      display: flex;
-      flex-direction: column;
-      gap: 3px;
-    }
-    .seg-item {
-      background: var(--md-surface-container);
-      padding: 14px 16px;
-      border-radius: 8px;
-      display: flex;
-      align-items: center;
-      gap: 14px;
-      border: none;
-      color: var(--md-on-surface);
-      font-family: inherit;
-      text-align: left;
-      width: 100%;
-      cursor: pointer;
-      transition: transform 0.2s var(--spring-spatial), background 0.2s ease;
-    }
-    .seg-item:first-child { border-top-left-radius: 26px; border-top-right-radius: 26px; }
-    .seg-item:last-child { border-bottom-left-radius: 26px; border-bottom-right-radius: 26px; }
-    .seg-item:only-child { border-radius: 26px; }
-    .seg-item:active { transform: scale(0.98); background: var(--md-surface-container-high); }
+    /* FULLSCREEN APP WINDOWS */
+    .app-window { position:absolute; inset:0; z-index:45; background:var(--md-surface); display:flex; flex-direction:column; padding-top:44px; transform:translateY(36px) scale(0.92); opacity:0; pointer-events:none; transition:transform .4s var(--spring-spatial), opacity .24s; }
+    .app-window.open { transform:translateY(0) scale(1); opacity:1; pointer-events:auto; }
+    .app-topbar { padding:6px 18px 12px; display:flex; align-items:center; gap:10px; }
+    .back-btn { width:38px; height:38px; border-radius:999px; border:none; background:var(--md-surface-container-high); color:var(--md-on-surface); display:flex; align-items:center; justify-content:center; cursor:pointer; transition:transform .2s var(--spring-spatial); flex-shrink:0; }
+    .back-btn:active { transform:scale(0.88); }
+    .app-title-large { font-family:var(--font-display); font-size:23px; font-weight:700; letter-spacing:-0.02em; }
+    .app-scroll { flex:1; overflow-y:auto; padding:0 18px 64px; }
+    .app-scroll::-webkit-scrollbar { display:none; }
 
-    .seg-icon {
-      width: 42px; height: 42px;
-      border-radius: 16px;
-      display: flex; align-items: center; justify-content: center;
-      flex-shrink: 0;
-      color: #fff;
-    }
-    .seg-info { flex: 1; }
-    .seg-title { font-size: 15px; font-weight: 700; }
-    .seg-desc { font-size: 12.5px; color: var(--md-on-surface-variant); margin-top: 2px; }
+    /* SEGMENTED LISTS & COMPONENTS */
+    .seg-group-title { font-size:12px; font-weight:700; color:var(--md-primary); margin:12px 8px 6px; }
+    .seg-list { display:flex; flex-direction:column; gap:3px; }
+    .seg-item { background:var(--md-surface-container); padding:13px 15px; border-radius:8px; display:flex; align-items:center; gap:13px; border:none; color:var(--md-on-surface); font-family:inherit; text-align:left; width:100%; cursor:pointer; transition:transform .2s var(--spring-spatial), background .2s; }
+    .seg-item:first-child { border-top-left-radius:24px; border-top-right-radius:24px; }
+    .seg-item:last-child { border-bottom-left-radius:24px; border-bottom-right-radius:24px; }
+    .seg-item:only-child { border-radius:24px; }
+    .seg-item:active { transform:scale(0.98); background:var(--md-surface-container-high); }
+    .seg-icon { width:38px; height:38px; border-radius:13px; display:flex; align-items:center; justify-content:center; flex-shrink:0; color:#fff; }
+    .seg-info { flex:1; }
+    .seg-title { font-size:14px; font-weight:700; }
+    .seg-desc { font-size:11.5px; color:var(--md-on-surface-variant); margin-top:2px; }
 
-    /* M3 Expressive Switch */
-    .m3-switch {
-      width: 52px; height: 32px;
-      border-radius: 999px;
-      background: var(--md-surface-container-highest);
-      border: 2px solid var(--md-outline-variant);
-      position: relative;
-      cursor: pointer;
-      flex-shrink: 0;
-      transition: all 0.28s var(--spring-spatial);
-    }
-    .m3-switch::after {
-      content: "";
-      position: absolute;
-      top: 4px; left: 4px;
-      width: 20px; height: 20px;
-      border-radius: 50%;
-      background: var(--md-on-surface-variant);
-      transition: all 0.28s var(--spring-spatial);
-    }
-    .m3-switch.on {
-      background: var(--md-primary);
-      border-color: var(--md-primary);
-    }
-    .m3-switch.on::after {
-      width: 24px; height: 24px;
-      top: 2px; left: 22px;
-      background: var(--md-on-primary);
-    }
+    .m3-switch { width:50px; height:30px; border-radius:999px; background:var(--md-surface-container-highest); border:2px solid var(--md-outline-variant); position:relative; cursor:pointer; flex-shrink:0; transition:all .28s var(--spring-spatial); }
+    .m3-switch::after { content:""; position:absolute; top:4px; left:4px; width:18px; height:18px; border-radius:50%; background:var(--md-on-surface-variant); transition:all .28s var(--spring-spatial); }
+    .m3-switch.on { background:var(--md-primary); border-color:var(--md-primary); }
+    .m3-switch.on::after { width:22px; height:22px; top:2px; left:22px; background:var(--md-on-primary); }
 
-    /* =========================================================
-       M3 EXPRESSIVE LAB COMPONENTS
-    ========================================================= */
-    .lab-card {
-      background: var(--md-surface-container);
-      border-radius: 28px;
-      padding: 18px;
-      margin-bottom: 14px;
-    }
-    .lab-card h3 {
-      font-size: 14px;
-      font-weight: 700;
-      margin-bottom: 4px;
-    }
-    .lab-card p {
-      font-size: 12px;
-      color: var(--md-on-surface-variant);
-      margin-bottom: 14px;
-    }
+    .lab-card { background:var(--md-surface-container); border-radius:26px; padding:16px; margin-bottom:12px; }
+    .lab-card h3 { font-size:14px; font-weight:700; margin-bottom:4px; }
+    .lab-card p { font-size:12px; color:var(--md-on-surface-variant); margin-bottom:12px; }
 
-    /* Split Button */
-    .split-btn-wrap {
-      position: relative;
-      display: inline-flex;
-      gap: 3px;
-    }
-    .split-lead {
-      height: 46px;
-      padding: 0 20px;
-      border: none;
-      border-radius: 999px 10px 10px 999px;
-      background: var(--md-primary);
-      color: var(--md-on-primary);
-      font-family: inherit;
-      font-weight: 700;
-      font-size: 14px;
-      display: flex; align-items: center; gap: 8px;
-      cursor: pointer;
-      transition: transform 0.2s var(--spring-spatial);
-    }
-    .split-trail {
-      height: 46px;
-      width: 44px;
-      border: none;
-      border-radius: 10px 999px 999px 10px;
-      background: var(--md-primary);
-      color: var(--md-on-primary);
-      display: flex; align-items: center; justify-content: center;
-      cursor: pointer;
-      transition: all 0.25s var(--spring-spatial);
-    }
-    .split-trail.open { border-radius: 999px; }
-    .split-lead:active, .split-trail:active { transform: scale(0.94); }
-    .split-menu {
-      position: absolute;
-      top: 52px; left: 0;
-      background: var(--md-surface-container-highest);
-      border-radius: 22px;
-      padding: 6px;
-      min-width: 190px;
-      box-shadow: 0 12px 30px rgba(0,0,0,0.35);
-      display: none;
-      z-index: 10;
-    }
-    .split-menu.open { display: block; animation: popIn 0.25s var(--spring-spatial); }
-    .split-menu button {
-      width: 100%;
-      padding: 10px 12px;
-      border: none;
-      background: transparent;
-      color: var(--md-on-surface);
-      font-family: inherit;
-      font-size: 13px;
-      font-weight: 600;
-      text-align: left;
-      border-radius: 14px;
-      cursor: pointer;
-    }
-    .split-menu button:hover { background: var(--md-primary-container); }
+    .split-btn-wrap { position:relative; display:inline-flex; gap:3px; }
+    .split-lead { height:44px; padding:0 18px; border:none; border-radius:999px 10px 10px 999px; background:var(--md-primary); color:var(--md-on-primary); font-family:inherit; font-weight:700; font-size:13.5px; display:flex; align-items:center; gap:7px; cursor:pointer; }
+    .split-trail { height:44px; width:42px; border:none; border-radius:10px 999px 999px 10px; background:var(--md-primary); color:var(--md-on-primary); display:flex; align-items:center; justify-content:center; cursor:pointer; }
+    .split-menu { position:absolute; top:50px; left:0; background:var(--md-surface-container-highest); border-radius:20px; padding:6px; min-width:185px; box-shadow:0 12px 30px rgba(0,0,0,0.35); display:none; z-index:10; }
+    .split-menu.open { display:block; }
+    .split-menu button { width:100%; padding:9px 12px; border:none; background:transparent; color:var(--md-on-surface); font-family:inherit; font-size:12.5px; font-weight:600; text-align:left; border-radius:12px; cursor:pointer; }
+    .split-menu button:hover { background:var(--md-primary-container); }
 
-    /* Connected Button Group */
-    .btn-group {
-      display: flex;
-      gap: 4px;
-    }
-    .grp-btn {
-      flex: 1;
-      height: 44px;
-      border: none;
-      border-radius: 12px;
-      background: var(--md-surface-container-highest);
-      color: var(--md-on-surface);
-      font-family: inherit;
-      font-size: 13px;
-      font-weight: 700;
-      cursor: pointer;
-      transition: all 0.3s var(--spring-spatial);
-    }
-    .grp-btn:first-child { border-radius: 999px 12px 12px 999px; }
-    .grp-btn:last-child { border-radius: 12px 999px 999px 12px; }
-    .grp-btn.selected {
-      background: var(--md-primary);
-      color: var(--md-on-primary);
-      border-radius: 999px !important;
-      flex: 1.28;
-    }
+    .btn-group { display:flex; gap:4px; }
+    .grp-btn { flex:1; height:40px; border:none; border-radius:10px; background:var(--md-surface-container-highest); color:var(--md-on-surface); font-family:inherit; font-size:12px; font-weight:700; cursor:pointer; transition:all .28s var(--spring-spatial); }
+    .grp-btn:first-child { border-radius:999px 10px 10px 999px; }
+    .grp-btn:last-child { border-radius:10px 999px 999px 10px; }
+    .grp-btn.selected { background:var(--md-primary); color:var(--md-on-primary); border-radius:999px !important; flex:1.25; }
 
-    /* FAB Menu */
-    .fab-menu-area {
-      display: flex;
-      flex-direction: column;
-      align-items: flex-end;
-      gap: 8px;
-    }
-    .fab-sub-items {
-      display: flex;
-      flex-direction: column;
-      align-items: flex-end;
-      gap: 8px;
-      max-height: 0;
-      overflow: hidden;
-      opacity: 0;
-      transition: all 0.35s var(--spring-spatial);
-    }
-    .fab-sub-items.open {
-      max-height: 200px;
-      opacity: 1;
-    }
-    .fab-sub-pill {
-      padding: 10px 16px;
-      border-radius: 999px;
-      border: none;
-      background: var(--md-tertiary-container);
-      color: var(--md-on-tertiary-container);
-      font-family: inherit;
-      font-size: 13px;
-      font-weight: 700;
-      display: flex; align-items: center; gap: 8px;
-      cursor: pointer;
-    }
-    .fab-main {
-      width: 56px; height: 56px;
-      border-radius: 18px;
-      border: none;
-      background: var(--md-primary);
-      color: var(--md-on-primary);
-      display: flex; align-items: center; justify-content: center;
-      cursor: pointer;
-      transition: all 0.3s var(--spring-spatial);
-    }
-    .fab-main.open {
-      border-radius: 999px;
-      transform: rotate(45deg);
-    }
+    /* FAB MENU */
+    .fab-menu-area { display:flex; flex-direction:column; align-items:flex-end; gap:8px; }
+    .fab-sub-items { display:flex; flex-direction:column; align-items:flex-end; gap:8px; max-height:0; overflow:hidden; opacity:0; transition:all .35s var(--spring-spatial); }
+    .fab-sub-items.open { max-height:180px; opacity:1; }
+    .fab-sub-pill { padding:9px 14px; border-radius:999px; border:none; background:var(--md-tertiary-container); color:var(--md-on-tertiary-container); font-family:inherit; font-size:12.5px; font-weight:700; display:flex; align-items:center; gap:6px; cursor:pointer; }
+    .fab-main { width:52px; height:52px; border-radius:16px; border:none; background:var(--md-primary); color:var(--md-on-primary); display:flex; align-items:center; justify-content:center; cursor:pointer; transition:all .3s var(--spring-spatial); }
+    .fab-main.open { border-radius:999px; transform:rotate(45deg); }
 
-    /* =========================================================
-       VOLUME PANEL OVERLAY (HARDWARE BUTTON TRIGGERED)
-    ========================================================= */
-    .volume-panel {
-      position: absolute;
-      right: 14px;
-      top: 190px;
-      z-index: 80;
-      background: var(--md-surface-container-high);
-      padding: 12px 10px;
-      border-radius: 32px;
-      box-shadow: 0 16px 40px rgba(0,0,0,0.4);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 10px;
-      transform: translateX(130%);
-      transition: transform 0.35s var(--spring-spatial);
-    }
-    .volume-panel.show { transform: translateX(0); }
-    .vol-track {
-      width: 36px;
-      height: 150px;
-      border-radius: 999px;
-      background: var(--md-surface-container-highest);
-      position: relative;
-      overflow: hidden;
-      display: flex;
-      align-items: flex-end;
-    }
-    .vol-fill {
-      width: 100%;
-      background: var(--md-primary);
-      border-radius: 999px;
-      transition: height 0.15s ease;
-    }
-    .vol-pct {
-      font-size: 11px;
-      font-weight: 800;
-    }
+    /* CALCULATOR */
+    .calc-display { background:var(--md-surface-container); border-radius:28px; padding:18px; text-align:right; margin-bottom:12px; min-height:114px; display:flex; flex-direction:column; justify-content:flex-end; }
+    .calc-expr { font-size:14px; color:var(--md-on-surface-variant); min-height:18px; }
+    .calc-res { font-family:var(--font-display); font-size:42px; font-weight:700; overflow:hidden; text-overflow:ellipsis; }
+    .calc-grid { display:grid; grid-template-columns:repeat(4, 1fr); gap:8px; }
+    .calc-key { height:58px; border:none; border-radius:999px; background:var(--md-surface-container-high); color:var(--md-on-surface); font-family:var(--font-display); font-size:21px; font-weight:600; cursor:pointer; transition:transform .16s var(--spring-spatial), border-radius .16s; }
+    .calc-key:active { transform:scale(0.9); border-radius:16px; }
+    .calc-key.op { background:var(--md-secondary-container); color:var(--md-on-secondary-container); }
+    .calc-key.ac { background:var(--md-tertiary-container); color:var(--md-on-tertiary-container); }
+    .calc-key.eq { background:var(--md-primary); color:var(--md-on-primary); }
 
-    /* =========================================================
-       TOAST / SNACKBAR & GESTURE BAR
-    ========================================================= */
-    .snackbar {
-      position: absolute;
-      bottom: 36px;
-      left: 18px; right: 18px;
-      z-index: 85;
-      background: var(--md-on-surface);
-      color: var(--md-surface);
-      padding: 12px 16px;
-      border-radius: 20px;
-      font-size: 13px;
-      font-weight: 600;
-      transform: translateY(100px);
-      opacity: 0;
-      transition: all 0.35s var(--spring-spatial);
-      pointer-events: none;
-    }
-    .snackbar.show { transform: translateY(0); opacity: 1; }
+    /* AI CHAT */
+    .ai-chat-box { flex:1; overflow-y:auto; padding:0 18px 10px; display:flex; flex-direction:column; gap:9px; }
+    .ai-chat-box::-webkit-scrollbar { display:none; }
+    .chat-msg { max-width:84%; padding:10px 14px; border-radius:20px; font-size:13px; line-height:1.45; }
+    .chat-msg.bot { background:var(--md-surface-container-high); align-self:flex-start; border-bottom-left-radius:6px; }
+    .chat-msg.user { background:var(--md-primary); color:var(--md-on-primary); align-self:flex-end; border-bottom-right-radius:6px; }
+    .ai-chips { display:flex; gap:6px; overflow-x:auto; padding:6px 18px; }
+    .ai-chips::-webkit-scrollbar { display:none; }
+    .ai-chip { white-space:nowrap; padding:7px 12px; border-radius:999px; border:none; background:var(--md-primary-container); color:var(--md-on-primary-container); font-family:inherit; font-size:11.5px; font-weight:700; cursor:pointer; }
+    .ai-input-bar { margin:4px 18px 42px; background:var(--md-surface-container-high); border-radius:999px; padding:6px 6px 6px 15px; display:flex; align-items:center; gap:8px; }
+    .ai-input-bar input { flex:1; background:none; border:none; outline:none; color:var(--md-on-surface); font-family:inherit; font-size:13.5px; }
 
-    .gesture-bar-wrap {
-      position: absolute;
-      bottom: 0; left: 0; right: 0;
-      height: 26px;
-      z-index: 75;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-    }
-    .gesture-bar {
-      width: 114px;
-      height: 4.5px;
-      border-radius: 999px;
-      background: var(--md-on-surface);
-      opacity: 0.45;
-      transition: width 0.2s ease, opacity 0.2s ease;
-    }
-    .gesture-bar-wrap:hover .gesture-bar { width: 132px; opacity: 0.85; }
+    /* VOLUME, SNACKBAR, NAV BAR, BOOT */
+    .volume-panel { position:absolute; right:14px; top:185px; z-index:80; background:var(--md-surface-container-high); padding:12px 10px; border-radius:30px; box-shadow:0 16px 40px rgba(0,0,0,0.4); display:flex; flex-direction:column; align-items:center; gap:9px; transform:translateX(130%); transition:transform .35s var(--spring-spatial); }
+    .volume-panel.show { transform:translateX(0); }
+    .vol-track { width:34px; height:140px; border-radius:999px; background:var(--md-surface-container-highest); overflow:hidden; display:flex; align-items:flex-end; }
+    .vol-fill { width:100%; background:var(--md-primary); border-radius:999px; transition:height .15s; }
 
-    /* Boot Overlay */
-    .boot-overlay {
-      position: absolute;
-      inset: 0;
-      z-index: 95;
-      background: #09080c;
-      color: #fff;
-      display: none;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 20px;
-    }
-    .boot-overlay.show { display: flex; }
+    .snackbar { position:absolute; bottom:44px; left:18px; right:18px; z-index:88; background:var(--md-on-surface); color:var(--md-surface); padding:11px 15px; border-radius:18px; font-size:12.5px; font-weight:700; transform:translateY(100px); opacity:0; pointer-events:none; transition:all .32s var(--spring-spatial); }
+    .snackbar.show { transform:translateY(0); opacity:1; }
 
-    @keyframes popIn {
-      from { transform: scale(0.85); opacity: 0; }
-      to { transform: scale(1); opacity: 1; }
-    }
+    .nav-bar { position:absolute; bottom:0; left:0; right:0; height:34px; z-index:76; display:flex; align-items:center; justify-content:space-between; padding:0 38px; background:linear-gradient(180deg, transparent, rgba(0,0,0,0.18)); }
+    .nav-zone-btn { background:none; border:none; color:var(--md-on-surface); opacity:.65; width:44px; height:28px; display:flex; align-items:center; justify-content:center; cursor:pointer; border-radius:999px; transition:opacity .2s, transform .2s; }
+    .nav-zone-btn:hover { opacity:1; } .nav-zone-btn:active { transform:scale(0.85); }
+    .gesture-pill { width:106px; height:4.5px; border-radius:999px; background:var(--md-on-surface); opacity:.68; }
+
+    .boot-overlay { position:absolute; inset:0; z-index:95; background:#08070b; color:#fff; display:none; flex-direction:column; align-items:center; justify-content:center; gap:18px; }
+    .boot-overlay.show { display:flex; }
   </style>
 </head>
 <body>
 
-  <!-- HƯỚNG DẪN NHANH TRÊN DESKTOP -->
   <aside class="side-guide">
-    <div class="brand-badge">
-      <span class="brand-dot"></span>
-      <span>SomethingOS 2.5 • Android 16</span>
-    </div>
-    <h1>Material 3<br/>Expressive UI</h1>
-    <p>Mô phỏng tương tác hệ điều hành SomethingOS với ngôn ngữ thiết kế Material 3 Expressive: chuyển động lò xo, biến hình thành phần, Dynamic Color và Quick Settings co giãn.</p>
-    <div class="guide-tips">
-      <div class="tip-item">
-        <span class="material-symbols-rounded">touch_app</span>
-        <span>Chạm <b>Thanh trạng thái</b> hoặc nút <b>QS</b> để mở Quick Settings & đổi kích thước ô Tile (1x1 ↔ 2x1).</span>
-      </div>
-      <div class="tip-item">
-        <span class="material-symbols-rounded">palette</span>
-        <span>Đổi 5 bảng màu Dynamic Color & Dark/Light ngay trên màn hình chính.</span>
-      </div>
-      <div class="tip-item">
-        <span class="material-symbols-rounded">smartphone</span>
-        <span>Nhấn <b>nút Nguồn / Âm lượng</b> bên cạnh phải vỏ máy để khóa máy hoặc bật Volume Panel.</span>
-      </div>
-      <div class="tip-item">
-        <span class="material-symbols-rounded">science</span>
-        <span>Mở ứng dụng <b>M3E Lab</b> để thử Morphing Loader, Split Button & Button Group.</span>
-      </div>
-    </div>
+    <div class="brand-badge"><span class="brand-dot"></span><span>SomethingOS 3.0 • Android 16</span></div>
+    <h1>SomethingOS<br/>Expressive 3.0</h1>
+    <p>Bản nâng cấp toàn diện với Live Capsule, Đa nhiệm (Recents), Ngăn kéo ứng dụng, Always-On Display, Menu nguồn, Cập nhật OTA và 8 ứng dụng hoạt động thật.</p>
+    <div class="tip-item"><span class="material-symbols-rounded">pill</span><span>Chạm <b>Live Capsule</b> cạnh camera đục lỗ để bung thẻ điều khiển trực tiếp.</span></div>
+    <div class="tip-item"><span class="material-symbols-rounded">view_carousel</span><span>Dùng thanh dưới đáy: <b>Quay lại</b> • <b>Home</b> • <b>Đa nhiệm (Recents)</b>.</span></div>
+    <div class="tip-item"><span class="material-symbols-rounded">spark</span><span>Mở <b>Something AI</b> để ra lệnh cho OS (VD: <i>"Đổi màu san hô"</i>, <i>"Chụp màn hình"</i>).</span></div>
+    <div class="tip-item"><span class="material-symbols-rounded">system_update</span><span>Vào <b>Cài đặt → Cập nhật OTA</b> để nâng cấp lên SomethingOS 3.1.</span></div>
   </aside>
 
-  <!-- KHUNG ĐIỆN THOẠI -->
   <div class="phone-wrapper">
-    <!-- Nút phần cứng -->
     <div class="hw-buttons">
       <button class="hw-btn hw-vol-up" title="Tăng âm lượng" onclick="adjustVolume(12)"></button>
       <button class="hw-btn hw-vol-down" title="Giảm âm lượng" onclick="adjustVolume(-12)"></button>
-      <button class="hw-btn hw-power" title="Nút nguồn (Khóa / Mở màn hình)" onclick="toggleLockscreen()"></button>
+      <button class="hw-btn hw-power" title="Mở Power Menu / Khóa máy" onclick="togglePowerMenu()"></button>
     </div>
 
     <div class="phone-frame" id="phoneFrame">
       <div class="punch-hole"></div>
       <div class="wallpaper"></div>
+      <div class="flash-fx" id="flashFx"></div>
 
       <!-- STATUS BAR -->
-      <header class="status-bar" onclick="toggleQS()">
+      <header class="status-bar">
         <div class="status-left">
-          <span id="statusClock">15:31</span>
-          <span class="live-pill-mini" id="statusLivePill">
+          <span id="statusClock" onclick="toggleQS()">15:52</span>
+          <button class="live-capsule" id="statusCapsule" onclick="toggleCapsule()">
             <span class="material-symbols-rounded" style="font-size:12px;">graphic_eq</span>
-            <span>Lofi</span>
-          </span>
+            <span id="capsuleText">Lofi</span>
+          </button>
         </div>
-        <div class="status-right">
+        <div class="status-right" onclick="toggleQS()">
           <span class="material-symbols-rounded">wifi</span>
           <span class="material-symbols-rounded">signal_cellular_alt</span>
-          <span style="font-size:11.5px;">94%</span>
+          <span style="font-size:11px;">94%</span>
           <span class="material-symbols-rounded">battery_full</span>
         </div>
       </header>
 
+      <!-- LIVE CAPSULE EXPANDED -->
+      <div class="capsule-expanded" id="capsuleExpanded">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;">
+          <div style="display:flex;align-items:center;gap:10px;">
+            <div class="album-art" style="width:36px;height:36px;"><span class="material-symbols-rounded">music_note</span></div>
+            <div>
+              <div style="font-size:13px;font-weight:800;" id="capTrack">Expressive Daydream</div>
+              <div style="font-size:11px;color:var(--md-on-surface-variant);">Something Beats • Live Capsule</div>
+            </div>
+          </div>
+          <button class="back-btn" style="width:30px;height:30px;" onclick="toggleCapsule(false)"><span class="material-symbols-rounded" style="font-size:17px;">close</span></button>
+        </div>
+        <div style="display:flex;align-items:center;gap:8px;">
+          <button class="icon-pill-btn" onclick="switchTrack(-1)"><span class="material-symbols-rounded" style="font-size:16px;">skip_previous</span></button>
+          <button class="icon-pill-btn active" style="flex:1;justify-content:center;" onclick="togglePlay()">
+            <span class="material-symbols-rounded" style="font-size:16px;" id="capPlayIcon">pause</span>
+            <span id="capPlayLabel">Đang phát</span>
+          </button>
+          <button class="icon-pill-btn" onclick="switchTrack(1)"><span class="material-symbols-rounded" style="font-size:16px;">skip_next</span></button>
+        </div>
+      </div>
+
+      <!-- AOD -->
+      <section class="aod-screen" id="aodScreen" onclick="wakeFromAOD()">
+        <div style="text-align:center;">
+          <div class="aod-clock" id="aodClock">15:52</div>
+          <div style="font-size:14px;opacity:.7;margin-top:6px;" id="aodDate">Thứ 5, 3 Tháng 12 • 27°C</div>
+        </div>
+        <div style="display:flex;flex-direction:column;align-items:center;gap:8px;opacity:.65;">
+          <span class="material-symbols-rounded" style="font-size:32px;">fingerprint</span>
+          <span style="font-size:11.5px;">Chạm để đánh thức màn hình</span>
+        </div>
+      </section>
+
       <!-- LOCKSCREEN -->
       <section class="lockscreen" id="lockscreen">
-        <div class="lock-top">
+        <div>
           <div class="lock-date" id="lockDate">Thứ Năm, 3 Tháng 12</div>
-          <div class="lock-clock" id="lockClock">15:31</div>
-          <div class="lock-weather-chip">
-            <span class="material-symbols-rounded" style="font-size:16px;">partly_cloudy_day</span>
-            <span>27°C • TP. Hồ Chí Minh</span>
-          </div>
+          <div class="lock-clock" id="lockClock">15:52</div>
+          <div class="lock-weather-chip"><span class="material-symbols-rounded" style="font-size:15px;">partly_cloudy_day</span><span>27°C • TP. Hồ Chí Minh</span></div>
         </div>
-
         <div class="lock-live-card">
-          <div class="live-badge-icon">
-            <span class="material-symbols-rounded">local_shipping</span>
-          </div>
+          <div class="live-badge-icon"><span class="material-symbols-rounded">local_shipping</span></div>
           <div style="flex:1;">
-            <div style="font-size:11px;font-weight:800;color:var(--md-primary);text-transform:uppercase;">Live Update</div>
-            <div style="font-size:14px;font-weight:700;">Đơn hàng đang đến • 4 phút</div>
-            <div style="font-size:12px;color:var(--md-on-surface-variant);">SomethingExpress đang cách 450m</div>
+            <div style="font-size:10.5px;font-weight:800;color:var(--md-primary);text-transform:uppercase;">Live Update</div>
+            <div style="font-size:13.5px;font-weight:700;">Đơn hàng đang đến • 4 phút</div>
+            <div style="font-size:11.5px;color:var(--md-on-surface-variant);">SomethingExpress cách 450m</div>
           </div>
         </div>
-
-        <div class="lock-unlock-area">
-          <button class="fp-btn" onclick="unlockPhone()" aria-label="Mở khóa">
-            <span class="material-symbols-rounded">fingerprint</span>
-          </button>
-          <span class="unlock-hint">Chạm vân tay để mở SomethingOS</span>
+        <div style="display:flex;flex-direction:column;align-items:center;gap:12px;">
+          <button class="fp-btn" onclick="unlockPhone()"><span class="material-symbols-rounded" style="font-size:32px;">fingerprint</span></button>
+          <span style="font-size:12px;font-weight:600;color:rgba(255,255,255,0.82);">Chạm vân tay để mở SomethingOS 3.0</span>
         </div>
       </section>
 
@@ -1555,304 +516,193 @@
         <div class="at-a-glance">
           <div>
             <div class="glance-date" id="homeDate">Thứ 5, 3 Tháng 12</div>
-            <div class="glance-sub">
-              <span class="material-symbols-rounded" style="font-size:15px;">sunny</span>
-              <span>27°C • SomethingOS 2.5 M3E</span>
-            </div>
+            <div class="glance-sub"><span class="material-symbols-rounded" style="font-size:14px;">sunny</span><span>27°C • SomethingOS 3.0 M3E</span></div>
           </div>
-          <button class="qs-shortcut-pill" onclick="toggleQS(true)">
-            <span class="material-symbols-rounded" style="font-size:16px;">tune</span>
-            <span>QS</span>
-          </button>
+          <button class="qs-shortcut-pill" onclick="toggleQS(true)"><span class="material-symbols-rounded" style="font-size:15px;">tune</span><span>QS</span></button>
         </div>
 
-        <!-- EXPRESSIVE WIDGETS -->
         <div class="widgets-stack">
           <div class="widget-row">
             <div class="expressive-card tinted clock-widget" onclick="openApp('clockApp')">
-              <div class="cw-label">
-                <span>ĐỒNG HỒ</span>
-                <span class="material-symbols-rounded" style="font-size:16px;">schedule</span>
-              </div>
-              <div class="cw-time" id="widgetClock">15:31</div>
-              <div style="font-size:11.5px;opacity:0.85;">Chạm để bấm giờ</div>
+              <div style="display:flex;justify-content:space-between;font-size:11px;font-weight:700;opacity:.8;"><span>ĐỒNG HỒ</span><span class="material-symbols-rounded" style="font-size:15px;">schedule</span></div>
+              <div class="cw-time" id="widgetClock">15:52</div>
+              <div style="font-size:11px;opacity:.85;">Bấm giờ & Vòng</div>
             </div>
-
-            <div class="expressive-card tertiary morph-widget" onclick="openApp('labApp')">
-              <svg width="52" height="52" viewBox="0 0 100 100">
-                <path id="homeMorphShape" fill="currentColor" d="M50,6 L88,28 L88,72 L50,94 L12,72 L12,28 Z"></path>
-              </svg>
-              <div style="font-size:12px;font-weight:800;">M3E Morph</div>
+            <div class="expressive-card tertiary ai-widget" onclick="openApp('aiApp')">
+              <div style="display:flex;justify-content:space-between;font-size:11px;font-weight:700;opacity:.85;"><span>SOMETHING AI</span><span class="material-symbols-rounded" style="font-size:16px;">spark</span></div>
+              <div style="font-size:13.5px;font-weight:800;line-height:1.25;">Ra lệnh điều khiển OS ngay</div>
             </div>
           </div>
 
-          <!-- MEDIA WIDGET WITH WAVY LINE -->
           <div class="expressive-card media-widget">
             <div class="media-top">
-              <div class="album-art">
-                <span class="material-symbols-rounded">music_note</span>
+              <div class="album-art"><span class="material-symbols-rounded">music_note</span></div>
+              <div style="flex:1;min-width:0;">
+                <div style="font-size:13px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;" id="homeTrackTitle">Expressive Daydream</div>
+                <div style="font-size:11px;color:var(--md-on-surface-variant);">Something Beats • Spatial</div>
               </div>
-              <div class="media-info">
-                <div class="media-title" id="homeTrackTitle">Expressive Daydream</div>
-                <div class="media-artist">Something Beats • Hi-Res</div>
-              </div>
-              <button class="play-morph-btn playing" id="homePlayBtn" onclick="togglePlay()">
-                <span class="material-symbols-rounded" id="homePlayIcon">pause</span>
-              </button>
+              <button class="play-morph-btn playing" id="homePlayBtn" onclick="togglePlay()"><span class="material-symbols-rounded" id="homePlayIcon">pause</span></button>
             </div>
-            <svg width="100%" height="18" viewBox="0 0 300 18" preserveAspectRatio="none">
-              <path id="homeWavePath" fill="none" stroke="var(--md-primary)" stroke-width="3.5" stroke-linecap="round" d="M0,9 L300,9" />
+            <svg width="100%" height="16" viewBox="0 0 300 16" preserveAspectRatio="none">
+              <path id="homeWavePath" fill="none" stroke="var(--md-primary)" stroke-width="3.2" stroke-linecap="round" d="M0,8 L300,8" />
             </svg>
           </div>
         </div>
 
-        <!-- DYNAMIC COLOR BAR -->
         <div class="palette-bar">
           <div class="palette-dots">
-            <button class="p-dot active" style="background:#8b5cf6;" title="Electric Violet" onclick="setTheme('violet', this)"></button>
-            <button class="p-dot" style="background:#f43f5e;" title="Coral Sunset" onclick="setTheme('coral', this)"></button>
-            <button class="p-dot" style="background:#10b981;" title="Emerald Mint" onclick="setTheme('mint', this)"></button>
-            <button class="p-dot" style="background:#06b6d4;" title="Cyan Pulse" onclick="setTheme('cyan', this)"></button>
-            <button class="p-dot" style="background:linear-gradient(135deg,#fff 50%,#ef4444 50%);" title="Something Mono" onclick="setTheme('mono', this)"></button>
+            <button class="p-dot active" style="background:#8b5cf6;" onclick="setTheme('violet', this)"></button>
+            <button class="p-dot" style="background:#f43f5e;" onclick="setTheme('coral', this)"></button>
+            <button class="p-dot" style="background:#10b981;" onclick="setTheme('mint', this)"></button>
+            <button class="p-dot" style="background:#06b6d4;" onclick="setTheme('cyan', this)"></button>
+            <button class="p-dot" style="background:linear-gradient(135deg,#fff 50%,#ef4444 50%);" onclick="setTheme('mono', this)"></button>
           </div>
           <button class="mode-toggle-chip" onclick="toggleDarkMode()">
-            <span class="material-symbols-rounded" style="font-size:15px;" id="modeIcon">dark_mode</span>
+            <span class="material-symbols-rounded" style="font-size:14px;" id="modeIcon">dark_mode</span>
             <span id="modeLabel">Tối</span>
           </button>
         </div>
 
-        <!-- APP GRID -->
         <div class="app-grid">
-          <button class="app-item" onclick="openApp('settingsApp')">
-            <div class="app-icon primary"><span class="material-symbols-rounded">settings</span></div>
-            <span class="app-label">Cài đặt</span>
-          </button>
-          <button class="app-item" onclick="openApp('labApp')">
-            <div class="app-icon tertiary cookie"><span class="material-symbols-rounded">science</span></div>
-            <span class="app-label">M3E Lab</span>
-          </button>
-          <button class="app-item" onclick="openApp('musicApp')">
-            <div class="app-icon"><span class="material-symbols-rounded">headphones</span></div>
-            <span class="app-label">Âm nhạc</span>
-          </button>
-          <button class="app-item" onclick="openApp('clockApp')">
-            <div class="app-icon"><span class="material-symbols-rounded">timer</span></div>
-            <span class="app-label">Đồng hồ</span>
-          </button>
+          <button class="app-item" onclick="openApp('settingsApp')"><div class="app-icon primary"><span class="material-symbols-rounded">settings</span></div><span class="app-label">Cài đặt</span></button>
+          <button class="app-item" onclick="openApp('aiApp')"><div class="app-icon tertiary"><span class="material-symbols-rounded">spark</span></div><span class="app-label">Something AI</span></button>
+          <button class="app-item" onclick="openApp('labApp')"><div class="app-icon"><span class="material-symbols-rounded">science</span></div><span class="app-label">M3E Lab</span></button>
+          <button class="app-item" onclick="openApp('calcApp')"><div class="app-icon"><span class="material-symbols-rounded">calculate</span></div><span class="app-label">Máy tính</span></button>
+          <button class="app-item" onclick="openApp('notesApp')"><div class="app-icon"><span class="material-symbols-rounded">sticky_note_2</span></div><span class="app-label">Ghi chú</span></button>
+          <button class="app-item" onclick="openApp('musicApp')"><div class="app-icon"><span class="material-symbols-rounded">headphones</span></div><span class="app-label">Âm nhạc</span></button>
+          <button class="app-item" onclick="openApp('clockApp')"><div class="app-icon"><span class="material-symbols-rounded">timer</span></div><span class="app-label">Đồng hồ</span></button>
+          <button class="app-item" onclick="openApp('monitorApp')"><div class="app-icon"><span class="material-symbols-rounded">monitoring</span></div><span class="app-label">Hệ thống</span></button>
         </div>
 
-        <!-- FLOATING DOCK -->
         <div class="floating-dock">
-          <button class="dock-btn" title="Something Tweaks" onclick="openSettingsSub('tweaks')">
-            <span class="material-symbols-rounded">auto_awesome</span>
-          </button>
-          <button class="dock-btn" title="M3E Lab" onclick="openApp('labApp')">
-            <span class="material-symbols-rounded">widgets</span>
-          </button>
-          <button class="dock-btn" title="Âm nhạc" onclick="openApp('musicApp')">
-            <span class="material-symbols-rounded">music_note</span>
-          </button>
-          <button class="dock-btn" title="Cài đặt" onclick="openApp('settingsApp')">
-            <span class="material-symbols-rounded">tune</span>
-          </button>
+          <button class="dock-btn" title="Something Tweaks" onclick="openSettingsSub('tweaks')"><span class="material-symbols-rounded">auto_awesome</span></button>
+          <button class="dock-btn" title="Something AI" onclick="openApp('aiApp')"><span class="material-symbols-rounded">spark</span></button>
+          <button class="dock-btn" title="Ngăn kéo ứng dụng" onclick="toggleDrawer(true)"><span class="material-symbols-rounded">apps</span></button>
+          <button class="dock-btn" title="Chụp màn hình" onclick="takeScreenshot()"><span class="material-symbols-rounded">screenshot_region</span></button>
         </div>
       </main>
 
-      <!-- =========================================================
-           QUICK SETTINGS & NOTIFICATION SHADE
-      ========================================================= -->
+      <!-- APP DRAWER -->
+      <section class="app-drawer" id="appDrawer">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;">
+          <span style="font-family:var(--font-display);font-size:20px;font-weight:700;">Tất cả ứng dụng</span>
+          <button class="back-btn" onclick="toggleDrawer(false)"><span class="material-symbols-rounded">close</span></button>
+        </div>
+        <div class="drawer-search">
+          <span class="material-symbols-rounded">search</span>
+          <input type="text" id="drawerSearchInput" placeholder="Tìm ứng dụng..." oninput="renderDrawer(this.value)" />
+        </div>
+        <div class="app-grid" id="drawerGrid"></div>
+      </section>
+
+      <!-- RECENTS / APP SWITCHER -->
+      <section class="recents-overlay" id="recentsOverlay">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;">
+          <span style="font-family:var(--font-display);font-size:22px;font-weight:700;">Đang mở gần đây</span>
+          <button class="icon-pill-btn active" onclick="clearRecents()">Đóng tất cả</button>
+        </div>
+        <div class="recents-list" id="recentsList"></div>
+      </section>
+
+      <!-- QUICK SETTINGS -->
       <section class="qs-shade" id="qsShade">
         <div class="qs-header">
           <div>
             <div style="font-size:15px;font-weight:800;">Quick Settings</div>
-            <div style="font-size:11.5px;color:var(--md-on-surface-variant);">SomethingOS 2.5 • Android 16</div>
+            <div style="font-size:11px;color:var(--md-on-surface-variant);">SomethingOS 3.0 • Android 16</div>
           </div>
           <div class="qs-header-actions">
-            <button class="icon-pill-btn" id="qsEditBtn" onclick="toggleQSEdit()">
-              <span class="material-symbols-rounded" style="font-size:16px;">edit</span>
-              <span>Cỡ Tile</span>
-            </button>
-            <button class="icon-pill-btn" onclick="openApp('settingsApp'); toggleQS(false);">
-              <span class="material-symbols-rounded" style="font-size:16px;">settings</span>
-            </button>
+            <button class="icon-pill-btn" id="qsEditBtn" onclick="toggleQSEdit()"><span class="material-symbols-rounded" style="font-size:15px;">edit</span><span>Cỡ Tile</span></button>
+            <button class="icon-pill-btn" onclick="togglePowerMenu(true); toggleQS(false);"><span class="material-symbols-rounded" style="font-size:15px;">power_settings_new</span></button>
           </div>
         </div>
 
-        <!-- Brightness Slider -->
         <div class="m3e-slider-wrap">
-          <div class="m3e-slider-fill" id="brightFill" style="width:78%;"></div>
+          <div class="m3e-slider-fill" id="brightFill" style="width:82%;"></div>
           <span class="material-symbols-rounded m3e-slider-icon">brightness_high</span>
-          <input type="range" min="25" max="100" value="78" class="m3e-range-input" oninput="setBrightness(this.value)" />
+          <input type="range" min="25" max="100" value="82" class="m3e-range-input" oninput="setBrightness(this.value)" />
         </div>
 
-        <!-- Resizable QS Tiles -->
         <div class="qs-grid" id="qsGrid">
-          <button class="qs-tile active" onclick="handleQSTile(this)">
-            <span class="material-symbols-rounded">wifi</span>
-            <div class="qs-text"><div class="qs-title">Wi-Fi</div><div class="qs-sub">Something_5G</div></div>
-            <span class="qs-resize-badge material-symbols-rounded">open_in_full</span>
-          </button>
-          <button class="qs-tile active" onclick="handleQSTile(this)">
-            <span class="material-symbols-rounded">bluetooth</span>
-            <div class="qs-text"><div class="qs-title">Bluetooth</div><div class="qs-sub">Ear (3)</div></div>
-            <span class="qs-resize-badge material-symbols-rounded">open_in_full</span>
-          </button>
-          <button class="qs-tile compact" onclick="handleQSTile(this)">
-            <span class="material-symbols-rounded">flashlight_on</span>
-            <div class="qs-text"><div class="qs-title">Đèn pin</div><div class="qs-sub">Bật</div></div>
-            <span class="qs-resize-badge material-symbols-rounded">open_in_full</span>
-          </button>
-          <button class="qs-tile compact active" onclick="handleQSTile(this)">
-            <span class="material-symbols-rounded">do_not_disturb_on</span>
-            <div class="qs-text"><div class="qs-title">Không làm phiền</div><div class="qs-sub">Bật</div></div>
-            <span class="qs-resize-badge material-symbols-rounded">open_in_full</span>
-          </button>
-          <button class="qs-tile compact" onclick="handleQSTile(this); toggleDarkMode();">
-            <span class="material-symbols-rounded">dark_mode</span>
-            <div class="qs-text"><div class="qs-title">Giao diện tối</div><div class="qs-sub">Bật/Tắt</div></div>
-            <span class="qs-resize-badge material-symbols-rounded">open_in_full</span>
-          </button>
-          <button class="qs-tile compact active" onclick="handleQSTile(this)">
-            <span class="material-symbols-rounded">shield</span>
-            <div class="qs-text"><div class="qs-title">AdBlock</div><div class="qs-sub">Đang lọc</div></div>
-            <span class="qs-resize-badge material-symbols-rounded">open_in_full</span>
-          </button>
-          <button class="qs-tile" onclick="handleQSTile(this)">
-            <span class="material-symbols-rounded">wifi_tethering</span>
-            <div class="qs-text"><div class="qs-title">Điểm phát sóng</div><div class="qs-sub">Tắt</div></div>
-            <span class="qs-resize-badge material-symbols-rounded">open_in_full</span>
-          </button>
+          <button class="qs-tile active" onclick="handleQSTile(this)"><span class="material-symbols-rounded">wifi</span><div class="qs-text"><div class="qs-title">Wi-Fi</div><div class="qs-sub">Something_5G</div></div><span class="qs-resize-badge material-symbols-rounded">open_in_full</span></button>
+          <button class="qs-tile active" onclick="handleQSTile(this)"><span class="material-symbols-rounded">bluetooth</span><div class="qs-text"><div class="qs-title">Bluetooth</div><div class="qs-sub">Ear (3)</div></div><span class="qs-resize-badge material-symbols-rounded">open_in_full</span></button>
+          <button class="qs-tile compact active" id="soundTile" onclick="handleQSTile(this, 'sound')"><span class="material-symbols-rounded">volume_up</span><div class="qs-text"><div class="qs-title">Âm thanh UI</div><div class="qs-sub">Bật</div></div><span class="qs-resize-badge material-symbols-rounded">open_in_full</span></button>
+          <button class="qs-tile compact" onclick="handleQSTile(this)"><span class="material-symbols-rounded">flashlight_on</span><div class="qs-text"><div class="qs-title">Đèn pin</div><div class="qs-sub">Tắt</div></div><span class="qs-resize-badge material-symbols-rounded">open_in_full</span></button>
+          <button class="qs-tile compact" onclick="handleQSTile(this); toggleDarkMode();"><span class="material-symbols-rounded">dark_mode</span><div class="qs-text"><div class="qs-title">Nền tối</div><div class="qs-sub">Bật/Tắt</div></div><span class="qs-resize-badge material-symbols-rounded">open_in_full</span></button>
+          <button class="qs-tile compact" onclick="toggleQS(false); takeScreenshot();"><span class="material-symbols-rounded">screenshot_region</span><div class="qs-text"><div class="qs-title">Chụp MH</div><div class="qs-sub">Ngay</div></div><span class="qs-resize-badge material-symbols-rounded">open_in_full</span></button>
+          <button class="qs-tile active" onclick="handleQSTile(this)"><span class="material-symbols-rounded">shield</span><div class="qs-text"><div class="qs-title">AdBlock DNS</div><div class="qs-sub">Đang bảo vệ</div></div><span class="qs-resize-badge material-symbols-rounded">open_in_full</span></button>
         </div>
 
-        <div class="notif-section-title">
-          <span>THÔNG BÁO & LIVE UPDATES</span>
-          <span style="color:var(--md-primary);cursor:pointer;" onclick="showToast('Đã dọn thông báo cũ')">Xóa tất cả</span>
+        <div class="notif-section-title"><span>THÔNG BÁO & LIVE UPDATES</span><span style="color:var(--md-primary);cursor:pointer;" onclick="clearNotifs()">Xóa hết</span></div>
+        <div id="notifContainer">
+          <div class="notif-card"><div class="notif-icon"><span class="material-symbols-rounded">local_shipping</span></div><div><div style="font-size:13px;font-weight:700;">Live Update • Giao hàng nhanh</div><div style="font-size:11.5px;color:var(--md-on-surface-variant);">Tài xế đang đến điểm giao (còn 4 phút)</div></div></div>
+          <div class="notif-card"><div class="notif-icon" style="background:var(--md-tertiary-container);color:var(--md-on-tertiary-container);"><span class="material-symbols-rounded">system_update</span></div><div><div style="font-size:13px;font-weight:700;">Sẵn sàng cập nhật OTA 3.1</div><div style="font-size:11.5px;color:var(--md-on-surface-variant);">Mở Cài đặt để nâng cấp bản vá mới</div></div></div>
         </div>
 
-        <div class="notif-card">
-          <div class="notif-icon"><span class="material-symbols-rounded">local_shipping</span></div>
-          <div>
-            <div style="font-size:13.5px;font-weight:700;">Live Update • Giao hàng nhanh</div>
-            <div style="font-size:12px;color:var(--md-on-surface-variant);margin-top:2px;">Tài xế đang đến điểm giao (còn 4 phút)</div>
-          </div>
-        </div>
-        <div class="notif-card">
-          <div class="notif-icon" style="background:var(--md-tertiary-container);color:var(--md-on-tertiary-container);">
-            <span class="material-symbols-rounded">system_update</span>
-          </div>
-          <div>
-            <div style="font-size:13.5px;font-weight:700;">SomethingOS 2.5 Expressive</div>
-            <div style="font-size:12px;color:var(--md-on-surface-variant);margin-top:2px;">Bản vá bảo mật tháng 12 đã được áp dụng.</div>
-          </div>
-        </div>
-
-        <div class="qs-close-handle" onclick="toggleQS(false)">
-          <div class="handle-pill"></div>
+        <div style="margin-top:auto;padding:10px 0 4px;display:flex;justify-content:center;cursor:pointer;" onclick="toggleQS(false)">
+          <div style="width:44px;height:5px;border-radius:999px;background:var(--md-on-surface-variant);opacity:.5;"></div>
         </div>
       </section>
 
-      <!-- =========================================================
-           APP 1: SETTINGS (CÀI ĐẶT SOMETHINGOS)
-      ========================================================= -->
+      <!-- POWER MENU -->
+      <section class="power-menu" id="powerMenu" onclick="if(event.target===this) togglePowerMenu(false)">
+        <div style="font-family:var(--font-display);font-size:18px;font-weight:700;margin-bottom:4px;">Menu Nguồn</div>
+        <div class="power-grid">
+          <button class="power-btn" onclick="togglePowerMenu(false); lockPhone();"><span class="material-symbols-rounded" style="font-size:28px;color:var(--md-primary);">lock</span><span>Khóa máy</span></button>
+          <button class="power-btn" onclick="togglePowerMenu(false); enterAOD();"><span class="material-symbols-rounded" style="font-size:28px;color:var(--md-tertiary);">bedtime</span><span>Màn hình AOD</span></button>
+          <button class="power-btn" onclick="togglePowerMenu(false); takeScreenshot();"><span class="material-symbols-rounded" style="font-size:28px;">screenshot_region</span><span>Chụp màn hình</span></button>
+          <button class="power-btn" onclick="togglePowerMenu(false); playBootAnimation();"><span class="material-symbols-rounded" style="font-size:28px;color:#fb7185;">restart_alt</span><span>Khởi động lại</span></button>
+        </div>
+      </section>
+
+      <!-- SCREENSHOT PREVIEW -->
+      <div class="screenshot-thumb" id="screenshotThumb">
+        <span class="material-symbols-rounded" style="color:var(--md-primary);font-size:24px;">image</span>
+        <div><div style="font-size:12px;font-weight:800;">Đã chụp màn hình</div><div style="font-size:10.5px;color:var(--md-on-surface-variant);">Lưu vào Ảnh/SomethingOS</div></div>
+      </div>
+
+      <!-- ================= APPS ================= -->
+      <!-- 1. SETTINGS -->
       <section class="app-window" id="settingsApp">
         <div class="app-topbar">
           <button class="back-btn" onclick="settingsBack()"><span class="material-symbols-rounded">arrow_back</span></button>
           <div class="app-title-large" id="settingsTitle">Cài đặt</div>
         </div>
-
-        <!-- MAIN SETTINGS VIEW -->
         <div class="app-scroll" id="settingsMain">
-          <div class="settings-search">
-            <span class="material-symbols-rounded">search</span>
-            <span>Tìm kiếm trong SomethingOS...</span>
-          </div>
-
-          <div class="seg-group-title">ĐẶC QUYỀN SOMETHINGOS</div>
+          <div class="seg-group-title">ĐẶC QUYỀN SOMETHINGOS 3.0</div>
           <div class="seg-list">
-            <button class="seg-item" onclick="openSettingsSub('tweaks')">
-              <div class="seg-icon" style="background:#7c3aed;"><span class="material-symbols-rounded">auto_awesome</span></div>
-              <div class="seg-info">
-                <div class="seg-title">SomethingOS Tweaks</div>
-                <div class="seg-desc">Boot animation, Play Integrity, AdBlock, Đèn pin</div>
-              </div>
-              <span class="material-symbols-rounded">chevron_right</span>
-            </button>
-            <button class="seg-item" onclick="openSettingsSub('style')">
-              <div class="seg-icon" style="background:#ec4899;"><span class="material-symbols-rounded">palette</span></div>
-              <div class="seg-info">
-                <div class="seg-title">Hình nền & Material 3 Expressive</div>
-                <div class="seg-desc">Dynamic Color, chế độ sáng/tối</div>
-              </div>
-              <span class="material-symbols-rounded">chevron_right</span>
-            </button>
+            <button class="seg-item" onclick="openSettingsSub('tweaks')"><div class="seg-icon" style="background:#7c3aed;"><span class="material-symbols-rounded">auto_awesome</span></div><div class="seg-info"><div class="seg-title">SomethingOS Tweaks</div><div class="seg-desc">Boot animation, Play Integrity, AdBlock</div></div><span class="material-symbols-rounded">chevron_right</span></button>
+            <button class="seg-item" onclick="openSettingsSub('style')"><div class="seg-icon" style="background:#ec4899;"><span class="material-symbols-rounded">palette</span></div><div class="seg-info"><div class="seg-title">Hình dáng Icon & Màu sắc</div><div class="seg-desc">Squircle, Cookie, Circle, Dynamic Color</div></div><span class="material-symbols-rounded">chevron_right</span></button>
+            <button class="seg-item" onclick="openSettingsSub('ota')"><div class="seg-icon" style="background:#0ea5e9;"><span class="material-symbols-rounded">system_update</span></div><div class="seg-info"><div class="seg-title">Cập nhật hệ thống (OTA)</div><div class="seg-desc">SomethingOS 3.1 Expressive khả dụng</div></div><span class="material-symbols-rounded">chevron_right</span></button>
           </div>
-
-          <div class="seg-group-title">HỆ THỐNG & KẾT NỐI</div>
+          <div class="seg-group-title">HỆ THỐNG</div>
           <div class="seg-list">
-            <div class="seg-item">
-              <div class="seg-icon" style="background:#0ea5e9;"><span class="material-symbols-rounded">wifi</span></div>
-              <div class="seg-info"><div class="seg-title">Mạng & Internet</div><div class="seg-desc">Something_5G • DNS Bảo mật</div></div>
-              <div class="m3-switch on" onclick="this.classList.toggle('on')"></div>
-            </div>
-            <div class="seg-item">
-              <div class="seg-icon" style="background:#10b981;"><span class="material-symbols-rounded">battery_charging_full</span></div>
-              <div class="seg-info"><div class="seg-title">Pin thích ứng</div><div class="seg-desc">94% • Còn khoảng 1 ngày 4 giờ</div></div>
-            </div>
-            <button class="seg-item" onclick="openSettingsSub('about')">
-              <div class="seg-icon" style="background:#f59e0b;"><span class="material-symbols-rounded">info</span></div>
-              <div class="seg-info">
-                <div class="seg-title">Giới thiệu điện thoại</div>
-                <div class="seg-desc">SomethingOS 2.5 • Android 16 QPR1</div>
-              </div>
-              <span class="material-symbols-rounded">chevron_right</span>
-            </button>
+            <div class="seg-item"><div class="seg-icon" style="background:#10b981;"><span class="material-symbols-rounded">battery_charging_full</span></div><div class="seg-info"><div class="seg-title">Pin thích ứng</div><div class="seg-desc">94% • Còn khoảng 1 ngày 4 giờ</div></div></div>
+            <button class="seg-item" onclick="openSettingsSub('about')"><div class="seg-icon" style="background:#f59e0b;"><span class="material-symbols-rounded">info</span></div><div class="seg-info"><div class="seg-title">Giới thiệu thiết bị</div><div class="seg-desc">SomethingOS 3.0 • Android 16 QPR1</div></div><span class="material-symbols-rounded">chevron_right</span></button>
           </div>
         </div>
 
-        <!-- SUBVIEW: SOMETHINGOS TWEAKS -->
         <div class="app-scroll" id="settingsTweaks" style="display:none;">
-          <div class="seg-group-title">TÙY CHỈNH HỆ THỐNG</div>
           <div class="seg-list">
-            <button class="seg-item" onclick="playBootAnimation()">
-              <div class="seg-icon" style="background:#8b5cf6;"><span class="material-symbols-rounded">animation</span></div>
-              <div class="seg-info">
-                <div class="seg-title">Xem trước Boot Animation</div>
-                <div class="seg-desc">Hiệu ứng biến hình đa giác SomethingOS Fox</div>
-              </div>
-              <span class="material-symbols-rounded">play_arrow</span>
-            </button>
-            <div class="seg-item">
-              <div class="seg-icon" style="background:#22c55e;"><span class="material-symbols-rounded">verified_user</span></div>
-              <div class="seg-info"><div class="seg-title">Play Integrity Spoof</div><div class="seg-desc">Vượt qua Strong Integrity tự động</div></div>
-              <div class="m3-switch on" onclick="this.classList.toggle('on'); showToast('Đã cập nhật Play Integrity');"></div>
-            </div>
-            <div class="seg-item">
-              <div class="seg-icon" style="background:#ef4444;"><span class="material-symbols-rounded">block</span></div>
-              <div class="seg-info"><div class="seg-title">Chặn quảng cáo hệ thống</div><div class="seg-desc">Lọc host quảng cáo qua nhân AOSPA</div></div>
-              <div class="m3-switch on" onclick="this.classList.toggle('on')"></div>
-            </div>
-            <div class="seg-item">
-              <div class="seg-icon" style="background:#06b6d4;"><span class="material-symbols-rounded">gesture</span></div>
-              <div class="seg-info"><div class="seg-title">Predictive Back Gesture</div><div class="seg-desc">Hoạt ảnh lò xo khi vuốt quay lại</div></div>
-              <div class="m3-switch on" onclick="this.classList.toggle('on')"></div>
-            </div>
-          </div>
-
-          <div class="seg-group-title">CƯỜNG ĐỘ ĐÈN PIN (FLASHLIGHT)</div>
-          <div class="lab-card">
-            <div class="m3e-slider-wrap" style="margin-bottom:0;">
-              <div class="m3e-slider-fill" id="flashFill" style="width:60%;"></div>
-              <span class="material-symbols-rounded m3e-slider-icon">flashlight_on</span>
-              <input type="range" min="10" max="100" value="60" class="m3e-range-input" oninput="document.getElementById('flashFill').style.width=this.value+'%'" />
-            </div>
+            <button class="seg-item" onclick="playBootAnimation()"><div class="seg-icon" style="background:#8b5cf6;"><span class="material-symbols-rounded">animation</span></div><div class="seg-info"><div class="seg-title">Xem Boot Animation</div><div class="seg-desc">Đa giác biến hình SomethingOS 3.0</div></div><span class="material-symbols-rounded">play_arrow</span></button>
+            <div class="seg-item"><div class="seg-icon" style="background:#22c55e;"><span class="material-symbols-rounded">verified_user</span></div><div class="seg-info"><div class="seg-title">Play Integrity Spoof</div><div class="seg-desc">Strong Integrity Pass</div></div><div class="m3-switch on" onclick="toggleSwitch(this)"></div></div>
+            <div class="seg-item"><div class="seg-icon" style="background:#ef4444;"><span class="material-symbols-rounded">block</span></div><div class="seg-info"><div class="seg-title">Chặn quảng cáo hệ thống</div><div class="seg-desc">AdBlock DNS tích hợp nhân</div></div><div class="m3-switch on" onclick="toggleSwitch(this)"></div></div>
           </div>
         </div>
 
-        <!-- SUBVIEW: WALLPAPER & STYLE -->
         <div class="app-scroll" id="settingsStyle" style="display:none;">
           <div class="lab-card">
+            <h3>Hình dáng biểu tượng (Icon Shape)</h3>
+            <p>Thay đổi hình dáng toàn bộ icon trên màn hình chính & ngăn kéo</p>
+            <div class="btn-group">
+              <button class="grp-btn selected" onclick="setIconShape('squircle', this)">Squircle</button>
+              <button class="grp-btn" onclick="setIconShape('cookie', this)">Cookie</button>
+              <button class="grp-btn" onclick="setIconShape('circle', this)">Tròn</button>
+              <button class="grp-btn" onclick="setIconShape('teardrop', this)">Giọt</button>
+            </div>
+          </div>
+          <div class="lab-card">
             <h3>Dynamic Color Seed</h3>
-            <p>Chọn tông màu chủ đạo theo chuẩn Material 3 Expressive</p>
             <div class="btn-group">
               <button class="grp-btn" onclick="setTheme('violet')">Tím</button>
               <button class="grp-btn" onclick="setTheme('coral')">San hô</button>
@@ -1861,155 +711,178 @@
               <button class="grp-btn" onclick="setTheme('mono')">Mono</button>
             </div>
           </div>
-          <div class="seg-list">
-            <div class="seg-item">
-              <div class="seg-icon" style="background:#6366f1;"><span class="material-symbols-rounded">contrast</span></div>
-              <div class="seg-info"><div class="seg-title">Chế độ tối (Dark Mode)</div><div class="seg-desc">Chuyển đổi nền tương phản Expressive</div></div>
-              <div class="m3-switch on" id="settingsDarkSwitch" onclick="toggleDarkMode()"></div>
-            </div>
+        </div>
+
+        <div class="app-scroll" id="settingsOta" style="display:none;">
+          <div class="lab-card" style="text-align:center;">
+            <span class="material-symbols-rounded" style="font-size:48px;color:var(--md-primary);margin-bottom:8px;">system_update</span>
+            <h3 style="font-size:17px;">SomethingOS 3.1 Expressive</h3>
+            <p id="otaStatusText">Bản cập nhật cải thiện hiệu năng lò xo & bảo mật tháng 12 (428 MB).</p>
+            <svg width="100%" height="20" viewBox="0 0 300 20" style="margin-bottom:12px;"><path id="otaWavePath" fill="none" stroke="var(--md-primary)" stroke-width="4" stroke-linecap="round" d="M0,10 L0,10" /></svg>
+            <button class="split-lead" style="border-radius:999px;margin:0 auto;" id="otaBtn" onclick="startOTA()">Tải xuống & Cài đặt</button>
           </div>
         </div>
 
-        <!-- SUBVIEW: ABOUT -->
         <div class="app-scroll" id="settingsAbout" style="display:none;">
-          <div class="lab-card" style="text-align:center;padding:24px 18px;">
-            <div style="font-family:var(--font-display);font-size:28px;font-weight:700;color:var(--md-primary);">SomethingOS 2.5</div>
-            <div style="font-size:13px;color:var(--md-on-surface-variant);margin-top:4px;">Phiên bản Material 3 Expressive • Android 16 QPR1</div>
+          <div class="lab-card" style="text-align:center;">
+            <div style="font-family:var(--font-display);font-size:26px;font-weight:700;color:var(--md-primary);" id="osVersionTitle">SomethingOS 3.0</div>
+            <div style="font-size:12.5px;color:var(--md-on-surface-variant);margin-top:4px;">Android 16 QPR1 • Material 3 Expressive</div>
           </div>
           <div class="seg-list">
-            <div class="seg-item"><div class="seg-info"><div class="seg-title">Cơ sở mã nguồn</div><div class="seg-desc">AOSPA / Android 16 Expressive UI</div></div></div>
-            <div class="seg-item"><div class="seg-info"><div class="seg-title">Trạng thái SELinux</div><div class="seg-desc">Enforcing • Play Integrity Pass</div></div></div>
-            <div class="seg-item"><div class="seg-info"><div class="seg-title">Phiên bản Kernel</div><div class="seg-desc">6.1.99-Something-Expressive+</div></div></div>
+            <div class="seg-item"><div class="seg-info"><div class="seg-title">Kernel</div><div class="seg-desc">6.1.102-Something-Expressive+</div></div></div>
+            <div class="seg-item"><div class="seg-info"><div class="seg-title">SELinux</div><div class="seg-desc">Enforcing • Play Integrity Strong</div></div></div>
           </div>
         </div>
       </section>
 
-      <!-- =========================================================
-           APP 2: MATERIAL 3 EXPRESSIVE LAB
-      ========================================================= -->
-      <section class="app-window" id="labApp">
+      <!-- 2. SOMETHING AI -->
+      <section class="app-window" id="aiApp">
         <div class="app-topbar">
           <button class="back-btn" onclick="closeAllApps()"><span class="material-symbols-rounded">arrow_back</span></button>
-          <div class="app-title-large">M3 Expressive Lab</div>
+          <div class="app-title-large">Something AI</div>
         </div>
+        <div class="ai-chat-box" id="aiChatBox">
+          <div class="chat-msg bot">Xin chào! Mình là <b>Something AI</b>. Bạn có thể bảo mình đổi màu giao diện, bật chế độ sáng/tối, chụp màn hình hoặc mở ứng dụng bất kỳ.</div>
+        </div>
+        <div class="ai-chips">
+          <button class="ai-chip" onclick="sendAICommand('Đổi màu san hô')">Đổi màu san hô</button>
+          <button class="ai-chip" onclick="sendAICommand('Bật chế độ sáng')">Chế độ sáng</button>
+          <button class="ai-chip" onclick="sendAICommand('Chụp màn hình')">Chụp màn hình</button>
+          <button class="ai-chip" onclick="sendAICommand('Mở máy tính')">Mở máy tính</button>
+        </div>
+        <div class="ai-input-bar">
+          <input type="text" id="aiInput" placeholder="Ra lệnh cho SomethingOS..." onkeydown="if(event.key==='Enter') sendAICommand()" />
+          <button class="back-btn" style="background:var(--md-primary);color:var(--md-on-primary);" onclick="sendAICommand()"><span class="material-symbols-rounded">send</span></button>
+        </div>
+      </section>
+
+      <!-- 3. M3E LAB -->
+      <section class="app-window" id="labApp">
+        <div class="app-topbar"><button class="back-btn" onclick="closeAllApps()"><span class="material-symbols-rounded">arrow_back</span></button><div class="app-title-large">M3 Expressive Lab</div></div>
         <div class="app-scroll">
-          <!-- 1. Morphing Loading Indicator -->
           <div class="lab-card" style="display:flex;align-items:center;justify-content:space-between;">
-            <div>
-              <h3>Morphing Loading Indicator</h3>
-              <p style="margin-bottom:0;">Thay thế vòng xoay cũ bằng đa giác biến hình</p>
-            </div>
-            <div style="width:58px;height:58px;border-radius:999px;background:var(--md-primary-container);color:var(--md-on-primary-container);display:flex;align-items:center;justify-content:center;">
-              <svg width="36" height="36" viewBox="0 0 100 100">
-                <path id="labMorphShape" fill="currentColor" d="M50,6 L88,28 L88,72 L50,94 L12,72 L12,28 Z"></path>
-              </svg>
+            <div><h3>Morphing Loader</h3><p style="margin:0;">Đa giác biến hình mượt mà</p></div>
+            <div style="width:54px;height:54px;border-radius:999px;background:var(--md-primary-container);color:var(--md-on-primary-container);display:flex;align-items:center;justify-content:center;">
+              <svg width="34" height="34" viewBox="0 0 100 100"><path id="labMorphShape" fill="currentColor" d="M50,6 L88,28 L88,72 L50,94 L12,72 L12,28 Z"></path></svg>
             </div>
           </div>
-
-          <!-- 2. Split Button -->
           <div class="lab-card">
-            <h3>Split Button</h3>
-            <p>Hành động chính kết hợp menu phụ tách rời mềm mại</p>
+            <h3>Split Button</h3><p>Hành động chính + menu phụ tách rời</p>
             <div class="split-btn-wrap">
-              <button class="split-lead" onclick="showToast('Đã thực hiện: Xuất bản ngay!')">
-                <span class="material-symbols-rounded" style="font-size:18px;">rocket_launch</span>
-                <span>Xuất bản</span>
-              </button>
-              <button class="split-trail" id="splitTrailBtn" onclick="toggleSplitMenu()">
-                <span class="material-symbols-rounded">keyboard_arrow_down</span>
-              </button>
+              <button class="split-lead" onclick="showToast('Đã xuất bản!')"><span class="material-symbols-rounded" style="font-size:17px;">rocket_launch</span><span>Xuất bản</span></button>
+              <button class="split-trail" onclick="document.getElementById('splitMenu').classList.toggle('open')"><span class="material-symbols-rounded">keyboard_arrow_down</span></button>
               <div class="split-menu" id="splitMenu">
-                <button onclick="showToast('Đã lưu bản nháp'); toggleSplitMenu(false);">Lưu bản nháp</button>
-                <button onclick="showToast('Đã hẹn giờ đăng'); toggleSplitMenu(false);">Hẹn giờ đăng</button>
-                <button onclick="showToast('Đã sao chép liên kết'); toggleSplitMenu(false);">Chia sẻ liên kết</button>
+                <button onclick="showToast('Đã lưu nháp'); document.getElementById('splitMenu').classList.remove('open')">Lưu bản nháp</button>
+                <button onclick="showToast('Đã hẹn giờ'); document.getElementById('splitMenu').classList.remove('open')">Hẹn giờ đăng</button>
               </div>
             </div>
           </div>
-
-          <!-- 3. Connected Button Group -->
           <div class="lab-card">
-            <h3>Connected Button Group</h3>
-            <p>Nút được chọn tự động giãn nở và bo tròn (Shape Morphing)</p>
-            <div class="btn-group" id="labBtnGroup">
+            <h3>Connected Button Group</h3><p>Nút chọn tự động bo tròn & giãn rộng</p>
+            <div class="btn-group">
               <button class="grp-btn" onclick="selectGroupBtn(this)">Ngày</button>
               <button class="grp-btn selected" onclick="selectGroupBtn(this)">Tuần</button>
               <button class="grp-btn" onclick="selectGroupBtn(this)">Tháng</button>
             </div>
           </div>
-
-          <!-- 4. Wavy Progress -->
-          <div class="lab-card">
-            <h3>Wavy Progress Indicator</h3>
-            <p>Thanh tiến trình gợn sóng Expressive</p>
-            <svg width="100%" height="22" viewBox="0 0 300 22" preserveAspectRatio="none">
-              <path id="labWavePath" fill="none" stroke="var(--md-primary)" stroke-width="4" stroke-linecap="round" d="M0,11 L300,11" />
-            </svg>
-          </div>
-
-          <!-- 5. FAB Menu -->
           <div class="lab-card" style="display:flex;justify-content:space-between;align-items:flex-end;">
-            <div>
-              <h3>Expressive FAB Menu</h3>
-              <p style="margin-bottom:0;">Chạm nút (+) để bung menu hành động nhanh</p>
-            </div>
+            <div><h3>Expressive FAB Menu</h3><p style="margin:0;">Chạm (+) để mở menu</p></div>
             <div class="fab-menu-area">
               <div class="fab-sub-items" id="fabSubItems">
-                <button class="fab-sub-pill" onclick="showToast('Tạo ghi chú mới')"><span class="material-symbols-rounded" style="font-size:16px;">edit</span>Ghi chú</button>
-                <button class="fab-sub-pill" onclick="showToast('Quét mã QR')"><span class="material-symbols-rounded" style="font-size:16px;">qr_code_scanner</span>Quét QR</button>
+                <button class="fab-sub-pill" onclick="openApp('notesApp')">Ghi chú mới</button>
+                <button class="fab-sub-pill" onclick="takeScreenshot()">Chụp màn hình</button>
               </div>
-              <button class="fab-main" id="fabMainBtn" onclick="toggleFabMenu()">
-                <span class="material-symbols-rounded">add</span>
-              </button>
+              <button class="fab-main" id="fabMainBtn" onclick="toggleFabMenu()"><span class="material-symbols-rounded">add</span></button>
             </div>
           </div>
         </div>
       </section>
 
-      <!-- =========================================================
-           APP 3: SOMETHING MUSIC
-      ========================================================= -->
-      <section class="app-window" id="musicApp">
-        <div class="app-topbar">
-          <button class="back-btn" onclick="closeAllApps()"><span class="material-symbols-rounded">arrow_back</span></button>
-          <div class="app-title-large">Something Music</div>
-        </div>
-        <div class="app-scroll" style="display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;padding-top:16px;">
-          <div style="width:220px;height:220px;border-radius:42px;background:linear-gradient(135deg,var(--md-primary),var(--md-tertiary));display:flex;align-items:center;justify-content:center;color:var(--md-on-primary);box-shadow:0 20px 50px rgba(0,0,0,0.3);">
-            <span class="material-symbols-rounded" style="font-size:84px;">album</span>
-          </div>
-          <div style="text-align:center;">
-            <div style="font-size:22px;font-weight:800;" id="appTrackTitle">Expressive Daydream</div>
-            <div style="font-size:14px;color:var(--md-on-surface-variant);margin-top:4px;">Something Beats • Spatial Audio</div>
-          </div>
-          <svg width="100%" height="24" viewBox="0 0 300 24" preserveAspectRatio="none">
-            <path id="appWavePath" fill="none" stroke="var(--md-primary)" stroke-width="4.5" stroke-linecap="round" d="M0,12 L300,12" />
-          </svg>
-          <div style="display:flex;align-items:center;gap:18px;">
-            <button class="back-btn" style="width:52px;height:52px;" onclick="switchTrack(-1)"><span class="material-symbols-rounded">skip_previous</span></button>
-            <button class="play-morph-btn playing" id="appPlayBtn" style="width:68px;height:68px;" onclick="togglePlay()">
-              <span class="material-symbols-rounded" style="font-size:32px;" id="appPlayIcon">pause</span>
-            </button>
-            <button class="back-btn" style="width:52px;height:52px;" onclick="switchTrack(1)"><span class="material-symbols-rounded">skip_next</span></button>
+      <!-- 4. CALCULATOR -->
+      <section class="app-window" id="calcApp">
+        <div class="app-topbar"><button class="back-btn" onclick="closeAllApps()"><span class="material-symbols-rounded">arrow_back</span></button><div class="app-title-large">Máy tính</div></div>
+        <div class="app-scroll">
+          <div class="calc-display"><div class="calc-expr" id="calcExpr"></div><div class="calc-res" id="calcRes">0</div></div>
+          <div class="calc-grid">
+            <button class="calc-key ac" onclick="calcClear()">AC</button>
+            <button class="calc-key op" onclick="calcDel()">⌫</button>
+            <button class="calc-key op" onclick="calcInput('%')">%</button>
+            <button class="calc-key op" onclick="calcInput('/')">÷</button>
+            <button class="calc-key" onclick="calcInput('7')">7</button>
+            <button class="calc-key" onclick="calcInput('8')">8</button>
+            <button class="calc-key" onclick="calcInput('9')">9</button>
+            <button class="calc-key op" onclick="calcInput('*')">×</button>
+            <button class="calc-key" onclick="calcInput('4')">4</button>
+            <button class="calc-key" onclick="calcInput('5')">5</button>
+            <button class="calc-key" onclick="calcInput('6')">6</button>
+            <button class="calc-key op" onclick="calcInput('-')">−</button>
+            <button class="calc-key" onclick="calcInput('1')">1</button>
+            <button class="calc-key" onclick="calcInput('2')">2</button>
+            <button class="calc-key" onclick="calcInput('3')">3</button>
+            <button class="calc-key op" onclick="calcInput('+')">+</button>
+            <button class="calc-key" style="grid-column:span 2;" onclick="calcInput('0')">0</button>
+            <button class="calc-key" onclick="calcInput('.')">.</button>
+            <button class="calc-key eq" onclick="calcEval()">=</button>
           </div>
         </div>
       </section>
 
-      <!-- =========================================================
-           APP 4: CLOCK & STOPWATCH
-      ========================================================= -->
-      <section class="app-window" id="clockApp">
-        <div class="app-topbar">
-          <button class="back-btn" onclick="closeAllApps()"><span class="material-symbols-rounded">arrow_back</span></button>
-          <div class="app-title-large">Đồng hồ</div>
-        </div>
-        <div class="app-scroll" style="display:flex;flex-direction:column;align-items:center;gap:22px;padding-top:24px;">
-          <div style="width:230px;height:230px;border-radius:64px;background:var(--md-primary-container);color:var(--md-on-primary-container);display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:0 16px 40px rgba(0,0,0,0.2);">
-            <span style="font-size:12px;font-weight:700;opacity:0.75;">BẤM GIỜ</span>
-            <div id="stopwatchDisplay" style="font-family:var(--font-display);font-size:44px;font-weight:700;">00:00.0</div>
+      <!-- 5. NOTES -->
+      <section class="app-window" id="notesApp">
+        <div class="app-topbar"><button class="back-btn" onclick="closeAllApps()"><span class="material-symbols-rounded">arrow_back</span></button><div class="app-title-large">Ghi chú</div></div>
+        <div class="app-scroll">
+          <div class="lab-card" style="display:flex;gap:8px;padding:10px 12px;">
+            <input id="noteInput" type="text" placeholder="Viết ghi chú nhanh..." style="flex:1;background:none;border:none;outline:none;color:var(--md-on-surface);font-family:inherit;font-size:13.5px;" onkeydown="if(event.key==='Enter') addNote()" />
+            <button class="icon-pill-btn active" onclick="addNote()">Thêm</button>
           </div>
-          <div style="display:flex;gap:12px;">
-            <button class="split-lead" style="border-radius:999px;padding:0 26px;" id="swToggleBtn" onclick="toggleStopwatch()">Bắt đầu</button>
-            <button class="back-btn" style="width:46px;height:46px;" onclick="resetStopwatch()"><span class="material-symbols-rounded">refresh</span></button>
+          <div id="notesList"></div>
+        </div>
+      </section>
+
+      <!-- 6. MUSIC -->
+      <section class="app-window" id="musicApp">
+        <div class="app-topbar"><button class="back-btn" onclick="closeAllApps()"><span class="material-symbols-rounded">arrow_back</span></button><div class="app-title-large">Something Music</div></div>
+        <div class="app-scroll" style="display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding-top:14px;">
+          <div style="width:210px;height:210px;border-radius:40px;background:linear-gradient(135deg,var(--md-primary),var(--md-tertiary));display:flex;align-items:center;justify-content:center;color:var(--md-on-primary);box-shadow:0 20px 50px rgba(0,0,0,0.3);"><span class="material-symbols-rounded" style="font-size:80px;">album</span></div>
+          <div style="text-align:center;"><div style="font-size:21px;font-weight:800;" id="appTrackTitle">Expressive Daydream</div><div style="font-size:13.5px;color:var(--md-on-surface-variant);">Something Beats • Spatial Audio</div></div>
+          <svg width="100%" height="22" viewBox="0 0 300 22" preserveAspectRatio="none"><path id="appWavePath" fill="none" stroke="var(--md-primary)" stroke-width="4.2" stroke-linecap="round" d="M0,11 L300,11" /></svg>
+          <div style="display:flex;align-items:center;gap:16px;">
+            <button class="back-btn" style="width:50px;height:50px;" onclick="switchTrack(-1)"><span class="material-symbols-rounded">skip_previous</span></button>
+            <button class="play-morph-btn playing" id="appPlayBtn" style="width:66px;height:66px;" onclick="togglePlay()"><span class="material-symbols-rounded" style="font-size:30px;" id="appPlayIcon">pause</span></button>
+            <button class="back-btn" style="width:50px;height:50px;" onclick="switchTrack(1)"><span class="material-symbols-rounded">skip_next</span></button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 7. CLOCK -->
+      <section class="app-window" id="clockApp">
+        <div class="app-topbar"><button class="back-btn" onclick="closeAllApps()"><span class="material-symbols-rounded">arrow_back</span></button><div class="app-title-large">Đồng hồ</div></div>
+        <div class="app-scroll" style="display:flex;flex-direction:column;align-items:center;gap:16px;padding-top:10px;">
+          <div style="width:210px;height:210px;border-radius:60px;background:var(--md-primary-container);color:var(--md-on-primary-container);display:flex;flex-direction:column;align-items:center;justify-content:center;">
+            <span style="font-size:11.5px;font-weight:700;opacity:.75;">BẤM GIỜ</span>
+            <div id="stopwatchDisplay" style="font-family:var(--font-display);font-size:42px;font-weight:700;">00:00.0</div>
+          </div>
+          <div style="display:flex;gap:10px;">
+            <button class="split-lead" style="border-radius:999px;padding:0 22px;" id="swToggleBtn" onclick="toggleStopwatch()">Bắt đầu</button>
+            <button class="back-btn" style="width:44px;height:44px;" title="Ghi vòng" onclick="addLap()"><span class="material-symbols-rounded">flag</span></button>
+            <button class="back-btn" style="width:44px;height:44px;" title="Đặt lại" onclick="resetStopwatch()"><span class="material-symbols-rounded">refresh</span></button>
+          </div>
+          <div id="lapsList" style="width:100%;display:flex;flex-direction:column;gap:6px;"></div>
+        </div>
+      </section>
+
+      <!-- 8. SYSTEM MONITOR -->
+      <section class="app-window" id="monitorApp">
+        <div class="app-topbar"><button class="back-btn" onclick="closeAllApps()"><span class="material-symbols-rounded">arrow_back</span></button><div class="app-title-large">Giám sát Hệ thống</div></div>
+        <div class="app-scroll">
+          <div class="lab-card">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;"><h3>Bộ nhớ RAM (12 GB)</h3><span id="ramText" style="font-weight:800;color:var(--md-primary);">6.4 / 12 GB</span></div>
+            <div style="height:14px;border-radius:999px;background:var(--md-surface-container-highest);overflow:hidden;margin-bottom:12px;"><div id="ramBar" style="width:54%;height:100%;background:var(--md-primary);border-radius:999px;transition:width .5s var(--spring-spatial);"></div></div>
+            <button class="icon-pill-btn active" onclick="optimizeRam()">Giải phóng RAM ngay</button>
+          </div>
+          <div class="seg-list">
+            <div class="seg-item"><div class="seg-icon" style="background:#0ea5e9;"><span class="material-symbols-rounded">memory</span></div><div class="seg-info"><div class="seg-title">Vi xử lý</div><div class="seg-desc">Snapdragon 8 Elite • 8 nhân</div></div><span style="font-weight:800;">36°C</span></div>
+            <div class="seg-item"><div class="seg-icon" style="background:#10b981;"><span class="material-symbols-rounded">storage</span></div><div class="seg-info"><div class="seg-title">Bộ nhớ trong</div><div class="seg-desc">Đã dùng 98 / 256 GB (UFS 4.0)</div></div></div>
           </div>
         </div>
       </section>
@@ -2017,302 +890,385 @@
       <!-- VOLUME PANEL -->
       <div class="volume-panel" id="volumePanel">
         <span class="material-symbols-rounded" style="color:var(--md-primary);font-size:20px;">volume_up</span>
-        <div class="vol-track">
-          <div class="vol-fill" id="volFill" style="height:68%;"></div>
-        </div>
-        <span class="vol-pct" id="volPct">68%</span>
+        <div class="vol-track"><div class="vol-fill" id="volFill" style="height:68%;"></div></div>
+        <span style="font-size:11px;font-weight:800;" id="volPct">68%</span>
       </div>
 
-      <!-- BOOT ANIMATION OVERLAY -->
+      <!-- BOOT ANIMATION -->
       <div class="boot-overlay" id="bootOverlay">
-        <svg width="72" height="72" viewBox="0 0 100 100">
-          <path id="bootMorphShape" fill="var(--md-primary)" d="M50,6 L88,28 L88,72 L50,94 L12,72 L12,28 Z"></path>
-        </svg>
-        <div style="font-family:var(--font-display);font-size:22px;font-weight:700;letter-spacing:0.06em;">SomethingOS</div>
-        <div style="font-size:12px;opacity:0.65;">Powered by Material 3 Expressive</div>
+        <svg width="72" height="72" viewBox="0 0 100 100"><path id="bootMorphShape" fill="var(--md-primary)" d="M50,6 L88,28 L88,72 L50,94 L12,72 L12,28 Z"></path></svg>
+        <div style="font-family:var(--font-display);font-size:22px;font-weight:700;letter-spacing:0.06em;">SomethingOS 3.0</div>
+        <div style="font-size:12px;opacity:.65;">Powered by Material 3 Expressive</div>
       </div>
 
-      <!-- SNACKBAR -->
       <div class="snackbar" id="snackbar">Thông báo</div>
 
-      <!-- GESTURE HOME BAR -->
-      <div class="gesture-bar-wrap" onclick="goHome()" title="Vuốt/Chạm để về Màn hình chính">
-        <div class="gesture-bar"></div>
-      </div>
+      <!-- 3-ZONE NAVIGATION BAR -->
+      <nav class="nav-bar">
+        <button class="nav-zone-btn" title="Quay lại" onclick="navBack()"><span class="material-symbols-rounded" style="font-size:18px;">arrow_back_ios_new</span></button>
+        <button class="nav-zone-btn" style="width:120px;" title="Màn hình chính" onclick="goHome()"><div class="gesture-pill"></div></button>
+        <button class="nav-zone-btn" title="Đa nhiệm (Recents)" onclick="toggleRecents()"><span class="material-symbols-rounded" style="font-size:18px;">view_carousel</span></button>
+      </nav>
     </div>
   </div>
 
   <script>
-    /* =========================================================
-       CLOCK & DATE SYNC
-    ========================================================= */
+    /* TACTILE SOUND SYNTHESIS (WEB AUDIO API) */
+    let soundEnabled = true;
+    let audioCtx = null;
+    function playClickSound(freq = 520) {
+      if (!soundEnabled) return;
+      try {
+        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+        gain.gain.setValueAtTime(0.035, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.045);
+        osc.connect(gain); gain.connect(audioCtx.destination);
+        osc.start(); osc.stop(audioCtx.currentTime + 0.05);
+      } catch(e) {}
+    }
+
+    /* CLOCK & DATE */
     function updateClocks() {
       const now = new Date();
-      const hh = String(now.getHours()).padStart(2, '0');
-      const mm = String(now.getMinutes()).padStart(2, '0');
-      const timeStr = `${hh}:${mm}`;
-      document.getElementById('statusClock').textContent = timeStr;
-      document.getElementById('lockClock').textContent = timeStr;
-      document.getElementById('widgetClock').textContent = timeStr;
-
-      const days = ['Chủ Nhật', 'Thứ Hai', 'Thứ Ba', 'Thứ Tư', 'Thứ Năm', 'Thứ Sáu', 'Thứ Bảy'];
-      const shortDays = ['CN', 'Thứ 2', 'Thứ 3', 'Thứ 4', 'Thứ 5', 'Thứ 6', 'Thứ 7'];
-      const d = now.getDate();
-      const m = now.getMonth() + 1;
+      const t = `${String(now.getHours()).padStart(2,'0')}:${String(now.getMinutes()).padStart(2,'0')}`;
+      ['statusClock','lockClock','widgetClock','aodClock'].forEach(id => document.getElementById(id).textContent = t);
+      const days = ['Chủ Nhật','Thứ Hai','Thứ Ba','Thứ Tư','Thứ Năm','Thứ Sáu','Thứ Bảy'];
+      const shortD = ['CN','Thứ 2','Thứ 3','Thứ 4','Thứ 5','Thứ 6','Thứ 7'];
+      const d = now.getDate(), m = now.getMonth() + 1;
       document.getElementById('lockDate').textContent = `${days[now.getDay()]}, ${d} Tháng ${m}`;
-      document.getElementById('homeDate').textContent = `${shortDays[now.getDay()]}, ${d} Tháng ${m}`;
+      document.getElementById('homeDate').textContent = `${shortD[now.getDay()]}, ${d} Tháng ${m}`;
+      document.getElementById('aodDate').textContent = `${shortD[now.getDay()]}, ${d} Tháng ${m} • 27°C`;
     }
-    updateClocks();
-    setInterval(updateClocks, 15000);
+    updateClocks(); setInterval(updateClocks, 15000);
 
-    /* =========================================================
-       THEME & DARK MODE
-    ========================================================= */
-    function setTheme(themeName, dotEl) {
-      document.documentElement.setAttribute('data-theme', themeName);
+    /* THEME, MODE & ICON SHAPE */
+    function setTheme(name, dotEl) {
+      playClickSound(600);
+      document.documentElement.setAttribute('data-theme', name);
       if (dotEl) {
         document.querySelectorAll('.p-dot').forEach(d => d.classList.remove('active'));
         dotEl.classList.add('active');
       }
-      showToast(`Dynamic Color: ${themeName.toUpperCase()}`);
+      showToast(`Dynamic Color: ${name.toUpperCase()}`);
     }
-
     function toggleDarkMode() {
+      playClickSound(480);
       const html = document.documentElement;
-      const isDark = html.getAttribute('data-mode') === 'dark';
-      const next = isDark ? 'light' : 'dark';
+      const next = html.getAttribute('data-mode') === 'dark' ? 'light' : 'dark';
       html.setAttribute('data-mode', next);
       document.getElementById('modeIcon').textContent = next === 'dark' ? 'dark_mode' : 'light_mode';
       document.getElementById('modeLabel').textContent = next === 'dark' ? 'Tối' : 'Sáng';
-      const sw = document.getElementById('settingsDarkSwitch');
-      if (sw) sw.classList.toggle('on', next === 'dark');
     }
+    function setIconShape(shape, btn) {
+      playClickSound(580);
+      document.documentElement.setAttribute('data-icon-shape', shape);
+      selectGroupBtn(btn);
+      showToast(`Hình dáng Icon: ${shape}`);
+    }
+    function toggleSwitch(el) { el.classList.toggle('on'); playClickSound(640); }
 
-    /* =========================================================
-       LOCKSCREEN & NAVIGATION
-    ========================================================= */
-    function unlockPhone() {
-      document.getElementById('lockscreen').classList.add('unlocked');
-    }
-    function toggleLockscreen() {
-      const ls = document.getElementById('lockscreen');
-      ls.classList.toggle('unlocked');
-    }
+    /* APP CATALOG, RECENTS & NAVIGATION */
+    const APPS = [
+      { id:'settingsApp', name:'Cài đặt', icon:'settings', cls:'primary' },
+      { id:'aiApp', name:'Something AI', icon:'spark', cls:'tertiary' },
+      { id:'labApp', name:'M3E Lab', icon:'science', cls:'' },
+      { id:'calcApp', name:'Máy tính', icon:'calculate', cls:'' },
+      { id:'notesApp', name:'Ghi chú', icon:'sticky_note_2', cls:'' },
+      { id:'musicApp', name:'Âm nhạc', icon:'headphones', cls:'' },
+      { id:'clockApp', name:'Đồng hồ', icon:'timer', cls:'' },
+      { id:'monitorApp', name:'Hệ thống', icon:'monitoring', cls:'' }
+    ];
+    let recentStack = ['settingsApp', 'aiApp'];
 
     function openApp(appId) {
+      playClickSound(540);
       closeAllApps();
+      toggleQS(false); toggleDrawer(false); toggleRecents(false); toggleCapsule(false);
       document.getElementById(appId).classList.add('open');
-      toggleQS(false);
+      recentStack = [appId, ...recentStack.filter(id => id !== appId)];
     }
-    function closeAllApps() {
-      document.querySelectorAll('.app-window').forEach(w => w.classList.remove('open'));
-    }
-    function goHome() {
-      toggleQS(false);
+    function closeAllApps() { document.querySelectorAll('.app-window').forEach(w => w.classList.remove('open')); }
+    function goHome() { playClickSound(440); toggleQS(false); toggleDrawer(false); toggleRecents(false); toggleCapsule(false); closeAllApps(); }
+    function navBack() {
+      playClickSound(420);
+      if (document.getElementById('qsShade').classList.contains('open')) return toggleQS(false);
+      if (document.getElementById('appDrawer').classList.contains('open')) return toggleDrawer(false);
+      if (document.getElementById('recentsOverlay').classList.contains('open')) return toggleRecents(false);
+      if (document.getElementById('settingsApp').classList.contains('open') && currentSettingsSub !== 'main') return openSettingsSub('main');
       closeAllApps();
     }
 
-    /* =========================================================
-       QUICK SETTINGS & RESIZABLE TILES
-    ========================================================= */
+    /* RECENTS */
+    function toggleRecents(force) {
+      const el = document.getElementById('recentsOverlay');
+      const open = typeof force === 'boolean' ? force : !el.classList.contains('open');
+      if (open) renderRecents();
+      el.classList.toggle('open', open);
+    }
+    function renderRecents() {
+      const box = document.getElementById('recentsList');
+      if (!recentStack.length) { box.innerHTML = '<div style="text-align:center;opacity:.6;margin-top:40px;">Không có ứng dụng chạy nền</div>'; return; }
+      box.innerHTML = recentStack.map(id => {
+        const app = APPS.find(a => a.id === id);
+        return `<div class="recent-card" onclick="openApp('${app.id}')">
+          <div style="display:flex;align-items:center;gap:12px;">
+            <div class="app-icon ${app.cls}" style="width:42px;height:42px;"><span class="material-symbols-rounded" style="font-size:21px;">${app.icon}</span></div>
+            <div><div style="font-weight:700;font-size:14.5px;">${app.name}</div><div style="font-size:11.5px;color:var(--md-on-surface-variant);">Chạm để quay lại</div></div>
+          </div>
+          <button class="back-btn" style="width:32px;height:32px;" onclick="event.stopPropagation(); removeRecent('${app.id}')"><span class="material-symbols-rounded" style="font-size:17px;">close</span></button>
+        </div>`;
+      }).join('');
+    }
+    function removeRecent(id) { recentStack = recentStack.filter(x => x !== id); renderRecents(); }
+    function clearRecents() { recentStack = []; closeAllApps(); renderRecents(); showToast('Đã dọn sạch đa nhiệm'); setTimeout(() => toggleRecents(false), 450); }
+
+    /* APP DRAWER */
+    function toggleDrawer(force) {
+      const d = document.getElementById('appDrawer');
+      const open = typeof force === 'boolean' ? force : !d.classList.contains('open');
+      if (open) renderDrawer('');
+      d.classList.toggle('open', open);
+    }
+    function renderDrawer(q) {
+      const list = APPS.filter(a => a.name.toLowerCase().includes(q.toLowerCase()));
+      document.getElementById('drawerGrid').innerHTML = list.map(a =>
+        `<button class="app-item" onclick="openApp('${a.id}')"><div class="app-icon ${a.cls}"><span class="material-symbols-rounded">${a.icon}</span></div><span class="app-label">${a.name}</span></button>`
+      ).join('');
+    }
+
+    /* LOCKSCREEN, AOD, POWER MENU, SCREENSHOT */
+    function unlockPhone() { playClickSound(680); document.getElementById('lockscreen').classList.add('unlocked'); }
+    function lockPhone() { document.getElementById('lockscreen').classList.remove('unlocked'); }
+    function enterAOD() { lockPhone(); document.getElementById('aodScreen').classList.add('active'); }
+    function wakeFromAOD() { document.getElementById('aodScreen').classList.remove('active'); }
+    function togglePowerMenu(force) {
+      const pm = document.getElementById('powerMenu');
+      pm.classList.toggle('open', typeof force === 'boolean' ? force : !pm.classList.contains('open'));
+    }
+    function takeScreenshot() {
+      playClickSound(820);
+      const fx = document.getElementById('flashFx');
+      fx.classList.add('active');
+      setTimeout(() => fx.classList.remove('active'), 140);
+      const th = document.getElementById('screenshotThumb');
+      th.classList.add('show');
+      setTimeout(() => th.classList.remove('show'), 2600);
+    }
+
+    /* LIVE CAPSULE & QUICK SETTINGS */
+    function toggleCapsule(force) {
+      playClickSound(600);
+      const c = document.getElementById('capsuleExpanded');
+      c.classList.toggle('open', typeof force === 'boolean' ? force : !c.classList.contains('open'));
+    }
     let qsEditing = false;
     function toggleQS(force) {
-      const shade = document.getElementById('qsShade');
-      if (typeof force === 'boolean') {
-        shade.classList.toggle('open', force);
-      } else {
-        shade.classList.toggle('open');
-      }
+      const s = document.getElementById('qsShade');
+      s.classList.toggle('open', typeof force === 'boolean' ? force : !s.classList.contains('open'));
     }
     function toggleQSEdit() {
       qsEditing = !qsEditing;
       document.getElementById('qsGrid').classList.toggle('editing', qsEditing);
       document.getElementById('qsEditBtn').classList.toggle('active', qsEditing);
-      if (qsEditing) showToast('Chạm vào ô Tile để đổi cỡ 1x1 ↔ 2x1');
+      if (qsEditing) showToast('Chạm ô Tile để đổi cỡ 1x1 ↔ 2x1');
     }
-    function handleQSTile(tile) {
-      if (qsEditing) {
-        tile.classList.toggle('compact');
-      } else {
-        tile.classList.toggle('active');
-      }
+    function handleQSTile(tile, type) {
+      if (qsEditing) return tile.classList.toggle('compact');
+      tile.classList.toggle('active');
+      if (type === 'sound') { soundEnabled = tile.classList.contains('active'); showToast(`Âm thanh UI: ${soundEnabled ? 'Bật' : 'Tắt'}`); }
+      else playClickSound(560);
     }
-    function setBrightness(val) {
-      document.getElementById('brightFill').style.width = val + '%';
-      const frame = document.getElementById('phoneFrame');
-      frame.style.filter = `brightness(${0.55 + (val / 100) * 0.45})`;
+    function setBrightness(v) {
+      document.getElementById('brightFill').style.width = v + '%';
+      document.getElementById('phoneFrame').style.filter = `brightness(${0.55 + (v / 100) * 0.45})`;
     }
+    function clearNotifs() { document.getElementById('notifContainer').innerHTML = '<div style="text-align:center;font-size:12px;opacity:.6;padding:18px;">Không có thông báo mới</div>'; }
 
-    /* =========================================================
-       SETTINGS SUB-NAVIGATION
-    ========================================================= */
+    /* SETTINGS SUB-NAVIGATION & OTA */
     let currentSettingsSub = 'main';
     function openSettingsSub(sub) {
       openApp('settingsApp');
       currentSettingsSub = sub;
-      ['settingsMain', 'settingsTweaks', 'settingsStyle', 'settingsAbout'].forEach(id => {
-        document.getElementById(id).style.display = 'none';
-      });
-      const map = {
-        main: ['settingsMain', 'Cài đặt'],
-        tweaks: ['settingsTweaks', 'SomethingOS Tweaks'],
-        style: ['settingsStyle', 'Phong cách M3E'],
-        about: ['settingsAbout', 'Giới thiệu']
-      };
+      ['settingsMain','settingsTweaks','settingsStyle','settingsOta','settingsAbout'].forEach(id => document.getElementById(id).style.display = 'none');
+      const map = { main:['settingsMain','Cài đặt'], tweaks:['settingsTweaks','SomethingOS Tweaks'], style:['settingsStyle','Icon & Màu sắc'], ota:['settingsOta','Cập nhật OTA'], about:['settingsAbout','Giới thiệu'] };
       document.getElementById(map[sub][0]).style.display = 'block';
       document.getElementById('settingsTitle').textContent = map[sub][1];
     }
-    function settingsBack() {
-      if (currentSettingsSub !== 'main') {
-        openSettingsSub('main');
-      } else {
-        closeAllApps();
-      }
+    function settingsBack() { currentSettingsSub !== 'main' ? openSettingsSub('main') : closeAllApps(); }
+
+    let otaRunning = false;
+    function startOTA() {
+      if (otaRunning) return;
+      otaRunning = true;
+      let p = 0;
+      const btn = document.getElementById('otaBtn');
+      const txt = document.getElementById('otaStatusText');
+      btn.textContent = 'Đang tải xuống...';
+      const timer = setInterval(() => {
+        p += 5;
+        txt.textContent = `Đang tải SomethingOS 3.1 (${p}%)...`;
+        document.getElementById('otaWavePath').setAttribute('d', buildWavePath(p * 3, 10, 4, Math.max(1, Math.floor(p / 12)), p * 0.3));
+        if (p >= 100) {
+          clearInterval(timer);
+          btn.textContent = 'Đã cài đặt 3.1';
+          txt.textContent = 'Cập nhật thành công! Đang khởi động lại...';
+          document.getElementById('osVersionTitle').textContent = 'SomethingOS 3.1';
+          setTimeout(() => playBootAnimation(), 700);
+        }
+      }, 120);
     }
 
-    /* =========================================================
-       VOLUME PANEL
-    ========================================================= */
-    let vol = 68;
-    let volTimer = null;
-    function adjustVolume(delta) {
-      vol = Math.max(0, Math.min(100, vol + delta));
+    /* SOMETHING AI (SMART OS COMMANDS) */
+    function sendAICommand(preset) {
+      const inp = document.getElementById('aiInput');
+      const text = (preset || inp.value).trim();
+      if (!text) return;
+      inp.value = '';
+      const box = document.getElementById('aiChatBox');
+      box.innerHTML += `<div class="chat-msg user">${text}</div>`;
+
+      const q = text.toLowerCase();
+      let reply = 'Mình đã ghi nhận yêu cầu. Bạn có thể thử: "đổi màu san hô", "chế độ sáng", "chụp màn hình" hoặc "mở máy tính".';
+      if (q.includes('san hô') || q.includes('coral')) { setTheme('coral'); reply = 'Đã chuyển Dynamic Color sang tông Coral Sunset!'; }
+      else if (q.includes('tím') || q.includes('violet')) { setTheme('violet'); reply = 'Đã chuyển giao diện sang Electric Violet!'; }
+      else if (q.includes('bạc hà') || q.includes('mint')) { setTheme('mint'); reply = 'Đã áp dụng bảng màu Emerald Mint!'; }
+      else if (q.includes('sáng') || q.includes('light')) { if (document.documentElement.getAttribute('data-mode') === 'dark') toggleDarkMode(); reply = 'Đã bật Chế độ Sáng (Light Mode).'; }
+      else if (q.includes('tối') || q.includes('dark')) { if (document.documentElement.getAttribute('data-mode') === 'light') toggleDarkMode(); reply = 'Đã bật Chế độ Tối (Dark Mode).'; }
+      else if (q.includes('chụp')) { setTimeout(takeScreenshot, 350); reply = 'Đang chụp màn hình cho bạn ngay!'; }
+      else if (q.includes('máy tính')) { setTimeout(() => openApp('calcApp'), 550); reply = 'Đang mở Máy tính Expressive!'; }
+      else if (q.includes('nhạc')) { togglePlay(); reply = isPlaying ? 'Đã phát tiếp nhạc.' : 'Đã tạm dừng nhạc.'; }
+
+      setTimeout(() => {
+        box.innerHTML += `<div class="chat-msg bot">${reply}</div>`;
+        box.scrollTop = box.scrollHeight;
+      }, 280);
+      box.scrollTop = box.scrollHeight;
+    }
+
+    /* CALCULATOR */
+    let calcStr = '';
+    function calcInput(ch) { playClickSound(580); calcStr += ch; document.getElementById('calcExpr').textContent = calcStr; }
+    function calcClear() { playClickSound(420); calcStr = ''; document.getElementById('calcExpr').textContent = ''; document.getElementById('calcRes').textContent = '0'; }
+    function calcDel() { calcStr = calcStr.slice(0, -1); document.getElementById('calcExpr').textContent = calcStr; }
+    function calcEval() {
+      playClickSound(720);
+      try {
+        const res = Function('"use strict";return (' + calcStr.replace(/[^0-9+\-*/.%()]/g, '') + ')')();
+        document.getElementById('calcRes').textContent = Number.isFinite(res) ? +res.toFixed(6) : 'Lỗi';
+      } catch { document.getElementById('calcRes').textContent = 'Lỗi'; }
+    }
+
+    /* NOTES (LOCALSTORAGE) */
+    let notes = JSON.parse(localStorage.getItem('something_notes') || '[{"text":"Trải nghiệm SomethingOS 3.0 Expressive","accent":true},{"text":"Thử thay đổi kích thước Quick Settings Tile 1x1 ↔ 2x1","accent":false}]');
+    function renderNotes() {
+      document.getElementById('notesList').innerHTML = notes.map((n, i) =>
+        `<div class="lab-card" style="background:${n.accent ? 'var(--md-tertiary-container)' : 'var(--md-surface-container)'};color:${n.accent ? 'var(--md-on-tertiary-container)' : 'var(--md-on-surface)'};display:flex;justify-content:space-between;align-items:center;gap:10px;">
+          <span style="font-size:13.5px;font-weight:600;">${n.text}</span>
+          <button class="back-btn" style="width:30px;height:30px;" onclick="delNote(${i})"><span class="material-symbols-rounded" style="font-size:16px;">delete</span></button>
+        </div>`
+      ).join('');
+      localStorage.setItem('something_notes', JSON.stringify(notes));
+    }
+    function addNote() {
+      const inp = document.getElementById('noteInput');
+      if (!inp.value.trim()) return;
+      notes.unshift({ text: inp.value.trim(), accent: notes.length % 2 === 0 });
+      inp.value = ''; renderNotes(); playClickSound(620);
+    }
+    function delNote(i) { notes.splice(i, 1); renderNotes(); }
+    renderNotes();
+
+    /* SYSTEM MONITOR */
+    function optimizeRam() {
+      playClickSound(700);
+      document.getElementById('ramBar').style.width = '34%';
+      document.getElementById('ramText').textContent = '4.1 / 12 GB';
+      showToast('Đã giải phóng 2.3 GB RAM!');
+    }
+
+    /* LAB, VOLUME, MEDIA & STOPWATCH */
+    function selectGroupBtn(btn) { btn.parentElement.querySelectorAll('.grp-btn').forEach(b => b.classList.remove('selected')); btn.classList.add('selected'); }
+    function toggleFabMenu() { document.getElementById('fabSubItems').classList.toggle('open'); document.getElementById('fabMainBtn').classList.toggle('open'); }
+
+    let vol = 68, volTimer = null;
+    function adjustVolume(d) {
+      vol = Math.max(0, Math.min(100, vol + d));
       document.getElementById('volFill').style.height = vol + '%';
       document.getElementById('volPct').textContent = vol + '%';
-      const panel = document.getElementById('volumePanel');
-      panel.classList.add('show');
-      clearTimeout(volTimer);
-      volTimer = setTimeout(() => panel.classList.remove('show'), 2200);
+      const p = document.getElementById('volumePanel'); p.classList.add('show');
+      clearTimeout(volTimer); volTimer = setTimeout(() => p.classList.remove('show'), 2200);
     }
 
-    /* =========================================================
-       M3E LAB INTERACTIONS
-    ========================================================= */
-    function toggleSplitMenu(force) {
-      const menu = document.getElementById('splitMenu');
-      const btn = document.getElementById('splitTrailBtn');
-      const next = typeof force === 'boolean' ? force : !menu.classList.contains('open');
-      menu.classList.toggle('open', next);
-      btn.classList.toggle('open', next);
-    }
-    function selectGroupBtn(btn) {
-      btn.parentElement.querySelectorAll('.grp-btn').forEach(b => b.classList.remove('selected'));
-      btn.classList.add('selected');
-    }
-    function toggleFabMenu() {
-      document.getElementById('fabSubItems').classList.toggle('open');
-      document.getElementById('fabMainBtn').classList.toggle('open');
-    }
-
-    /* =========================================================
-       MEDIA PLAYER & WAVY WAVEFORM + POLYGON MORPHING ANIMATION
-    ========================================================= */
-    let isPlaying = true;
+    let isPlaying = true, trackIdx = 0;
     const tracks = ['Expressive Daydream', 'Material Spring 16', 'Midnight in Saigon'];
-    let trackIdx = 0;
-
     function togglePlay() {
       isPlaying = !isPlaying;
-      ['homePlayBtn', 'appPlayBtn'].forEach(id => {
-        document.getElementById(id).classList.toggle('playing', isPlaying);
-      });
-      const iconName = isPlaying ? 'pause' : 'play_arrow';
-      document.getElementById('homePlayIcon').textContent = iconName;
-      document.getElementById('appPlayIcon').textContent = iconName;
-      document.getElementById('statusLivePill').style.opacity = isPlaying ? '1' : '0.45';
+      ['homePlayBtn','appPlayBtn'].forEach(id => document.getElementById(id).classList.toggle('playing', isPlaying));
+      const ico = isPlaying ? 'pause' : 'play_arrow';
+      ['homePlayIcon','appPlayIcon','capPlayIcon'].forEach(id => document.getElementById(id).textContent = ico);
+      document.getElementById('capPlayLabel').textContent = isPlaying ? 'Đang phát' : 'Tạm dừng';
+      document.getElementById('statusCapsule').style.opacity = isPlaying ? '1' : '.5';
+    }
+    function switchTrack(d) {
+      trackIdx = (trackIdx + d + tracks.length) % tracks.length;
+      ['homeTrackTitle','appTrackTitle','capTrack'].forEach(id => document.getElementById(id).textContent = tracks[trackIdx]);
     }
 
-    function switchTrack(dir) {
-      trackIdx = (trackIdx + dir + tracks.length) % tracks.length;
-      document.getElementById('homeTrackTitle').textContent = tracks[trackIdx];
-      document.getElementById('appTrackTitle').textContent = tracks[trackIdx];
-    }
-
-    // Smooth SVG Wave + Morphing Polygons loop
-    let phase = 0;
-    const morphShapes = [
-      // Rounded Hexagon
-      [50,8, 86,28, 86,72, 50,92, 14,72, 14,28],
-      // Soft Star / Flower
-      [50,4, 70,22, 94,30, 78,54, 88,82, 50,90, 12,82, 22,54, 6,30, 30,22],
-      // Diamond Pill
-      [50,10, 90,50, 50,90, 10,50]
-    ];
-
-    function buildWavePath(width, midY, amp, freq, phaseShift) {
-      let d = `M 0 ${midY}`;
-      for (let x = 0; x <= width; x += 6) {
-        const y = midY + Math.sin((x / width) * Math.PI * freq + phaseShift) * amp;
-        d += ` L ${x} ${y.toFixed(1)}`;
-      }
-      return d;
-    }
-
-    function animateExpressive() {
-      phase += 0.08;
-      const amp = isPlaying ? 4.2 : 0.4;
-      document.getElementById('homeWavePath').setAttribute('d', buildWavePath(300, 9, amp, 9, phase));
-      document.getElementById('appWavePath').setAttribute('d', buildWavePath(300, 12, amp * 1.3, 8, phase));
-      document.getElementById('labWavePath').setAttribute('d', buildWavePath(300, 11, 5.2, 10, phase * 1.2));
-
-      // Morphing Polygon rotation + scale pulse
-      const rot = (phase * 28) % 360;
-      const pulse = 0.9 + Math.sin(phase * 1.6) * 0.1;
-      const t = `translate(50 50) rotate(${rot.toFixed(1)}) scale(${pulse.toFixed(2)}) translate(-50 -50)`;
-      ['homeMorphShape', 'labMorphShape', 'bootMorphShape'].forEach(id => {
-        const el = document.getElementById(id);
-        if (el) el.setAttribute('transform', t);
-      });
-
-      requestAnimationFrame(animateExpressive);
-    }
-    requestAnimationFrame(animateExpressive);
-
-    /* =========================================================
-       STOPWATCH
-    ========================================================= */
-    let swRunning = false, swTime = 0, swInterval = null;
+    let swRun = false, swTime = 0, swInt = null, laps = [];
     function toggleStopwatch() {
-      swRunning = !swRunning;
-      document.getElementById('swToggleBtn').textContent = swRunning ? 'Tạm dừng' : 'Tiếp tục';
-      if (swRunning) {
-        swInterval = setInterval(() => {
+      swRun = !swRun;
+      document.getElementById('swToggleBtn').textContent = swRun ? 'Tạm dừng' : 'Tiếp tục';
+      if (swRun) {
+        swInt = setInterval(() => {
           swTime += 0.1;
-          const mins = String(Math.floor(swTime / 60)).padStart(2, '0');
-          const secs = (swTime % 60).toFixed(1).padStart(4, '0');
-          document.getElementById('stopwatchDisplay').textContent = `${mins}:${secs}`;
+          document.getElementById('stopwatchDisplay').textContent = `${String(Math.floor(swTime / 60)).padStart(2,'0')}:${(swTime % 60).toFixed(1).padStart(4,'0')}`;
         }, 100);
-      } else {
-        clearInterval(swInterval);
-      }
+      } else clearInterval(swInt);
+    }
+    function addLap() {
+      if (!swTime) return;
+      laps.unshift(`Vòng ${laps.length + 1}: ${document.getElementById('stopwatchDisplay').textContent}`);
+      document.getElementById('lapsList').innerHTML = laps.slice(0, 4).map(l => `<div class="seg-item" style="border-radius:16px;padding:10px 14px;font-weight:700;font-size:13px;">${l}</div>`).join('');
     }
     function resetStopwatch() {
-      swRunning = false;
-      clearInterval(swInterval);
-      swTime = 0;
+      swRun = false; clearInterval(swInt); swTime = 0; laps = [];
       document.getElementById('stopwatchDisplay').textContent = '00:00.0';
       document.getElementById('swToggleBtn').textContent = 'Bắt đầu';
+      document.getElementById('lapsList').innerHTML = '';
     }
 
-    /* =========================================================
-       BOOT ANIMATION & TOAST
-    ========================================================= */
+    /* WAVY PROGRESS & MORPHING POLYGONS */
+    let phase = 0;
+    function buildWavePath(w, midY, amp, freq, shift) {
+      if (w <= 0) return `M 0 ${midY}`;
+      let d = `M 0 ${midY}`;
+      for (let x = 0; x <= w; x += 6) d += ` L ${x} ${(midY + Math.sin((x / Math.max(w,1)) * Math.PI * freq + shift) * amp).toFixed(1)}`;
+      return d;
+    }
+    function animate() {
+      phase += 0.08;
+      const amp = isPlaying ? 3.8 : 0.4;
+      document.getElementById('homeWavePath').setAttribute('d', buildWavePath(300, 8, amp, 9, phase));
+      document.getElementById('appWavePath').setAttribute('d', buildWavePath(300, 11, amp * 1.25, 8, phase));
+      const t = `translate(50 50) rotate(${((phase * 28) % 360).toFixed(1)}) scale(${(0.9 + Math.sin(phase * 1.6) * 0.1).toFixed(2)}) translate(-50 -50)`;
+      ['labMorphShape','bootMorphShape'].forEach(id => { const e = document.getElementById(id); if (e) e.setAttribute('transform', t); });
+      requestAnimationFrame(animate);
+    }
+    requestAnimationFrame(animate);
+
+    /* BOOT & TOAST */
     function playBootAnimation() {
-      const boot = document.getElementById('bootOverlay');
-      boot.classList.add('show');
-      setTimeout(() => {
-        boot.classList.remove('show');
-        showToast('SomethingOS đã khởi động xong!');
-      }, 2400);
+      const b = document.getElementById('bootOverlay'); b.classList.add('show');
+      setTimeout(() => { b.classList.remove('show'); showToast('SomethingOS đã khởi động!'); }, 2200);
     }
-
     let toastTimer = null;
     function showToast(msg) {
-      const el = document.getElementById('snackbar');
-      el.textContent = msg;
-      el.classList.add('show');
-      clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => el.classList.remove('show'), 2200);
+      const el = document.getElementById('snackbar'); el.textContent = msg; el.classList.add('show');
+      clearTimeout(toastTimer); toastTimer = setTimeout(() => el.classList.remove('show'), 2200);
     }
   </script>
 </body>
